@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="sidebar-toggle">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        
+        <div class="logo">
+            <i class="fab fa-linkedin"></i>
+            <span class="text">Pro</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li>
+                    <a href="{{ url_for('dashboard') }}" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt icon"></i>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('profile') }}" class="nav-link" data-page="profile">
+                        <i class="fas fa-user icon"></i>
+                        <span class="text">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('connections') }}" class="nav-link" data-page="connections">
+                        <i class="fas fa-users icon"></i>
+                        <span class="text">Connections</span>
+                        <span class="notification-badge">{{ stats.total_connections if stats else 0 }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('jobs') }}" class="nav-link" data-page="jobs">
+                        <i class="fas fa-briefcase icon"></i>
+                        <span class="text">Jobs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('messages') }}" class="nav-link" data-page="messages">
+                        <i class="fas fa-envelope icon"></i>
+                        <span class="text">Messages</span>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('notifications') }}" class="nav-link" data-page="notifications">
+                        <i class="fas fa-bell icon"></i>
+                        <span class="text">Notifications</span>
+                        <span class="notification-badge">{{ stats.unread_notifications if stats else 0 }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('analytics') }}" class="nav-link" data-page="analytics">
+                        <i class="fas fa-chart-line icon"></i>
+                        <span class="text">Analytics</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content-wrapper">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search posts, people, companies..." id="searchInput">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                            <button class="flash-close">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard-page">
+            <div class="page-header">
+                <h1>Welcome back, {{ user.full_name if user else 'User' }}!</h1>
+                <p>Here's what's happening in your professional network today.</p>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-grid">
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Total Posts</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value">{{ stats.total_posts if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12% from last month</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Connections</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value">{{ stats.total_connections if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+8 new this week</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Job Matches</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value">{{ stats.total_jobs if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+3 new matches</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-header">
+                        <span class="widget-title">Profile Views</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value">89</div>
+                    <div class="widget-change">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+15% this week</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Post Section -->
+            <div class="create-post-section">
+                <button class="create-post-btn" id="create-post-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>Start a post</span>
+                </button>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="posts-section">
+                <h2>Recent Posts</h2>
+                <div class="posts-container">
+                    {% for post in posts %}
+                    <div class="post-card">
+                        <div class="post-header">
+                            <div class="post-author">
+                                <img src="{{ url_for('static', filename='uploads/' + (post.author.profile_image or 'default-avatar.svg')) }}" alt="Profile" class="author-avatar">
+                                <div class="author-info">
+                                    <h3>{{ post.author.full_name }}</h3>
+                                    <p>{{ post.author.title or 'Professional' }} • {{ post.created_at.strftime('%b %d, %Y') }}</p>
+                                </div>
+                            </div>
+                            <button class="post-menu">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="post-content">
+                            <p>{{ post.content }}</p>
+                            {% if post.image_path %}
+                            <img src="{{ url_for('static', filename='uploads/' + post.image_path) }}" alt="Post image" class="post-image">
+                            {% endif %}
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" data-post-id="{{ post.id }}">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>{{ post.likes_count }}</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-comment"></i>
+                                <span>{{ post.comments_count }}</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-share"></i>
+                                <span>{{ post.shares_count }}</span>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page" id="profile-page">
+            <div class="page-header">
+                <h1>Your Profile</h1>
+                <p>Manage your professional information and showcase your experience.</p>
+            </div>
+            
+            {% if user %}
+            <div class="profile-section">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img src="{{ url_for('static', filename='uploads/' + (user.profile_image or 'default-avatar.svg')) }}" alt="Profile" class="profile-avatar">
+                        <div class="profile-info">
+                            <h2>{{ user.full_name }}</h2>
+                            <p class="profile-title">{{ user.title or 'Professional' }}</p>
+                            <p class="profile-company">{{ user.company or 'Company Name' }}</p>
+                            <p class="profile-location">{{ user.location or 'Location' }}</p>
+                        </div>
+                    </div>
+                    <div class="profile-bio">
+                        <h3>About</h3>
+                        <p>{{ user.bio or 'Add a bio to tell your professional story.' }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Jobs Page -->
+        <div class="page" id="jobs-page">
+            <div class="page-header">
+                <h1>Job Opportunities</h1>
+                <p>Discover exciting career opportunities that match your skills.</p>
+            </div>
+            
+            <div class="jobs-container">
+                {% for job in jobs %}
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>{{ job.title }}</h3>
+                        <span class="job-type">{{ job.job_type or 'Full-time' }}</span>
+                    </div>
+                    <div class="job-company">{{ job.company }}</div>
+                    <div class="job-location">{{ job.location or 'Location not specified' }}</div>
+                    {% if job.salary_range %}
+                    <div class="job-salary">{{ job.salary_range }}</div>
+                    {% endif %}
+                    <div class="job-posted">Posted {{ job.posted_at.strftime('%b %d, %Y') }}</div>
+                    <div class="job-actions">
+                        <button class="job-apply-btn">Apply Now</button>
+                        <button class="job-save-btn">Save</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Other Pages (simplified for brevity) -->
+        <div class="page" id="connections-page">
+            <div class="page-header">
+                <h1>Your Connections</h1>
+                <p>Manage your professional network and grow your connections.</p>
+            </div>
+            <div class="connections-container">
+                <p>Your professional connections will appear here.</p>
+            </div>
+        </div>
+
+        <div class="page" id="messages-page">
+            <div class="page-header">
+                <h1>Messages</h1>
+                <p>Stay connected with your professional network.</p>
+            </div>
+            <div class="messages-container">
+                <p>Your messages will appear here.</p>
+            </div>
+        </div>
+
+        <div class="page" id="notifications-page">
+            <div class="page-header">
+                <h1>Notifications</h1>
+                <p>Stay updated with the latest activity in your network.</p>
+            </div>
+            <div class="notifications-container">
+                {% for notification in notifications %}
+                <div class="notification-item">
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>{{ notification.title }}</h4>
+                        <p>{{ notification.message }}</p>
+                        <span class="notification-time">{{ notification.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="page" id="analytics-page">
+            <div class="page-header">
+                <h1>Analytics</h1>
+                <p>Track your professional presence and engagement metrics.</p>
+            </div>
+            <div class="analytics-container">
+                <p>Your analytics data will appear here.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Post Creation Modal -->
+<div class="modal" id="post-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create a Post</h2>
+            <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <form action="{{ url_for('create_post') }}" method="POST" enctype="multipart/form-data" class="post-form">
+            <div class="form-group">
+                <textarea name="content" placeholder="What do you want to talk about?" required class="post-textarea"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image" class="file-label">
+                    <i class="fas fa-image"></i>
+                    Add an image
+                </label>
+                <input type="file" name="image" id="image" accept="image/*" class="file-input">
+                <div class="image-preview" id="image-preview"></div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" id="cancel-post">Cancel</button>
+                <button type="submit" class="btn-primary">Post</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Initialize Sample Data Button (for development) -->
+<div class="init-data-btn">
+    <a href="{{ url_for('init_sample_data') }}" class="btn-init">Initialize Sample Data</a>
+</div>
+{% endblock %}
