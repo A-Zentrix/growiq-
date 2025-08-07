@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initSearch();
     initFlashMessages();
     initPostActions();
+    initAnimations();
+    initInteractiveElements();
+    initProgressiveEnhancement();
 });
 
 // Sidebar functionality
@@ -377,3 +380,250 @@ function handleMobileSidebar() {
 }
 
 handleMobileSidebar();
+
+// Initialize animations
+function initAnimations() {
+    // Fade in widgets on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInScale 0.6s ease forwards';
+                entry.target.style.opacity = '1';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all widgets and cards
+    document.querySelectorAll('.widget, .post-card, .job-card').forEach(el => {
+        el.style.opacity = '0';
+        observer.observe(el);
+    });
+}
+
+// Initialize interactive elements
+function initInteractiveElements() {
+    // Add ripple effect to buttons
+    document.querySelectorAll('.btn-primary, .btn-secondary, .btn-modern').forEach(button => {
+        button.addEventListener('click', createRipple);
+    });
+    
+    // Enhance job cards with hover effects
+    document.querySelectorAll('.job-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-6px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Add smooth hover animations to widgets
+    document.querySelectorAll('.widget').forEach(widget => {
+        let timeout;
+        widget.addEventListener('mouseenter', function() {
+            clearTimeout(timeout);
+            this.style.transform = 'translateY(-6px)';
+        });
+        
+        widget.addEventListener('mouseleave', function() {
+            timeout = setTimeout(() => {
+                this.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    });
+}
+
+// Progressive enhancement
+function initProgressiveEnhancement() {
+    // Enhance search with real-time feedback
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const value = this.value.trim();
+            
+            if (value.length > 2) {
+                searchTimeout = setTimeout(() => {
+                    performLiveSearch(value);
+                }, 300);
+            }
+        });
+    }
+    
+    // Add loading states to buttons
+    document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            if (this.classList.contains('loading')) return;
+            
+            // Add loading state for form submissions
+            if (this.type === 'submit') {
+                this.classList.add('loading');
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            }
+        });
+    });
+    
+    // Enhance form validation
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        const inputs = form.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('blur', validateField);
+            input.addEventListener('input', clearFieldError);
+        });
+    });
+}
+
+// Create ripple effect
+function createRipple(event) {
+    const button = event.currentTarget;
+    const ripple = document.createElement('span');
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    ripple.classList.add('ripple');
+    
+    button.appendChild(ripple);
+    
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+}
+
+// Live search functionality
+function performLiveSearch(query) {
+    // Add search suggestions or filtering here
+    console.log('Searching for:', query);
+    
+    // Example: Filter visible posts
+    const posts = document.querySelectorAll('.post-card');
+    posts.forEach(post => {
+        const content = post.textContent.toLowerCase();
+        const isVisible = content.includes(query.toLowerCase());
+        post.style.display = isVisible ? 'block' : 'none';
+        
+        if (isVisible) {
+            post.style.animation = 'fadeInScale 0.3s ease';
+        }
+    });
+}
+
+// Form validation
+function validateField(event) {
+    const field = event.target;
+    const value = field.value.trim();
+    
+    // Remove existing error states
+    field.classList.remove('error');
+    const errorMsg = field.parentNode.querySelector('.field-error');
+    if (errorMsg) errorMsg.remove();
+    
+    // Basic validation
+    if (field.hasAttribute('required') && !value) {
+        showFieldError(field, 'This field is required');
+        return false;
+    }
+    
+    if (field.type === 'email' && value && !isValidEmail(value)) {
+        showFieldError(field, 'Please enter a valid email address');
+        return false;
+    }
+    
+    return true;
+}
+
+function clearFieldError(event) {
+    const field = event.target;
+    field.classList.remove('error');
+    const errorMsg = field.parentNode.querySelector('.field-error');
+    if (errorMsg) errorMsg.remove();
+}
+
+function showFieldError(field, message) {
+    field.classList.add('error');
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'field-error';
+    errorDiv.textContent = message;
+    field.parentNode.appendChild(errorDiv);
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Add CSS for new effects
+const enhancedStyles = document.createElement('style');
+enhancedStyles.textContent = `
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(0);
+        animation: rippleEffect 0.6s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes rippleEffect {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+    
+    .loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+    
+    .field-error {
+        color: var(--error-color);
+        font-size: 12px;
+        margin-top: 4px;
+        animation: slideInUp 0.2s ease;
+    }
+    
+    .error {
+        border-color: var(--error-color) !important;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+    }
+    
+    /* Enhanced button styles */
+    .btn-primary, .btn-secondary, .btn-modern {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Smooth transitions for all interactive elements */
+    .interactive-element {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Enhanced focus states */
+    button:focus, input:focus, textarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(82, 50, 139, 0.2);
+    }
+    
+    /* Loading animation */
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .fa-spin {
+        animation: spin 1s linear infinite;
+    }
+`;
+document.head.appendChild(enhancedStyles);

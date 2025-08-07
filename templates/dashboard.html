@@ -9,8 +9,8 @@
         </div>
         
         <div class="logo">
-            <i class="fab fa-linkedin"></i>
-            <span class="text">Pro</span>
+            <i class="fab fa-linkedin-in"></i>
+            <span class="text">ProDash</span>
         </div>
         
         <nav>
@@ -102,68 +102,81 @@
 
             <!-- Dashboard Stats -->
             <div class="dashboard-grid">
-                <div class="widget">
+                <div class="widget interactive-element">
                     <div class="widget-header">
-                        <span class="widget-title">Total Posts</span>
+                        <span class="widget-title">Content Published</span>
                         <div class="widget-icon">
-                            <i class="fas fa-file-alt"></i>
+                            <i class="fas fa-pen-fancy"></i>
                         </div>
                     </div>
-                    <div class="widget-value">{{ stats.total_posts if stats else 0 }}</div>
+                    <div class="widget-value text-gradient">{{ stats.total_posts if stats else 0 }}</div>
                     <div class="widget-change">
-                        <i class="fas fa-arrow-up"></i>
+                        <i class="fas fa-trending-up"></i>
                         <span>+12% from last month</span>
                     </div>
-                </div>
-
-                <div class="widget">
-                    <div class="widget-header">
-                        <span class="widget-title">Connections</span>
-                        <div class="widget-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                    </div>
-                    <div class="widget-value">{{ stats.total_connections if stats else 0 }}</div>
-                    <div class="widget-change">
-                        <i class="fas fa-arrow-up"></i>
-                        <span>+8 new this week</span>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Posts this month</small>
                     </div>
                 </div>
 
-                <div class="widget">
+                <div class="widget interactive-element">
                     <div class="widget-header">
-                        <span class="widget-title">Job Matches</span>
+                        <span class="widget-title">Professional Network</span>
                         <div class="widget-icon">
-                            <i class="fas fa-briefcase"></i>
+                            <i class="fas fa-users-cog"></i>
                         </div>
                     </div>
-                    <div class="widget-value">{{ stats.total_jobs if stats else 0 }}</div>
+                    <div class="widget-value text-gradient">{{ stats.total_connections if stats else 0 }}</div>
                     <div class="widget-change">
-                        <i class="fas fa-arrow-up"></i>
+                        <i class="fas fa-user-plus"></i>
+                        <span>+8 new connections</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Active connections</small>
+                    </div>
+                </div>
+
+                <div class="widget interactive-element">
+                    <div class="widget-header">
+                        <span class="widget-title">Career Opportunities</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value text-gradient">{{ stats.total_jobs if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-briefcase"></i>
                         <span>+3 new matches</span>
                     </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Open positions</small>
+                    </div>
                 </div>
 
-                <div class="widget">
+                <div class="widget interactive-element">
                     <div class="widget-header">
-                        <span class="widget-title">Profile Views</span>
+                        <span class="widget-title">Profile Visibility</span>
                         <div class="widget-icon">
-                            <i class="fas fa-eye"></i>
+                            <i class="fas fa-chart-line"></i>
                         </div>
                     </div>
-                    <div class="widget-value">89</div>
+                    <div class="widget-value text-gradient">1.2K</div>
                     <div class="widget-change">
-                        <i class="fas fa-arrow-up"></i>
-                        <span>+15% this week</span>
+                        <i class="fas fa-eye"></i>
+                        <span>+24% this week</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Profile impressions</small>
                     </div>
                 </div>
             </div>
 
             <!-- Create Post Section -->
             <div class="create-post-section">
-                <button class="create-post-btn" id="create-post-btn">
-                    <i class="fas fa-pen"></i>
-                    <span>Start a post</span>
+                <div class="section-divider"></div>
+                <button class="create-post-btn interactive-element" id="create-post-btn">
+                    <i class="fas fa-edit"></i>
+                    <span>Share your professional insights...</span>
                 </button>
             </div>
 
@@ -250,20 +263,36 @@
             
             <div class="jobs-container">
                 {% for job in jobs %}
-                <div class="job-card">
+                <div class="job-card interactive-element">
                     <div class="job-header">
-                        <h3>{{ job.title }}</h3>
-                        <span class="job-type">{{ job.job_type or 'Full-time' }}</span>
+                        <div>
+                            <h3>{{ job.title }}</h3>
+                            <p class="job-company">{{ job.company }}</p>
+                        </div>
+                        <span class="job-type-badge">{{ job.job_type or 'Full-time' }}</span>
                     </div>
-                    <div class="job-company">{{ job.company }}</div>
-                    <div class="job-location">{{ job.location or 'Location not specified' }}</div>
-                    {% if job.salary_range %}
-                    <div class="job-salary">{{ job.salary_range }}</div>
-                    {% endif %}
-                    <div class="job-posted">Posted {{ job.posted_at.strftime('%b %d, %Y') }}</div>
+                    <div class="job-details">
+                        <div class="job-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ job.location or 'Remote' }}
+                        </div>
+                        {% if job.salary_range %}
+                        <div class="job-salary">
+                            <i class="fas fa-dollar-sign"></i>
+                            {{ job.salary_range }}
+                        </div>
+                        {% endif %}
+                        <div class="job-posted">
+                            <i class="fas fa-clock"></i>
+                            Posted {{ job.posted_at.strftime('%b %d, %Y') }}
+                        </div>
+                    </div>
                     <div class="job-actions">
-                        <button class="job-apply-btn">Apply Now</button>
-                        <button class="job-save-btn">Save</button>
+                        <button class="btn-primary btn-modern">Apply Now</button>
+                        <button class="btn-secondary btn-modern">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
                     </div>
                 </div>
                 {% endfor %}
@@ -314,11 +343,56 @@
 
         <div class="page" id="analytics-page">
             <div class="page-header">
-                <h1>Analytics</h1>
+                <h1>Analytics Dashboard</h1>
                 <p>Track your professional presence and engagement metrics.</p>
             </div>
             <div class="analytics-container">
-                <p>Your analytics data will appear here.</p>
+                <div class="analytics-grid">
+                    <div class="analytics-card interactive-element">
+                        <div class="analytics-header">
+                            <h3>Profile Performance</h3>
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-value text-gradient">1,250</span>
+                            <span class="metric-label">Profile Views</span>
+                        </div>
+                        <div class="analytics-change">
+                            <i class="fas fa-trending-up"></i>
+                            +24% this month
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card interactive-element">
+                        <div class="analytics-header">
+                            <h3>Content Engagement</h3>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-value text-gradient">89%</span>
+                            <span class="metric-label">Engagement Rate</span>
+                        </div>
+                        <div class="analytics-change">
+                            <i class="fas fa-arrow-up"></i>
+                            +5.2% vs last month
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card interactive-element">
+                        <div class="analytics-header">
+                            <h3>Network Growth</h3>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-value text-gradient">156</span>
+                            <span class="metric-label">New Connections</span>
+                        </div>
+                        <div class="analytics-change">
+                            <i class="fas fa-user-plus"></i>
+                            +18 this week
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
