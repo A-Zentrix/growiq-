@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initAnimations();
     initInteractiveElements();
     initProgressiveEnhancement();
+    initEditProfileModal();
+    initFloatingActionButton();
+    initAdvancedFeatures();
 });
 
 // Sidebar functionality
@@ -627,3 +630,373 @@ enhancedStyles.textContent = `
     }
 `;
 document.head.appendChild(enhancedStyles);
+
+// Edit Profile Modal functionality
+function initEditProfileModal() {
+    const editBtn = document.getElementById('edit-profile-btn');
+    const modal = document.getElementById('edit-profile-modal');
+    const closeBtn = document.getElementById('edit-profile-close');
+    const cancelBtn = document.getElementById('cancel-edit');
+    const bioTextarea = document.getElementById('edit-bio');
+    const charCount = document.getElementById('bio-char-count');
+    const fileInput = document.getElementById('profile-image-input');
+    const uploadArea = document.getElementById('profile-upload-area');
+    const imagePreview = document.getElementById('profile-image-preview');
+
+    if (!editBtn || !modal) return;
+
+    // Open modal
+    editBtn.addEventListener('click', function() {
+        modal.style.display = 'flex';
+        modal.classList.add('bounce-in');
+        document.body.style.overflow = 'hidden';
+        
+        // Update character count
+        if (bioTextarea && charCount) {
+            charCount.textContent = bioTextarea.value.length;
+        }
+    });
+
+    // Close modal functions
+    function closeModal() {
+        modal.classList.remove('bounce-in');
+        modal.style.animation = 'fadeOut 0.3s ease';
+        setTimeout(() => {
+            modal.style.display = 'none';
+            modal.style.animation = '';
+            document.body.style.overflow = 'auto';
+        }, 300);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+    // Close on backdrop click
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+    });
+
+    // Bio character counter
+    if (bioTextarea && charCount) {
+        bioTextarea.addEventListener('input', function() {
+            const length = this.value.length;
+            charCount.textContent = length;
+            
+            if (length > 500) {
+                charCount.style.color = 'var(--error-color)';
+                this.style.borderColor = 'var(--error-color)';
+            } else {
+                charCount.style.color = 'var(--text-secondary)';
+                this.style.borderColor = 'var(--border-color)';
+            }
+        });
+    }
+
+    // File upload handling
+    if (uploadArea && fileInput) {
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelection(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                handleFileSelection(this.files[0]);
+            }
+        });
+
+        function handleFileSelection(file) {
+            if (!file.type.startsWith('image/')) {
+                showNotification('Please select a valid image file', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('File size must be less than 5MB', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (imagePreview) {
+                    imagePreview.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                        <button type="button" onclick="this.parentNode.innerHTML=''" style="margin-top: 8px; padding: 4px 8px; background: var(--error-color); color: white; border: none; border-radius: 4px; cursor: pointer;">Remove</button>
+                    `;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+}
+
+// Floating Action Button functionality
+function initFloatingActionButton() {
+    const fabMain = document.getElementById('fab-main');
+    const fabMenu = document.getElementById('fab-menu');
+    const fabItems = document.querySelectorAll('.fab-item');
+
+    if (!fabMain || !fabMenu) return;
+
+    let isOpen = false;
+
+    fabMain.addEventListener('click', function() {
+        isOpen = !isOpen;
+        
+        if (isOpen) {
+            this.classList.add('active');
+            fabMenu.classList.add('active');
+            
+            // Animate items with stagger
+            fabItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.animation = 'bounceIn 0.4s ease forwards';
+                }, index * 100);
+            });
+        } else {
+            this.classList.remove('active');
+            fabMenu.classList.remove('active');
+        }
+    });
+
+    // Handle fab item clicks
+    fabItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const action = this.dataset.action;
+            
+            // Add click animation
+            this.style.animation = 'bounceIn 0.3s ease';
+            
+            handleFabAction(action);
+            
+            // Close menu
+            setTimeout(() => {
+                fabMain.classList.remove('active');
+                fabMenu.classList.remove('active');
+                isOpen = false;
+            }, 200);
+        });
+    });
+
+    // Close FAB when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-actions') && isOpen) {
+            fabMain.classList.remove('active');
+            fabMenu.classList.remove('active');
+            isOpen = false;
+        }
+    });
+}
+
+// Handle floating action button actions
+function handleFabAction(action) {
+    switch(action) {
+        case 'post':
+            const createPostBtn = document.getElementById('create-post-btn');
+            if (createPostBtn) createPostBtn.click();
+            break;
+        case 'connect':
+            navigateToPage('connections-page');
+            showNotification('Opening connections...', 'success');
+            break;
+        case 'job':
+            navigateToPage('jobs-page');
+            showNotification('Opening jobs...', 'success');
+            break;
+        case 'message':
+            navigateToPage('messages-page');
+            showNotification('Opening messages...', 'success');
+            break;
+    }
+}
+
+// Advanced features and enhancements
+function initAdvancedFeatures() {
+    // Enhanced skill tag interactions
+    const skillTags = document.querySelectorAll('.skill-tag');
+    skillTags.forEach(tag => {
+        tag.addEventListener('click', function() {
+            this.classList.add('glow-effect');
+            setTimeout(() => this.classList.remove('glow-effect'), 2000);
+        });
+    });
+
+    // Enhanced avatar hover effect
+    const avatarContainer = document.querySelector('.profile-avatar-container');
+    if (avatarContainer) {
+        avatarContainer.addEventListener('click', function() {
+            const editBtn = document.getElementById('edit-profile-btn');
+            if (editBtn) editBtn.click();
+        });
+    }
+
+    // Auto-save functionality for forms
+    const formInputs = document.querySelectorAll('.form-input, .form-textarea');
+    formInputs.forEach(input => {
+        let saveTimeout;
+        input.addEventListener('input', function() {
+            clearTimeout(saveTimeout);
+            this.style.borderColor = 'var(--warning-color)';
+            
+            saveTimeout = setTimeout(() => {
+                this.style.borderColor = 'var(--success-color)';
+                setTimeout(() => {
+                    this.style.borderColor = 'var(--border-color)';
+                }, 1000);
+            }, 1000);
+        });
+    });
+
+    // Enhanced button interactions with sound effects (visual feedback)
+    const modernButtons = document.querySelectorAll('.btn-modern');
+    modernButtons.forEach(btn => {
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+        
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+        
+        btn.addEventListener('mousedown', function() {
+            this.style.transform = 'translateY(1px) scale(0.98)';
+        });
+        
+        btn.addEventListener('mouseup', function() {
+            this.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+    });
+
+    // Parallax effect for widgets
+    window.addEventListener('scroll', function() {
+        const widgets = document.querySelectorAll('.widget');
+        const scrollY = window.scrollY;
+        
+        widgets.forEach((widget, index) => {
+            const speed = 0.5 + (index * 0.1);
+            const yPos = -(scrollY * speed);
+            widget.style.transform = `translateY(${yPos}px)`;
+        });
+    });
+
+    // Enhanced search with real-time highlighting
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const searchableElements = document.querySelectorAll('.post-card, .job-card, .widget');
+            
+            searchableElements.forEach(element => {
+                const text = element.textContent.toLowerCase();
+                const isMatch = text.includes(query);
+                
+                if (query.length > 0) {
+                    if (isMatch) {
+                        element.style.border = '2px solid var(--primary-color)';
+                        element.style.boxShadow = 'var(--shadow-lg)';
+                        element.style.transform = 'scale(1.02)';
+                    } else {
+                        element.style.opacity = '0.5';
+                        element.style.transform = 'scale(0.98)';
+                    }
+                } else {
+                    // Reset styles
+                    element.style.border = '';
+                    element.style.boxShadow = '';
+                    element.style.opacity = '';
+                    element.style.transform = '';
+                }
+            });
+        });
+    }
+
+    // Smart notifications system
+    createNotificationSystem();
+}
+
+// Enhanced notification system
+function createNotificationSystem() {
+    const notificationContainer = document.createElement('div');
+    notificationContainer.id = 'notification-container';
+    notificationContainer.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 400px;
+    `;
+    document.body.appendChild(notificationContainer);
+}
+
+function showNotification(message, type = 'info', duration = 4000) {
+    const container = document.getElementById('notification-container');
+    if (!container) return;
+
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.style.cssText = `
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: var(--shadow-lg);
+        transform: translateX(100%);
+        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        border-left: 4px solid ${type === 'success' ? 'var(--success-color)' : 
+                                  type === 'error' ? 'var(--error-color)' : 
+                                  type === 'warning' ? 'var(--warning-color)' : 
+                                  'var(--primary-color)'};
+    `;
+
+    const icon = type === 'success' ? 'check-circle' : 
+                 type === 'error' ? 'exclamation-circle' : 
+                 type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+
+    notification.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <i class="fas fa-${icon}" style="color: ${type === 'success' ? 'var(--success-color)' : 
+                                                      type === 'error' ? 'var(--error-color)' : 
+                                                      type === 'warning' ? 'var(--warning-color)' : 
+                                                      'var(--primary-color)'}; font-size: 18px;"></i>
+            <span style="color: var(--text-primary); font-weight: 500;">${message}</span>
+            <button onclick="this.parentNode.parentNode.remove()" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 16px; margin-left: auto;">×</button>
+        </div>
+    `;
+
+    container.appendChild(notification);
+
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+
+    // Auto remove
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => notification.remove(), 400);
+        }
+    }, duration);
+}

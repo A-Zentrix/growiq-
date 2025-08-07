@@ -1,4 +1,6 @@
 import os
+import time
+import logging
 from flask import render_template, request, redirect, url_for, flash, jsonify, current_app
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -79,6 +81,49 @@ def create_post():
     db.session.commit()
     
     flash('Post created successfully!', 'success')
+    return redirect(url_for('dashboard'))
+
+@app.route('/update_profile', methods=['POST'])
+def update_profile():
+    """Update user profile information."""
+    try:
+        # Get the first user (for demo purposes)
+        user = User.query.first()
+        if not user:
+            flash('User not found', 'error')
+            return redirect(url_for('dashboard'))
+        
+        # Update user information
+        user.full_name = request.form.get('full_name', user.full_name)
+        user.title = request.form.get('title', user.title)
+        user.company = request.form.get('company', user.company)
+        user.location = request.form.get('location', user.location)
+        user.bio = request.form.get('bio', user.bio)
+        
+        # Handle profile image upload
+        if 'profile_image' in request.files:
+            file = request.files['profile_image']
+            if file and file.filename:
+                if allowed_file(file.filename):
+                    filename = secure_filename(file.filename)
+                    # Add timestamp to avoid conflicts
+                    timestamp = str(int(time.time()))
+                    filename = f"{timestamp}_{filename}"
+                    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+                    file.save(filepath)
+                    user.profile_image = filename
+                else:
+                    flash('Invalid file type. Please upload an image file.', 'error')
+                    return redirect(url_for('dashboard'))
+        
+        db.session.commit()
+        flash('Profile updated successfully!', 'success')
+        
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Error updating profile: {str(e)}', 'error')
+        logging.error(f"Profile update error: {str(e)}")
+    
     return redirect(url_for('dashboard'))
 
 @app.route('/like_post/<int:post_id>', methods=['POST'])
