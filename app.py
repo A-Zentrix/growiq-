@@ -111,7 +111,7 @@ from auth_routes import router as auth_router
 from dashboard_routes import router as dashboard_router
 from home_routes import router as home_router
 from api_routes import router as api_router
-from messaging_routes import router as messaging_router
+
 from connection_routes import router as connection_router
 from social_routes import router as social_router
 from job_routes import router as job_router
@@ -122,7 +122,7 @@ app.include_router(auth_router, prefix="/auth", tags=["Authentication"])
 app.include_router(dashboard_router, prefix="/dashboard", tags=["Dashboard"])
 app.include_router(home_router, tags=["Home"])
 app.include_router(api_router, tags=["API"])
-app.include_router(messaging_router, tags=["Messaging"])
+
 app.include_router(connection_router, tags=["Connections"])
 app.include_router(social_router, tags=["Social"])
 app.include_router(job_router, tags=["Jobs"])
