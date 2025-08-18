@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/static/css/home.css?v=2">
     <link rel="stylesheet" href="/static/css/jobs.css">
     <link rel="stylesheet" href="/static/css/messaging.css">
+    <link rel="stylesheet" href="/static/css/hr_navigation.css">
 </head>
 <body>
     <div class="dashboard-container">
@@ -44,6 +45,15 @@
                     <i class="fas fa-briefcase"></i>
                     <span class="nav-label">Jobs</span>
                 </a>
+
+                <!-- HR Dashboard (only for verified domain email users) -->
+                {% if user and user.is_hr_user() %}
+                <a href="/hr/dashboard" class="nav-item hr-nav-item" target="_blank" title="HR Dashboard - Domain email required">
+                    <i class="fas fa-user-tie"></i>
+                    <span class="nav-label">HR Dashboard</span>
+                    <span class="hr-badge">HR</span>
+                </a>
+                {% endif %}
 
                 <a href="#analytics" class="nav-item" onclick="showSection('analytics')">
                     <i class="fas fa-chart-line"></i>
@@ -109,6 +119,12 @@
                         <i class="fas fa-comments"></i>
                         Messages
                     </button>
+                    {% if user and user.is_hr_user() %}
+                    <button class="action-btn hr-action-btn" onclick="window.open('/hr/dashboard', '_blank')" title="HR Dashboard - Company email required">
+                        <i class="fas fa-user-tie"></i>
+                        HR Dashboard
+                    </button>
+                    {% endif %}
                 </div>
                 
                 <div class="sidebar-section">

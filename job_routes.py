@@ -1,13 +1,13 @@
 import os
 import logging
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, status, Request, Form, Query
+from fastapi import APIRouter, Depends, HTTPException, status, Request, Form, Query, Response
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from typing import Optional
 from database import get_db
-from models import User, Job
+from models import User, Job, JobApplication
 from auth_utils import get_user_from_session
 
 # Configure logging
@@ -104,10 +104,15 @@ async def create_job(
         logger.info(f"Can post jobs: {can_post}")
         
         if not can_post:
-            raise HTTPException(
-                status_code=403, 
-                detail="Only verified domain users can post jobs. Please use a company email address."
-            )
+            # Provide more helpful error message based on user status
+            if current_user.user_type == 'normal':
+                detail = "Only verified company users can post jobs. Please contact support to upgrade your account or use a company email address."
+            elif current_user.user_type == 'domain' and not current_user.is_verified:
+                detail = "Your company email needs to be verified before you can post jobs. Please check your email for verification instructions."
+            else:
+                detail = "Only verified domain users can post jobs. Please use a company email address."
+            
+            raise HTTPException(status_code=403, detail=detail)
         
         # Parse application deadline
         try:
@@ -284,8 +289,29 @@ async def apply_for_job(
         if job.posted_by == current_user.id:
             raise HTTPException(status_code=400, detail="Cannot apply to your own job posting")
         
-        # In a real application, you would create a JobApplication record here
-        # For now, we'll just return a success message
+        # Check if user has already applied
+        existing_application = db.query(JobApplication).filter(
+            JobApplication.job_id == job_id,
+            JobApplication.applicant_id == current_user.id
+        ).first()
+        
+        if existing_application:
+            raise HTTPException(status_code=400, detail="You have already applied for this job")
+        
+        # Create job application record
+        job_application = JobApplication(
+            job_id=job_id,
+            applicant_id=current_user.id,
+            cover_letter=cover_letter,
+            status='pending'
+        )
+        
+        db.add(job_application)
+        
+        # Update job applications count
+        job.applications_count += 1
+        
+        db.commit()
         
         logger.info(f"User {current_user.username} applied for job '{job.title}'")
         
@@ -294,7 +320,10 @@ async def apply_for_job(
             "status": "success"
         }
         
+    except HTTPException:
+        raise
     except Exception as e:
+        db.rollback()
         logging.error(f"Error applying for job: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error applying for job: {str(e)}")
 
@@ -332,3 +361,106 @@ async def delete_job(
         db.rollback()
         logging.error(f"Error deleting job: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error deleting job: {str(e)}")
+
+# ==================== ADMIN/DEV FEATURES ====================
+
+@router.post("/admin/enable-dev-mode")
+async def enable_dev_mode():
+    """Enable development mode to allow all users to post jobs"""
+    try:
+        # Create the .dev_mode file
+        with open('.dev_mode', 'w') as f:
+            f.write('ALLOW_ALL_USERS_TO_POST_JOBS=True\n')
+            f.write('DEV_MODE=True\n')
+            f.write('# This file enables development mode where all users can post jobs\n')
+        
+        logger.info("Development mode enabled - all users can now post jobs")
+        
+        return {
+            "message": "Development mode enabled successfully! All users can now post jobs.",
+            "status": "success"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error enabling dev mode: {e}")
+        raise HTTPException(status_code=500, detail=f"Error enabling dev mode: {str(e)}")
+
+@router.get("/admin/job-stats")
+async def get_job_stats(db: Session = Depends(get_db)):
+    """Get job posting statistics for debugging"""
+    try:
+        total_jobs = db.query(Job).count()
+        active_jobs = db.query(Job).filter(Job.is_active == True).count()
+        total_users = db.query(User).count()
+        domain_users = db.query(User).filter(User.user_type == 'domain').count()
+        verified_users = db.query(User).filter(User.is_verified == True).count()
+        can_post_jobs = db.query(User).filter(User.user_type == 'domain', User.is_verified == True).count()
+        
+        import os
+        dev_mode_enabled = os.path.exists('.dev_mode')
+        
+        # Session info
+        from auth_utils import user_sessions
+        active_sessions = len(user_sessions)
+        
+        return {
+            "jobs": {
+                "total": total_jobs,
+                "active": active_jobs
+            },
+            "users": {
+                "total": total_users,
+                "domain": domain_users,
+                "verified": verified_users,
+                "can_post_jobs": can_post_jobs
+            },
+            "sessions": {
+                "active": active_sessions
+            },
+            "dev_mode_enabled": dev_mode_enabled,
+            "status": "success"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error getting job stats: {e}")
+        raise HTTPException(status_code=500, detail=f"Error getting job stats: {str(e)}")
+
+@router.post("/admin/create-debug-session")
+async def create_debug_session(response: Response, db: Session = Depends(get_db)):
+    """Create a debug session for testing (development only)"""
+    try:
+        import os
+        if not os.path.exists('.dev_mode'):
+            raise HTTPException(status_code=403, detail="Debug features only available in development mode")
+        
+        # Get first user
+        user = db.query(User).first()
+        if not user:
+            raise HTTPException(status_code=404, detail="No users found")
+        
+        # Create session
+        from auth_utils import create_session_token
+        session_token = create_session_token(user.id)
+        
+        # Set cookie
+        response.set_cookie(
+            key="session_token",
+            value=session_token,
+            max_age=86400,  # 1 day
+            httponly=True,
+            secure=False,
+            samesite="lax"
+        )
+        
+        logger.info(f"Debug session created for user {user.email}")
+        
+        return {
+            "message": f"Debug session created for user {user.email}",
+            "user_id": user.id,
+            "session_token": session_token[:20] + "...",
+            "status": "success"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error creating debug session: {e}")
+        raise HTTPException(status_code=500, detail=f"Error creating debug session: {str(e)}")

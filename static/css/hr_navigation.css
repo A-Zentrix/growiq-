@@ -1,0 +1,113 @@
+/* HR Dashboard Integration Styles */
+
+.hr-nav-item {
+    position: relative;
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+}
+
+.hr-nav-item:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    color: white !important;
+}
+
+.hr-nav-item .hr-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+    animation: hrPulse 2s infinite;
+}
+
+.hr-action-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+    color: white !important;
+    border: none !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.hr-action-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    color: white !important;
+}
+
+.hr-action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.hr-action-btn:hover::before {
+    left: 100%;
+}
+
+/* HR Badge Animation */
+@keyframes hrPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(239, 68, 68, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+    }
+}
+
+/* HR Navigation Responsive */
+@media (max-width: 768px) {
+    .hr-nav-item .hr-badge {
+        top: -4px;
+        right: -4px;
+        font-size: 8px;
+        padding: 2px 6px;
+    }
+    
+    .hr-action-btn {
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+}
+
+/* Special highlight for HR features */
+.hr-highlight {
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    padding: 8px;
+    background: rgba(59, 130, 246, 0.05);
+    animation: hrGlow 3s infinite;
+}
+
+@keyframes hrGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+    }
+}

@@ -15,6 +15,44 @@ logger = logging.getLogger(__name__)
 # Session storage (in production, use Redis or database)
 user_sessions = {}
 
+def save_sessions_to_file():
+    """Save sessions to file for persistence"""
+    try:
+        import json
+        with open('.sessions.json', 'w') as f:
+            # Convert datetime objects to strings for JSON serialization
+            serializable_sessions = {}
+            for token, session_data in user_sessions.items():
+                serializable_sessions[token] = {
+                    'user_id': session_data['user_id'],
+                    'created_at': session_data['created_at'].isoformat(),
+                    'expires_at': session_data['expires_at'].isoformat()
+                }
+            json.dump(serializable_sessions, f)
+    except Exception as e:
+        logger.warning(f"Failed to save sessions: {e}")
+
+def load_sessions_from_file():
+    """Load sessions from file on startup"""
+    try:
+        import json
+        import os
+        if os.path.exists('.sessions.json'):
+            with open('.sessions.json', 'r') as f:
+                serializable_sessions = json.load(f)
+                for token, session_data in serializable_sessions.items():
+                    user_sessions[token] = {
+                        'user_id': session_data['user_id'],
+                        'created_at': datetime.fromisoformat(session_data['created_at']),
+                        'expires_at': datetime.fromisoformat(session_data['expires_at'])
+                    }
+            logger.info(f"Loaded {len(user_sessions)} sessions from file")
+    except Exception as e:
+        logger.warning(f"Failed to load sessions: {e}")
+
+# Load sessions on module import
+load_sessions_from_file()
+
 def create_session_token(user_id: int) -> str:
     """Create a secure session token"""
     token = secrets.token_urlsafe(32)
@@ -25,6 +63,10 @@ def create_session_token(user_id: int) -> str:
     }
     logger.info(f"Session token created for user {user_id}: {token[:20]}...")
     logger.info(f"Total active sessions: {len(user_sessions)}")
+    
+    # Save sessions to file for persistence
+    save_sessions_to_file()
+    
     return token
 
 def get_user_from_session(token: str) -> Optional[dict]:

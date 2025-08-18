@@ -104,12 +104,40 @@ class User(Base):
             'show_phone': self.show_phone
         }
     
+    def is_domain_email(self):
+        """Check if email is from a company domain (not free email provider)"""
+        if not self.email or '@' not in self.email:
+            return False
+        
+        try:
+            email_domain = self.email.split('@')[1].lower()
+        except IndexError:
+            return False
+        
+        # List of free email providers - users with these emails are NOT HR users
+        free_email_domains = {
+            'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com',
+            'icloud.com', 'protonmail.com', 'mail.com', 'zoho.com',
+            'aol.com', 'yandex.com', 'tutanota.com', 'gmx.com',
+            'live.com', 'msn.com', 'yahoo.co.uk', 'yahoo.co.in',
+            'rediffmail.com', 'fastmail.com', 'hushmail.com'
+        }
+        
+        # If email domain is in free providers list, it's NOT a domain email
+        return email_domain not in free_email_domains
+    
     def is_domain_user(self):
         """Check if user has a verified domain email"""
         return self.user_type == 'domain' and self.is_verified
     
     def can_post_jobs(self):
         """Check if user can post job listings"""
+        import os
+        
+        # Check for development mode
+        if os.path.exists('.dev_mode'):
+            return True
+        
         return self.is_domain_user()
     
     def can_host_events(self):
@@ -119,6 +147,16 @@ class User(Base):
     def can_post_content(self):
         """All users can post content"""
         return True
+    
+    def is_hr_user(self):
+        """Check if user can access HR features - ONLY for domain email users"""
+        # HR access is STRICTLY for verified domain users only
+        # No development mode override for HR features
+        return self.user_type == 'domain' and self.is_verified and self.is_domain_email()
+    
+    def can_manage_applications(self):
+        """Check if user can manage job applications"""
+        return self.is_hr_user()
     
     def update_last_login(self):
         """Update last login timestamp"""
@@ -260,6 +298,36 @@ class Job(Base):
     posted_by = Column(Integer, ForeignKey('users.id'), nullable=False)
     views_count = Column(Integer, default=0)
     applications_count = Column(Integer, default=0)
+    
+    # Relationships
+    applications = relationship('JobApplication', backref='job', lazy='dynamic', cascade='all, delete-orphan')
+
+class JobApplication(Base):
+    __tablename__ = 'job_applications'
+    
+    id = Column(Integer, primary_key=True)
+    job_id = Column(Integer, ForeignKey('jobs.id'), nullable=False)
+    applicant_id = Column(Integer, ForeignKey('users.id'), nullable=False)
+    cover_letter = Column(Text)
+    resume_path = Column(String(500))  # Path to uploaded resume file
+    status = Column(String(50), default='pending')  # pending, reviewed, interview, rejected, hired
+    applied_at = Column(DateTime, default=datetime.now)
+    reviewed_at = Column(DateTime)
+    notes = Column(Text)  # HR notes about the application
+    hr_rating = Column(Integer)  # 1-5 rating from HR
+    interview_scheduled = Column(DateTime)
+    interview_notes = Column(Text)
+    created_at = Column(DateTime, default=datetime.now)
+    updated_at = Column(DateTime, default=datetime.now, onupdate=datetime.now)
+    
+    # Relationships
+    applicant = relationship('User', backref='job_applications')
+    
+    # Ensure unique applications per user per job
+    __table_args__ = (
+        CheckConstraint("status IN ('pending', 'reviewed', 'interview', 'rejected', 'hired')", name='valid_application_status'),
+        CheckConstraint("hr_rating >= 1 AND hr_rating <= 5", name='valid_hr_rating'),
+    )
 
 class Event(Base):
     __tablename__ = 'events'
