@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Advanced Dashboard</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js for dashboard charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <link rel="stylesheet" href="/static/css/home.css?v=2">
+    <link rel="stylesheet" href="/static/css/jobs.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Navigation Bar -->
+        <nav class="left-nav">
+            <div class="nav-header">
+                <div class="logo">
+                    <span class="logo-b">b</span>
+                    <span class="logo-q">q</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-item active" onclick="showSection('home')">
+                    <i class="fas fa-user"></i>
+                    <span class="nav-label">Profile</span>
+                </a>
+                <a href="#internship" class="nav-item" onclick="showSection('internship')">
+                    <i class="fas fa-id-card"></i>
+                    <span class="nav-label">Internship</span>
+                </a>
+                <a href="#jobs" class="nav-item" onclick="showSection('jobs')">
+                    <i class="fas fa-briefcase"></i>
+                    <span class="nav-label">Jobs</span>
+                </a>
+                <a href="#chat" class="nav-item" onclick="showSection('chat')">
+                    <i class="fas fa-paper-plane"></i>
+                    <span class="nav-label">Chat</span>
+                </a>
+                <a href="#analytics" class="nav-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-label">Analytics</span>
+                </a>
+                <a href="#more" class="nav-item" onclick="showSection('more')">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <span class="nav-label">More</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Top Search Bar -->
+        <div class="top-search">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search jobs, workshops, contacts...">
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <img src="{{ user.profile_image or '/static/uploads/default-avatar.svg' }}" alt="{{ user.full_name }}" onerror="this.src='/static/uploads/default-avatar.svg'">
+                        <h3>{{ user.full_name }}</h3>
+                        <p>{{ user.title or 'Professional' }}</p>
+                        <p>{{ user.company or 'Company' }}</p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="number">{{ connection_count }}</span>
+                            <span class="label">Connections</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">{{ post_count }}</span>
+                            <span class="label">Posts</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Quick Actions</h4>
+                    <button class="action-btn" onclick="showSection('create-post')">
+                        <i class="fas fa-plus"></i>
+                        Create Post
+                    </button>
+                    <button class="action-btn" onclick="showSection('network')">
+                        <i class="fas fa-user-plus"></i>
+                        Add Connection
+                    </button>
+                    <button class="action-btn" onclick="showSection('jobs')">
+                        <i class="fas fa-search"></i>
+                        Find Jobs
+                    </button>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Recent Activity</h4>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <i class="fas fa-user-plus"></i>
+                            <span>New connection request</span>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Someone liked your post</span>
+                        </div>
+                        <div class="activity-item">
+                            <i class="fas fa-comment"></i>
+                            <span>New comment on your post</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center Content -->
+            <section class="center-content">
+                <!-- Home Section -->
+                <div id="home-section" class="content-section active">
+                    <div class="section-header">
+                        <h2>Welcome back, {{ user.full_name }}!</h2>
+                        <p>Here's what's happening in your network today</p>
+                    </div>
+                    
+                    <!-- Dashboard Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>{{ connection_count }}</h3>
+                                <p>Total Connections</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,247</h3>
+                                <p>Profile Views</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>23</h3>
+                                <p>Job Applications</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>4.8</h3>
+                                <p>Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Posts -->
+                    <div class="posts-section">
+                        <h3>Recent Posts from Your Network</h3>
+                        <div class="posts-grid" id="postsFeed">
+                            <!-- Posts will be loaded dynamically via JavaScript -->
+                            <div class="loading-posts">
+                                <div class="spinner"></div>
+                                <p>Loading posts...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Section -->
+                <div id="network-section" class="content-section">
+                    <div class="section-header">
+                        <h2>My Network</h2>
+                        <p>Connect with professionals and grow your network</p>
+                    </div>
+                    
+                    <div class="network-tabs">
+                        <button class="tab-btn active" onclick="showNetworkTab('connections')">My Connections</button>
+                        <button class="tab-btn" onclick="showNetworkTab('requests')">Connection Requests</button>
+                        <button class="tab-btn" onclick="showNetworkTab('suggestions')">People You May Know</button>
+                        <button class="tab-btn" onclick="showNetworkTab('search')">Search People</button>
+                    </div>
+                    
+                    <!-- My Connections Tab -->
+                    <div id="connections-tab" class="network-tab active">
+                        <div class="connections-header">
+                            <h3>My Connections</h3>
+                            <span class="connection-count" id="connectionCount">0 connections</span>
+                        </div>
+                        <div class="connections-grid" id="connectionsGrid">
+                            <div class="loading-connections">
+                                <div class="spinner"></div>
+                                <p>Loading connections...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Connection Requests Tab -->
+                    <div id="requests-tab" class="network-tab">
+                        <div class="requests-header">
+                            <h3>Connection Requests</h3>
+                            <span class="request-count" id="requestCount">0 pending requests</span>
+                        </div>
+                        <div class="requests-list" id="requestsList">
+                            <div class="loading-requests">
+                                <div class="spinner"></div>
+                                <p>Loading requests...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- People You May Know Tab -->
+                    <div id="suggestions-tab" class="network-tab">
+                        <div class="suggestions-header">
+                            <h3>People You May Know</h3>
+                            <p>Based on your profile and connections</p>
+                        </div>
+                        <div class="suggestions-grid" id="suggestionsGrid">
+                            <div class="loading-suggestions">
+                                <div class="spinner"></div>
+                                <p>Loading suggestions...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Search People Tab -->
+                    <div id="search-tab" class="network-tab">
+                        <div class="search-header">
+                            <h3>Search People</h3>
+                            <p>Find professionals to connect with</p>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-group">
+                                <input type="text" id="peopleSearchInput" placeholder="Search by name, title, company, or skills..." class="search-input">
+                                <button onclick="searchPeople()" class="search-btn">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div class="search-filters">
+                                <select id="locationFilter" class="filter-select">
+                                    <option value="">All Locations</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="onsite">On-site</option>
+                                </select>
+                                <select id="industryFilter" class="filter-select">
+                                    <option value="">All Industries</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="education">Education</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="search-results" id="searchResults">
+                            <p class="search-placeholder">Enter search terms to find people</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Section -->
+                <div id="jobs-section" class="content-section">
+                    <div class="section-header">
+                        <div class="header-content">
+                            <div class="header-text">
+                                <h2>Job Opportunities</h2>
+                                <p>Find your next career move</p>
+                            </div>
+                            {% if user and user.user_type == 'domain' and user.is_verified %}
+                            <div class="header-actions">
+                                <a href="/jobs/post" class="post-job-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Post a Job
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Filters -->
+                    <div class="search-section">
+                        <h3 class="search-title">Search & Filter Jobs</h3>
+                        <form id="searchForm" class="search-form">
+                            <div class="form-group">
+                                <label for="searchQuery">Search Jobs</label>
+                                <input type="text" id="searchQuery" name="query" placeholder="Job title, company, or keywords">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="searchLocation">Location</label>
+                                <input type="text" id="searchLocation" name="location" placeholder="City, state, or remote">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="searchJobType">Job Type</label>
+                                <select id="searchJobType" name="job_type">
+                                    <option value="">All types</option>
+                                    <option value="full-time">Full-time</option>
+                                    <option value="part-time">Part-time</option>
+                                    <option value="contract">Contract</option>
+                                    <option value="internship">Internship</option>
+                                    <option value="freelance">Freelance</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i>
+                                Search
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Jobs Grid -->
+                    <div class="jobs-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Available Positions</h3>
+                            <span class="jobs-count">{{ jobs|length if jobs else 0 }} job{{ 's' if jobs and jobs|length != 1 else '' }} found</span>
+                        </div>
+                        
+                        <div id="jobsContainer" class="jobs-grid">
+                            {% if jobs %}
+                                {% for job in jobs %}
+                                <div class="job-card">
+                                    <div class="job-header">
+                                        <div class="job-info">
+                                            <h3>{{ job.title }}</h3>
+                                            <p class="job-company">{{ job.company }}</p>
+                                            <div class="job-location">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                {{ job.location }}
+                                            </div>
+                                        </div>
+                                        <span class="job-badge">{{ job.job_type|title if job.job_type else 'Full-time' }}</span>
+                                    </div>
+                                    
+                                    <div class="job-details">
+                                        {% if job.salary_range %}
+                                        <div class="detail-item">
+                                            <div class="detail-icon">
+                                                <i class="fas fa-dollar-sign"></i>
+                                            </div>
+                                            <span class="detail-text">{{ job.salary_range }}</span>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <div class="detail-item">
+                                            <div class="detail-icon">
+                                                <i class="fas fa-calendar"></i>
+                                            </div>
+                                            <span class="detail-text">Posted {{ job.posted_at.strftime('%b %d, %Y') }}</span>
+                                        </div>
+                                        
+                                        {% if job.application_deadline %}
+                                        <div class="detail-item">
+                                            <div class="detail-icon">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <span class="detail-text">Deadline: {{ job.application_deadline.strftime('%b %d, %Y') }}</span>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    {% if job.description %}
+                                    <p class="job-description">{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+                                    {% endif %}
+                                    
+                                    <div class="job-actions">
+                                        <a href="/jobs/{{ job.id }}" class="action-btn btn-primary">
+                                            <i class="fas fa-eye"></i>
+                                            View Details
+                                        </a>
+                                        <a href="/jobs/{{ job.id }}/apply" class="action-btn btn-secondary">
+                                            <i class="fas fa-paper-plane"></i>
+                                            Apply Now
+                                        </a>
+                                        <button class="action-btn btn-secondary bookmark-btn" onclick="jobsManager.toggleBookmark({{ job.id }})" data-job-id="{{ job.id }}">
+                                            <i class="fas fa-bookmark"></i>
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="no-jobs">
+                                    <div class="no-jobs-icon">💼</div>
+                                    <h3>No jobs available yet</h3>
+                                    <p>Be the first to post a job opportunity and start building your team!</p>
+                                    {% if user and user.user_type == 'domain' and user.is_verified %}
+                                    <a href="/jobs/post" class="hero-btn primary">
+                                        <i class="fas fa-plus"></i>
+                                        Post a Job
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- View All Jobs Button -->
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="/jobs" class="hero-btn primary">
+                                <i class="fas fa-list"></i>
+                                View All Jobs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics/Chart Section -->
+                <div id="analytics-section" class="content-section analytics-dashboard">
+                    <div class="analytics-container">
+                        <!-- Left Sidebar - Connections List -->
+                        <div class="analytics-sidebar">
+                            <div class="sidebar-header">
+                                <h3><i class="fas fa-users"></i> Your Connections</h3>
+                                <span class="connection-count">{{ analytics.network_stats.total_connections }} connections</span>
+                            </div>
+                            
+                            <!-- Search Connections -->
+                            <div class="connection-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search connections..." id="connectionSearchInput">
+                            </div>
+                            
+                            <!-- Connections List -->
+                            <div class="connections-list" id="analyticsConnectionsList">
+                                {% if connections %}
+                                    {% for connection in connections %}
+                                        {% if connection.user_id == user.id %}
+                                            {% set other_user_id = connection.connected_user_id %}
+                                            {% set other_user = connection.connected_user %}
+                                        {% else %}
+                                            {% set other_user_id = connection.user_id %}
+                                            {% set other_user = connection.user %}
+                                        {% endif %}
+                                        
+                                        {% if other_user %}
+                                        <div class="connection-item" onclick="selectAnalyticsUser({{ other_user_id }}, '{{ other_user.full_name }}', '{{ other_user.profile_image or '/static/uploads/default-avatar.svg' }}')">
+                                            <div class="connection-avatar">
+                                                <img src="{{ other_user.profile_image or '/static/uploads/default-avatar.svg' }}" alt="{{ other_user.full_name }}" onerror="this.src='/static/uploads/default-avatar.svg'">
+                                            </div>
+                                            <div class="connection-info">
+                                                <div class="connection-name">{{ other_user.full_name }}</div>
+                                                <div class="connection-title">{{ other_user.title or 'Professional' }}</div>
+                                                <div class="connection-company">{{ other_user.company or 'Company' }}</div>
+                                            </div>
+                                            <div class="connection-status">
+                                                <i class="fas fa-circle online"></i>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="no-connections">
+                                        <p>No connections yet</p>
+                                        <p>Connect with people to start messaging</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side - Analytics Dashboard -->
+                        <div class="analytics-main">
+                            <div class="analytics-header">
+                                <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+                                <p>Track your professional growth and network insights</p>
+                            </div>
+                            
+                            <div class="analytics-grid">
+                                <!-- Key Metrics Cards -->
+                                <div class="metrics-row">
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="metric-content">
+                                            <h3>Total Connections</h3>
+                                            <div class="metric-value">{{ analytics.network_stats.total_connections }}</div>
+                                            <div class="metric-change positive">
+                                                <i class="fas fa-arrow-up"></i>
+                                                +{{ analytics.network_insights.network_growth_rate }}% this month
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-network-wired"></i>
+                                        </div>
+                                        <div class="metric-content">
+                                            <h3>Network Users</h3>
+                                            <div class="metric-value">{{ analytics.network_stats.total_network_users }}</div>
+                                            <div class="metric-change positive">
+                                                <i class="fas fa-arrow-up"></i>
+                                                +{{ analytics.network_insights.new_connections_this_week }} this week
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="metric-content">
+                                            <h3>Network Posts</h3>
+                                            <div class="metric-value">{{ analytics.network_insights.total_network_posts }}</div>
+                                            <div class="metric-change positive">
+                                                <i class="fas fa-arrow-up"></i>
+                                                +{{ analytics.network_insights.active_posts_this_week }} this week
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <div class="metric-content">
+                                            <h3>Growth Rate</h3>
+                                            <div class="metric-value">{{ analytics.network_insights.network_growth_rate }}%</div>
+                                            <div class="metric-change positive">
+                                                <i class="fas fa-arrow-up"></i>
+                                                Network expanding
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Charts Row -->
+                                <div class="charts-row">
+                                    <div class="chart-container">
+                                        <div class="chart-header">
+                                            <h3>Connection Growth</h3>
+                                            <div class="chart-actions">
+                                                <select id="connectionTimeframe" class="chart-select">
+                                                    <option value="7">Last 7 days</option>
+                                                    <option value="30" selected>Last 30 days</option>
+                                                    <option value="90">Last 3 months</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="chart-wrapper">
+                                            <canvas id="connectionChart"></canvas>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="chart-container">
+                                        <div class="chart-header">
+                                            <h3>Messages Activity</h3>
+                                            <div class="chart-actions">
+                                                <select id="messagesTimeframe" class="chart-select">
+                                                    <option value="7">Last 7 days</option>
+                                                    <option value="30" selected>Last 30 days</option>
+                                                    <option value="90">Last 3 months</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="chart-wrapper">
+                                            <canvas id="messagesChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Activity Insights -->
+                                <div class="insights-row">
+                                    <div class="insights-card">
+                                        <h3>Top Performing Posts</h3>
+                                        <div class="post-insights">
+                                            {% if analytics.top_posts %}
+                                                {% for post in analytics.top_posts %}
+                                                <div class="post-insight-item">
+                                                    <div class="post-rank">{{ loop.index }}</div>
+                                                    <div class="post-content">
+                                                        <p>"{{ post.content }}"</p>
+                                                        <div class="post-stats">
+                                                            <span><i class="fas fa-user"></i> {{ post.user_name }}</span>
+                                                            <span><i class="fas fa-thumbs-up"></i> {{ post.engagement }}</span>
+                                                            <span><i class="fas fa-calendar"></i> {{ post.created_at.strftime('%b %d') }}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {% endfor %}
+                                            {% else %}
+                                                <div class="no-posts">
+                                                    <p>No posts in your network yet</p>
+                                                    <p>Start posting to see analytics here</p>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="insights-card">
+                                        <h3>Network Activity</h3>
+                                        <div class="network-insights">
+                                            <div class="insight-item">
+                                                <i class="fas fa-user-plus"></i>
+                                                <div class="insight-content">
+                                                    <h4>New Connections</h4>
+                                                    <p>{{ analytics.network_insights.new_connections_this_week }} people connected with you this week</p>
+                                                </div>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-file-alt"></i>
+                                                <div class="insight-content">
+                                                    <h4>Active Posts</h4>
+                                                    <p>{{ analytics.network_insights.active_posts_this_week }} new posts in your network this week</p>
+                                                </div>
+                                            </div>
+                                            <div class="insight-item">
+                                                <i class="fas fa-users"></i>
+                                                <div class="insight-content">
+                                                    <h4>Network Demographics</h4>
+                                                    <p>{{ analytics.network_demographics.professionals }} professionals, {{ analytics.network_demographics.students }} students</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Chat Section -->
+                <div id="chat-section" class="content-section chat-interface">
+                    <div class="chat-container">
+                        <!-- Left Sidebar - Connections & Search -->
+                        <div class="chat-sidebar">
+                            <!-- Search Bar -->
+                            <div class="chat-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search" id="chatSearchInput">
+                            </div>
+                            
+                            <!-- Favourites Section -->
+                            <div class="favourites-section">
+                                <h3>Favourite</h3>
+                                <div class="favourites-list">
+                                    <!-- Favourite connections will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Connections List -->
+                            <div class="connections-section">
+                                <h3>Your Connections</h3>
+                                <div class="connections-list" id="chatConnectionsList">
+                                    {% if connections %}
+                                        {% for connection in connections %}
+                                        <div class="connection-item" onclick="selectChatUser({{ connection.id }}, '{{ connection.full_name }}')">
+                                            <div class="connection-avatar">
+                                                <img src="{{ connection.profile_image or '/static/uploads/default-avatar.svg' }}" alt="{{ connection.full_name }}" onerror="this.src='/static/uploads/default-avatar.svg'">
+                                            </div>
+                                            <div class="connection-info">
+                                                <div class="connection-name">{{ connection.full_name }}</div>
+                                                <div class="connection-message">Latest message text...</div>
+                                                <div class="connection-date">10 May 2019</div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <div class="no-connections">
+                                            <p>No connections yet</p>
+                                            <p>Connect with people to start chatting</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Side - Chat Area -->
+                        <div class="chat-main-area">
+                            <div class="chat-header">
+                                <div class="chat-user-info">
+                                    <div class="chat-user-avatar">
+                                        <img src="/static/uploads/default-avatar.svg" alt="User" id="chatUserAvatar">
+                                    </div>
+                                    <div class="chat-user-details">
+                                        <h3 id="chatUserName">Select a connection to start chatting</h3>
+                                        <span class="chat-status">Online</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="no-chat-selected">
+                                    <div class="no-chat-icon">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <h3>Your messages</h3>
+                                    <p>Select a connection to start messaging</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <div class="chat-input-container">
+                                    <input type="text" id="chatMessageInput" placeholder="Type your message" disabled>
+                                    <button class="send-message-btn" id="sendMessageBtn" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Message Modal -->
+                <div id="newMessageModal" class="modal linkedin-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>New message</h3>
+                            <button class="close-modal" onclick="closeNewMessageModal()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label for="messageRecipient">To:</label>
+                                <select id="messageRecipient" class="form-select linkedin-select">
+                                    <option value="">Select a connection...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="messageContent">Message:</label>
+                                <textarea id="messageContent" class="form-textarea linkedin-textarea" placeholder="Write a message..." rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="closeNewMessageModal()">Cancel</button>
+                            <button class="btn btn-primary linkedin-btn" onclick="sendNewMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div id="notifications-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Notifications</h2>
+                        <p>Stay updated with your network activity</p>
+                    </div>
+                    
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Connection Request</h4>
+                                <p>Sarah Wilson wants to connect with you</p>
+                                <span class="time">5 minutes ago</span>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="accept-btn">Accept</button>
+                                <button class="decline-btn">Decline</button>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item unread">
+                            <div class="notification-icon">
+                                <i class="fas fa-thumbs-up"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Post Liked</h4>
+                                <p>Mike Johnson liked your post about career growth</p>
+                                <span class="time">1 hour ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>New Comment</h4>
+                                <p>Lisa Chen commented on your post</p>
+                                <span class="time">2 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-item">
+                            <div class="notification-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="notification-content">
+                                <h4>Job Application Update</h4>
+                                <p>Your application for Senior Developer at TechCorp has been reviewed</p>
+                                <span class="time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Post Section -->
+                <div id="create-post-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Create a New Post</h2>
+                        <p>Share your thoughts with your network</p>
+                    </div>
+                    
+                    <form class="create-post-form" id="createPostForm" enctype="multipart/form-data" onsubmit="return false;">
+                        <div class="post-input-area">
+                            <img src="{{ user.profile_image or '/static/uploads/default-avatar.svg' }}" alt="{{ user.full_name }}" onerror="this.src='/static/uploads/default-avatar.svg'">
+                            <textarea name="content" placeholder="What's on your mind?" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="post-options">
+                            <label class="option-btn" for="imageUpload">
+                                <i class="fas fa-image"></i>
+                                Photo
+                                <input type="file" id="imageUpload" name="image" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                            </label>
+                            <button type="button" class="option-btn">
+                                <i class="fas fa-video"></i>
+                                Video
+                            </button>
+                            <button type="button" class="option-btn">
+                                <i class="fas fa-file"></i>
+                                Document
+                            </button>
+                            <button type="button" class="option-btn">
+                                <i class="fas fa-calendar"></i>
+                                Event
+                            </button>
+                        </div>
+                        
+                        <div class="post-privacy">
+                            <select name="is_public">
+                                <option value="true">Public</option>
+                                <option value="false">Connections Only</option>
+                            </select>
+                        </div>
+                        
+                        <button type="button" class="post-btn" onclick="createPost()">Post</button>
+                        <button type="button" class="test-btn" onclick="testJavaScript()" style="background-color: #28a745; margin-left: 10px;">Test JS</button>
+                        <button type="button" class="test-btn" onclick="testImagePosting()" style="background-color: #17a2b8; margin-left: 10px;">Test Image Posting</button>
+                    </form>
+                    
+                    <!-- Image Preview Container -->
+                    <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
+                        <div style="margin-bottom: 10px;">
+                            <strong>Image Preview:</strong>
+                        </div>
+                        <img id="previewImage" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 4px;">
+                        <div id="imageInfo" style="margin-top: 10px; font-size: 12px; color: #666;"></div>
+                        <button type="button" onclick="removeImagePreview()" style="
+                            margin-top: 10px;
+                            padding: 5px 10px;
+                            background: #dc3545;
+                            color: white;
+                            border: none;
+                            border-radius: 4px;
+                            cursor: pointer;
+                        ">Remove Image</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="sidebar-section">
+                    <h4>Trending Topics</h4>
+                    <div class="trending-topics">
+                        <div class="topic-item">
+                            <span class="topic-name">#CareerGrowth</span>
+                            <span class="topic-posts">2.5k posts</span>
+                        </div>
+                        <div class="topic-item">
+                            <span class="topic-name">#Networking</span>
+                            <span class="topic-posts">1.8k posts</span>
+                        </div>
+                        <div class="topic-item">
+                            <span class="topic-name">#JobSearch</span>
+                            <span class="topic-posts">3.2k posts</span>
+                        </div>
+                        <div class="topic-item">
+                            <span class="topic-name">#TechTrends</span>
+                            <span class="topic-posts">1.2k posts</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Upcoming Events</h4>
+                    <div class="events-list">
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span class="day">15</span>
+                                <span class="month">Dec</span>
+                            </div>
+                            <div class="event-info">
+                                <h5>Tech Networking Meetup</h5>
+                                <p>San Francisco, CA</p>
+                                <span class="time">6:00 PM</span>
+                            </div>
+                        </div>
+                        
+                        <div class="event-item">
+                            <div class="event-date">
+                                <span class="day">20</span>
+                                <span class="month">Dec</span>
+                            </div>
+                            <div class="event-info">
+                                <h5>Career Development Workshop</h5>
+                                <p>Online Event</p>
+                                <span class="time">2:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h4>Recommended Connections</h4>
+                    <div class="recommended-list">
+                        {% for suggestion in suggested_connections[:3] %}
+                        <div class="recommended-item">
+                            <img src="{{ suggestion.profile_image or '/static/uploads/default-avatar.svg' }}" alt="{{ suggestion.full_name }}" onerror="this.src='/static/uploads/default-avatar.svg'">
+                            <div class="recommended-info">
+                                <h5>{{ suggestion.full_name }}</h5>
+                                <p>{{ suggestion.title or 'Professional' }}</p>
+                                <p>{{ suggestion.company or 'Company' }}</p>
+                            </div>
+                            <button class="connect-btn-small" onclick="sendConnectionRequest({{ suggestion.id }})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Pass analytics data to frontend -->
+    <script>
+        window.analyticsData = {{ analytics | tojson | safe }};
+    </script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/static/js/home.js"></script>
+    <script src="/static/js/jobs.js"></script>
+</body>
+</html>

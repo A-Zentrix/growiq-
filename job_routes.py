@@ -1,0 +1,334 @@
+import os
+import logging
+from datetime import datetime
+from fastapi import APIRouter, Depends, HTTPException, status, Request, Form, Query
+from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+from typing import Optional
+from database import get_db
+from models import User, Job
+from auth_utils import get_user_from_session
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Initialize router
+router = APIRouter(tags=["Jobs"])
+
+# Get templates
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+
+# ==================== JOB POSTING (Domain Users Only) ====================
+
+@router.get("/jobs/post", response_class=HTMLResponse)
+async def job_posting_page(request: Request, db: Session = Depends(get_db)):
+    """Display job posting form (domain users only)"""
+    try:
+        # Check if user is authenticated
+        session_token = request.cookies.get("session_token")
+        if not session_token:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        # Get user from database
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        if not current_user:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        # Check if user can post jobs
+        if not current_user.can_post_jobs():
+            return templates.TemplateResponse("job_posting.html", {
+                "request": request,
+                "error": "Only verified domain users can post jobs. Please use a company email address."
+            })
+        
+        return templates.TemplateResponse("job_posting.html", {
+            "request": request,
+            "user": current_user
+        })
+        
+    except Exception as e:
+        logger.error(f"Error accessing job posting page: {e}")
+        return RedirectResponse(url="/auth/login", status_code=302)
+
+@router.get("/jobs/hr-demo", response_class=HTMLResponse)
+async def hr_demo_page(request: Request):
+    """Display HR demo page showing company features"""
+    return templates.TemplateResponse("hr_demo.html", {"request": request})
+
+@router.post("/jobs/create")
+async def create_job(
+    request: Request,
+    title: str = Form(...),
+    company: str = Form(...),
+    location: str = Form(...),
+    job_type: str = Form(...),
+    salary_range: str = Form(...),
+    description: str = Form(...),
+    requirements: str = Form(...),
+    benefits: str = Form(...),
+    application_deadline: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    logger.info(f"Job creation request received: {title} at {company}")
+    logger.info(f"Form data: title={title}, company={company}, location={location}, job_type={job_type}")
+    try:
+        # Get current user from session
+        session_token = request.cookies.get("session_token")
+        logger.info(f"Session token from cookies: {session_token[:20] if session_token else 'None'}...")
+        
+        if not session_token:
+            raise HTTPException(status_code=401, detail="Please log in.")
+        
+        session_data = get_user_from_session(session_token)
+        logger.info(f"Session data: {session_data}")
+        
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Session expired. Please log in again.")
+        
+        # Get user from database
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        logger.info(f"Current user: {current_user.username if current_user else 'None'}, user_type: {current_user.user_type if current_user else 'None'}, is_verified: {current_user.is_verified if current_user else 'None'}")
+        
+        if not current_user:
+            raise HTTPException(status_code=404, detail="User not found.")
+        
+        # Check if user can post jobs
+        can_post = current_user.can_post_jobs()
+        logger.info(f"Can post jobs: {can_post}")
+        
+        if not can_post:
+            raise HTTPException(
+                status_code=403, 
+                detail="Only verified domain users can post jobs. Please use a company email address."
+            )
+        
+        # Parse application deadline
+        try:
+            deadline = datetime.fromisoformat(application_deadline.replace('Z', '+00:00'))
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid deadline format")
+        
+        # Create job
+        job = Job(
+            title=title,
+            company=company,
+            location=location,
+            job_type=job_type,
+            salary_range=salary_range,
+            description=description,
+            requirements=requirements,
+            benefits=benefits,
+            application_deadline=deadline,
+            posted_by=current_user.id,
+            posted_at=datetime.now(),
+            is_active=True
+        )
+        
+        db.add(job)
+        db.commit()
+        db.refresh(job)
+        
+        logger.info(f"Job '{title}' posted successfully by user {current_user.username}")
+        
+        return JSONResponse({
+            "message": "Job posted successfully!", 
+            "job_id": job.id, 
+            "status": "success"
+        })
+        
+    except Exception as e:
+        db.rollback()
+        logger.error(f"Error creating job: {str(e)}")
+        logger.error(f"Exception type: {type(e)}")
+        logger.error(f"Exception details: {e}")
+        raise HTTPException(status_code=500, detail=f"Error creating job: {str(e)}")
+
+@router.get("/jobs", response_class=HTMLResponse)
+async def jobs_listing_page(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Display all active jobs"""
+    try:
+        # Get all active jobs
+        jobs = db.query(Job).filter(Job.is_active == True).order_by(Job.posted_at.desc()).all()
+        
+        # Get current user from session to determine if they can see HR actions
+        session_token = request.cookies.get("session_token")
+        current_user = None
+        if session_token:
+            session_data = get_user_from_session(session_token)
+            if session_data:
+                current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        
+        return templates.TemplateResponse("jobs.html", {
+            "request": request,
+            "jobs": jobs,
+            "current_user": current_user
+        })
+        
+    except Exception as e:
+        logger.error(f"Jobs listing error: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred while loading jobs"
+        )
+
+@router.get("/jobs/search")
+async def search_jobs(
+    request: Request,
+    query: Optional[str] = Query(None, description="Search term"),
+    location: Optional[str] = Query(None, description="Filter by location"),
+    job_type: Optional[str] = Query(None, description="Filter by job type"),
+    db: Session = Depends(get_db)
+):
+    """Search for jobs by title, company, or description"""
+    try:
+        search_query = db.query(Job).filter(Job.is_active == True)
+        
+        if query:
+            search_terms = query.split()
+            for term in search_terms:
+                search_query = search_query.filter(
+                    (Job.title.ilike(f'%{term}%')) |
+                    (Job.company.ilike(f'%{term}%')) |
+                    (Job.description.ilike(f'%{term}%'))
+                )
+        
+        if location:
+            search_query = search_query.filter(Job.location.ilike(f'%{location}%'))
+            
+        if job_type:
+            search_query = search_query.filter(Job.job_type == job_type)
+        
+        jobs = search_query.order_by(Job.posted_at.desc()).limit(20).all()
+        
+        # Get poster information for each job
+        jobs_data = []
+        for job in jobs:
+            posted_by = db.query(User).get(job.posted_by)
+            jobs_data.append({
+                "id": job.id,
+                "title": job.title,
+                "company": job.company,
+                "location": job.location,
+                "job_type": job.job_type,
+                "salary_range": job.salary_range,
+                "description": job.description,
+                "posted_at": job.posted_at,
+                "posted_by": posted_by.full_name if posted_by else "Unknown",
+                "application_deadline": job.application_deadline
+            })
+        
+        return {"jobs": jobs_data, "total": len(jobs_data)}
+        
+    except Exception as e:
+        logging.error(f"Error searching jobs: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error searching jobs: {str(e)}")
+
+@router.get("/jobs/{job_id}", response_class=HTMLResponse)
+async def job_detail_page(
+    request: Request,
+    job_id: int,
+    db: Session = Depends(get_db)
+):
+    """Display job details page"""
+    try:
+        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found")
+        
+        # Get poster information
+        poster = db.query(User).get(job.posted_by)
+        
+        return templates.TemplateResponse("job_detail.html", {
+            "request": request,
+            "job": job,
+            "poster": poster
+        })
+        
+    except Exception as e:
+        logger.error(f"Job detail error: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred while loading job details"
+        )
+
+@router.post("/jobs/{job_id}/apply")
+async def apply_for_job(
+    request: Request,
+    job_id: int,
+    cover_letter: str = Form(...),
+    db: Session = Depends(get_db)
+):
+    """Apply for a job (all users can apply)"""
+    try:
+        # Get current user from session
+        current_user = get_user_from_session(request)
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Please log in.")
+        
+        # Check if job exists and is active
+        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found or inactive")
+        
+        # Check if user is applying to their own job
+        if job.posted_by == current_user.id:
+            raise HTTPException(status_code=400, detail="Cannot apply to your own job posting")
+        
+        # In a real application, you would create a JobApplication record here
+        # For now, we'll just return a success message
+        
+        logger.info(f"User {current_user.username} applied for job '{job.title}'")
+        
+        return {
+            "message": "Application submitted successfully!", 
+            "status": "success"
+        }
+        
+    except Exception as e:
+        logging.error(f"Error applying for job: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error applying for job: {str(e)}")
+
+@router.delete("/jobs/{job_id}")
+async def delete_job(
+    request: Request,
+    job_id: int,
+    db: Session = Depends(get_db)
+):
+    """Delete a job (only the poster can delete)"""
+    try:
+        # Get current user from session
+        current_user = get_user_from_session(request)
+        if not current_user:
+            raise HTTPException(status_code=401, detail="Please log in.")
+        
+        # Check if job exists
+        job = db.query(Job).filter(Job.id == job_id).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found")
+        
+        # Check if user is the poster
+        if job.posted_by != current_user.id:
+            raise HTTPException(status_code=403, detail="Only the job poster can delete this job")
+        
+        # Soft delete by setting is_active to False
+        job.is_active = False
+        db.commit()
+        
+        logger.info(f"Job '{job.title}' deleted by user {current_user.username}")
+        
+        return {"message": "Job deleted successfully!", "status": "success"}
+        
+    except Exception as e:
+        db.rollback()
+        logging.error(f"Error deleting job: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error deleting job: {str(e)}")

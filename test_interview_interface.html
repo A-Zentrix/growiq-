@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Interview Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interview Interface Test</h1>
+    
+    <div class="test-section">
+        <h2>Test Interview Interface</h2>
+        <p>Click the button below to test the interview interface:</p>
+        <button class="btn" onclick="testInterviewInterface()">Open Interview Interface</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test with Sample Data</h2>
+        <p>Test the interface with sample interview data:</p>
+        <button class="btn btn-secondary" onclick="testWithSampleData()">Test with Sample Data</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Current Test Data</h2>
+        <div id="currentData">No data loaded</div>
+        <button class="btn btn-secondary" onclick="clearTestData()">Clear Test Data</button>
+    </div>
+
+    <script>
+        function testInterviewInterface() {
+            // Create sample interview data
+            const sampleData = {
+                id: 'test_session_123',
+                jobDescription: 'Software Engineer position at a tech company',
+                interviewType: 'Technical Interview',
+                questionCount: 6,
+                startTime: new Date().toISOString(),
+                questions: [
+                    'Can you explain the difference between REST and GraphQL APIs?',
+                    'How would you handle a memory leak in a Node.js application?',
+                    'Describe your experience with microservices architecture.',
+                    'What is the time complexity of binary search?',
+                    'How do you ensure code quality in a team environment?',
+                    'Explain the concept of event-driven programming.'
+                ],
+                currentQuestionIndex: 0,
+                answers: [],
+                scores: []
+            };
+            
+            // Store in localStorage
+            localStorage.setItem('interview_test_session_123', JSON.stringify(sampleData));
+            
+            // Open interview interface
+            window.open('/interview/interface?id=test_session_123&type=technical&count=6', '_blank');
+        }
+        
+        function testWithSampleData() {
+            // Create more realistic test data
+            const testData = {
+                id: 'real_test_session',
+                jobDescription: 'Senior Frontend Developer with React and TypeScript experience. The role involves building scalable web applications, mentoring junior developers, and collaborating with design and backend teams.',
+                interviewType: 'Technical Interview',
+                questionCount: 8,
+                startTime: new Date().toISOString(),
+                questions: [
+                    'How do you handle state management in large React applications?',
+                    'Can you explain the Virtual DOM and how it improves performance?',
+                    'What are your strategies for optimizing bundle size in web applications?',
+                    'How do you ensure accessibility in your frontend code?',
+                    'Describe a challenging bug you encountered and how you solved it.',
+                    'How do you approach testing in frontend development?',
+                    'What\'s your experience with modern CSS frameworks and methodologies?',
+                    'How do you stay updated with frontend development trends?'
+                ],
+                currentQuestionIndex: 0,
+                answers: [],
+                scores: []
+            };
+            
+            localStorage.setItem('interview_real_test_session', JSON.stringify(testData));
+            
+            window.open('/interview/interface?id=real_test_session&type=technical&count=8', '_blank');
+        }
+        
+        function clearTestData() {
+            // Clear all test interview data
+            const keys = Object.keys(localStorage);
+            keys.forEach(key => {
+                if (key.startsWith('interview_test_') || key.startsWith('interview_real_test_')) {
+                    localStorage.removeItem(key);
+                }
+            });
+            
+            updateCurrentDataDisplay();
+        }
+        
+        function updateCurrentDataDisplay() {
+            const dataDiv = document.getElementById('currentData');
+            const keys = Object.keys(localStorage);
+            const interviewKeys = keys.filter(key => key.startsWith('interview_'));
+            
+            if (interviewKeys.length === 0) {
+                dataDiv.innerHTML = '<p>No interview data found</p>';
+            } else {
+                let html = '<h3>Found Interview Data:</h3><ul>';
+                interviewKeys.forEach(key => {
+                    try {
+                        const data = JSON.parse(localStorage.getItem(key));
+                        html += `<li><strong>${key}</strong>: ${data.interviewType} (${data.questionCount} questions)</li>`;
+                    } catch (e) {
+                        html += `<li><strong>${key}</strong>: Invalid data</li>`;
+                    }
+                });
+                html += '</ul>';
+                dataDiv.innerHTML = html;
+            }
+        }
+        
+        // Update display on page load
+        document.addEventListener('DOMContentLoaded', updateCurrentDataDisplay);
+    </script>
+</body>
+</html>

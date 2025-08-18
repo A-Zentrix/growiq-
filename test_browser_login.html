@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login JavaScript</title>
+</head>
+<body>
+    <h1>Test Login JavaScript</h1>
+    
+    <div class="container">
+        <form id="loginForm">
+            <input type="text" id="loginIdentifier" placeholder="Email or Username" value="test@careerconnect.com">
+            <input type="password" id="loginPassword" placeholder="Password" value="TestPass123!">
+            <button type="submit">Login</button>
+        </form>
+        
+        <div id="loadingSpinner" class="hidden">Loading...</div>
+        <div id="notificationContainer"></div>
+    </div>
+    
+    <script>
+        // Test the login function
+        async function testLogin() {
+            const formData = new FormData();
+            formData.append('identifier', 'test@careerconnect.com');
+            formData.append('password', 'TestPass123!');
+            
+            try {
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Login successful:', data);
+                    
+                    if (data.redirect_url) {
+                        console.log('Redirecting to:', data.redirect_url);
+                        // Simulate redirect
+                        alert(`Login successful! Would redirect to: ${data.redirect_url}`);
+                    }
+                } else {
+                    console.log('Login failed:', response.status);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+            }
+        }
+        
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Page loaded, testing login...');
+            testLogin();
+        });
+    </script>
+</body>
+</html>

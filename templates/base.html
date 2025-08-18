@@ -9,15 +9,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="/static/css/style.css">
     
     {% block head %}{% endblock %}
 </head>
 <body>
     {% block content %}{% endblock %}
     
-    <!-- Custom JavaScript -->
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <!-- Custom JavaScript - only load dashboard.js if not on login page -->
+    {% if request.path != '/login' %}
+    <script src="/static/js/dashboard.js"></script>
+    {% endif %}
     
     {% block scripts %}{% endblock %}
 </body>

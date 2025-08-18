@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} at {{ job.company }} - CareerConnect</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 2rem 0 1rem 0;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+        
+        .back-link:hover {
+            color: #3b82f6;
+        }
+        
+        /* Job Header */
+        .job-header {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af, #10b981);
+        }
+        
+        .job-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .job-company {
+            font-size: 1.5rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .job-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .meta-item:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+        
+        .meta-item .icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .meta-content h4 {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+        
+        .meta-content p {
+            margin: 0;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1.1rem;
+        }
+        
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .apply-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .save-btn {
+            padding: 1rem 2.5rem;
+            background: #f1f5f9;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .save-btn:hover {
+            background: #e2e8f0;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+        
+        /* Job Content */
+        .job-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .content-section {
+            margin-bottom: 3rem;
+        }
+        
+        .content-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            color: #3b82f6;
+        }
+        
+        .section-content {
+            color: #475569;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .section-content ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .section-content li {
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+        
+        .section-content li::before {
+            content: '•';
+            color: #3b82f6;
+            font-weight: bold;
+            position: absolute;
+            left: -1.5rem;
+        }
+        
+        /* Poster Info */
+        .poster-info {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 2rem;
+        }
+        
+        .poster-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .poster-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .poster-details h4 {
+            margin: 0;
+            color: #1e293b;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .poster-details p {
+            margin: 0.25rem 0 0 0;
+            color: #64748b;
+            font-size: 1rem;
+        }
+        
+        .poster-badge {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+            margin-left: auto;
+        }
+        
+        .poster-info p:last-child {
+            margin: 0;
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Application Form */
+        .application-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .form-title i {
+            color: #10b981;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+        
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .submit-application-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-application-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .submit-application-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Alerts */
+        .alert {
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .job-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .job-title {
+                font-size: 2rem;
+            }
+            
+            .job-meta {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-actions {
+                flex-direction: column;
+            }
+            
+            .apply-btn,
+            .save-btn {
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .job-content,
+            .application-form {
+                padding: 1.5rem;
+            }
+            
+            .poster-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .poster-badge {
+                margin: 1rem 0 0 0;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 0.5rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/jobs" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Jobs
+        </a>
+        
+        <div class="job-header">
+            <h1 class="job-title">{{ job.title }}</h1>
+            <p class="job-company">{{ job.company }}</p>
+            
+            <div class="job-meta">
+                <div class="meta-item">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="meta-content">
+                        <h4>Location</h4>
+                        <p>{{ job.location }}</p>
+                    </div>
+                </div>
+                
+                <div class="meta-item">
+                    <div class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="meta-content">
+                        <h4>Job Type</h4>
+                        <p>{{ job.job_type|title }}</p>
+                    </div>
+                </div>
+                
+                {% if job.salary_range %}
+                <div class="meta-item">
+                    <div class="icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="meta-content">
+                        <h4>Salary</h4>
+                        <p>{{ job.salary_range }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="meta-item">
+                    <div class="icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="meta-content">
+                        <h4>Posted</h4>
+                        <p>{{ job.posted_at.strftime('%B %d, %Y') }}</p>
+                    </div>
+                </div>
+                
+                {% if job.application_deadline %}
+                <div class="meta-item">
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="meta-content">
+                        <h4>Deadline</h4>
+                        <p>{{ job.application_deadline.strftime('%B %d, %Y') }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="job-actions">
+                <a href="#apply" class="apply-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Apply Now
+                </a>
+                <button class="save-btn" onclick="saveJob()">
+                    <i class="fas fa-bookmark"></i>
+                    Save Job
+                </button>
+            </div>
+        </div>
+        
+        <div class="job-content">
+            {% if job.description %}
+            <div class="content-section">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Job Description
+                </h2>
+                <div class="section-content">
+                    {{ job.description|safe }}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if job.requirements %}
+            <div class="content-section">
+                <h2 class="section-title">
+                    <i class="fas fa-list-check"></i>
+                    Requirements & Qualifications
+                </h2>
+                <div class="section-content">
+                    {{ job.requirements|safe }}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if job.benefits %}
+            <div class="content-section">
+                <h2 class="section-title">
+                    <i class="fas fa-gift"></i>
+                    Benefits & Perks
+                </h2>
+                <div class="section-content">
+                    {{ job.benefits|safe }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        {% if poster %}
+        <div class="poster-info">
+            <div class="poster-header">
+                <div class="poster-avatar">
+                    {{ poster.full_name[0]|upper }}
+                </div>
+                <div class="poster-details">
+                    <h4>{{ poster.full_name }}</h4>
+                    <p>{{ poster.title or 'HR Professional' }}</p>
+                </div>
+                <span class="poster-badge">Verified Company</span>
+            </div>
+            <p>This job was posted by a verified company representative. You can trust the authenticity of this opportunity and feel confident about the company's legitimacy.</p>
+        </div>
+        {% endif %}
+        
+        <div id="apply" class="application-form">
+            <h2 class="form-title">
+                <i class="fas fa-rocket"></i>
+                Apply for this Position
+            </h2>
+            
+            <div id="alert" class="alert"></div>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter *</label>
+                    <textarea 
+                        id="coverLetter" 
+                        name="cover_letter" 
+                        required 
+                        placeholder="Tell us why you're interested in this position and why you'd be a great fit. Include your relevant experience, skills, and what excites you about this opportunity..."
+                    ></textarea>
+                </div>
+                
+                <button type="submit" class="submit-application-btn" id="submitBtn">
+                    <span id="submitText">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit Application
+                    </span>
+                    <span id="submitLoading" style="display: none;">
+                        <i class="fas fa-spinner"></i>
+                        Submitting...
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitLoading = document.getElementById('submitLoading');
+            const alert = document.getElementById('alert');
+            
+            // Disable submit button and show loading
+            submitBtn.disabled = true;
+            submitText.style.display = 'none';
+            submitLoading.style.display = 'inline';
+            
+            try {
+                const formData = new FormData(this);
+                
+                const response = await fetch('/jobs/{{ job.id }}/apply', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showAlert('🎉 Application submitted successfully! We\'ll review your application and be in touch soon.', 'success');
+                    this.reset();
+                } else {
+                    showAlert(result.detail || '❌ Error submitting application. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('🌐 Network error. Please check your connection and try again.', 'error');
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitText.style.display = 'inline';
+                submitLoading.style.display = 'none';
+            }
+        });
+        
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            // Auto-hide after 6 seconds
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 6000);
+        }
+        
+        function saveJob() {
+            // Toggle save state
+            const saveBtn = document.querySelector('.save-btn');
+            const icon = saveBtn.querySelector('i');
+            const isSaved = saveBtn.classList.contains('saved');
+            
+            if (isSaved) {
+                saveBtn.classList.remove('saved');
+                icon.className = 'fas fa-bookmark';
+                saveBtn.innerHTML = '<i class="fas fa-bookmark"></i> Save Job';
+                showAlert('💾 Job removed from saved jobs', 'success');
+            } else {
+                saveBtn.classList.add('saved');
+                icon.className = 'fas fa-bookmark';
+                saveBtn.innerHTML = '<i class="fas fa-bookmark"></i> Saved!';
+                showAlert('💾 Job saved to your favorites', 'success');
+            }
+        }
+        
+        // Smooth scroll to application form
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to meta items
+            const metaItems = document.querySelectorAll('.meta-item');
+            metaItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

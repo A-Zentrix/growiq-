@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-toggle" id="sidebar-toggle">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        
+        <div class="logo">
+            <i class="fas fa-network-wired"></i>
+            <span class="text">ProDash</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li>
+                    <a href="/" class="nav-link" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt icon"></i>
+                        <span class="text">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/profile" class="nav-link" data-page="profile">
+                        <i class="fas fa-user icon"></i>
+                        <span class="text">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/connections" class="nav-link active" data-page="connections">
+                        <i class="fas fa-users icon"></i>
+                        <span class="text">Connections</span>
+                        <span class="notification-badge">{{ stats.total_connections if stats else 0 }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/jobs" class="nav-link" data-page="jobs">
+                        <i class="fas fa-briefcase icon"></i>
+                        <span class="text">Jobs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/messages" class="nav-link" data-page="messages">
+                        <i class="fas fa-envelope icon"></i>
+                        <span class="text">Messages</span>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/notifications" class="nav-link" data-page="notifications">
+                        <i class="fas fa-bell icon"></i>
+                        <span class="text">Notifications</span>
+                        <span class="notification-badge">{{ stats.unread_notifications if stats else 0 }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/analytics" class="nav-link" data-page="analytics">
+                        <i class="fas fa-chart-line icon"></i>
+                        <span class="text">Analytics</span>
+                    </a>
+                </li>
+                <li class="logout-item">
+                    <form action="/logout" method="POST" style="margin: 0;">
+                        <button type="submit" class="nav-link logout-btn">
+                            <i class="fas fa-sign-out-alt icon"></i>
+                            <span class="text">Logout</span>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content-wrapper">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search connections, people, companies..." id="searchInput">
+            <button class="search-btn" id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <div class="user-profile-dropdown">
+            <button class="user-profile-btn" id="user-profile-btn">
+                <img src="/static/uploads/{{ user.profile_image or 'default-avatar.svg' }}" alt="Profile" class="user-avatar">
+                <span class="user-name">{{ user.full_name }}</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+                <a href="/profile" class="dropdown-item">
+                    <i class="fas fa-user"></i>
+                    View Profile
+                </a>
+                <a href="/settings" class="dropdown-item">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <form action="/logout" method="POST" style="margin: 0;">
+                    <button type="submit" class="dropdown-item logout-dropdown">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sign Out
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Connections Page -->
+        <div class="page active" id="connections-page">
+            <div class="page-header">
+                <h1>Your Professional Network</h1>
+                <p>Manage your connections and grow your professional network.</p>
+            </div>
+
+            <!-- Connection Stats -->
+            <div class="dashboard-grid">
+                <div class="widget interactive-element">
+                    <div class="widget-header">
+                        <span class="widget-title">Total Connections</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value text-gradient">{{ stats.total_connections if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-trending-up"></i>
+                        <span>+12 this month</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Active connections</small>
+                    </div>
+                </div>
+
+                <div class="widget interactive-element">
+                    <div class="widget-header">
+                        <span class="widget-title">Pending Requests</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value text-gradient">{{ stats.pending_requests if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-clock"></i>
+                        <span>Awaiting response</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Connection requests</small>
+                    </div>
+                </div>
+
+                <div class="widget interactive-element">
+                    <div class="widget-header">
+                        <span class="widget-title">Mutual Connections</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value text-gradient">{{ stats.mutual_connections if stats else 0 }}</div>
+                    <div class="widget-change">
+                        <i class="fas fa-link"></i>
+                        <span>Shared network</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Common connections</small>
+                    </div>
+                </div>
+
+                <div class="widget interactive-element">
+                    <div class="widget-header">
+                        <span class="widget-title">Network Growth</span>
+                        <div class="widget-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="widget-value text-gradient">+24%</div>
+                    <div class="widget-change">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>This quarter</span>
+                    </div>
+                    <div class="widget-footer">
+                        <small class="text-secondary">Growth rate</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connection Management Tabs -->
+            <div class="connections-tabs">
+                <button class="tab-btn active" data-tab="my-connections">
+                    <i class="fas fa-users"></i>
+                    My Connections
+                </button>
+                <button class="tab-btn" data-tab="pending-requests">
+                    <i class="fas fa-user-clock"></i>
+                    Pending Requests
+                    {% if stats.pending_requests and stats.pending_requests > 0 %}
+                    <span class="tab-badge">{{ stats.pending_requests }}</span>
+                    {% endif %}
+                </button>
+                <button class="tab-btn" data-tab="sent-requests">
+                    <i class="fas fa-paper-plane"></i>
+                    Sent Requests
+                </button>
+                <button class="tab-btn" data-tab="suggestions">
+                    <i class="fas fa-lightbulb"></i>
+                    Suggestions
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- My Connections Tab -->
+                <div class="tab-pane active" id="my-connections">
+                    <div class="connections-header">
+                        <h2>Your Connections</h2>
+                        <div class="connections-filters">
+                            <select id="connection-sort" class="filter-select">
+                                <option value="recent">Most Recent</option>
+                                <option value="name">Name A-Z</option>
+                                <option value="company">Company</option>
+                                <option value="mutual">Most Mutual</option>
+                            </select>
+                            <input type="text" placeholder="Search connections..." class="filter-search" id="connection-search">
+                        </div>
+                    </div>
+                    
+                    <div class="connections-grid" id="connections-grid">
+                        {% for connection in connections %}
+                        <div class="connection-card" data-connection-id="{{ connection.id }}">
+                            <div class="connection-header">
+                                <img src="/static/uploads/{{ connection.profile_image or 'default-avatar.svg' }}" alt="Profile" class="connection-avatar">
+                                <div class="connection-info">
+                                    <h3>{{ connection.full_name }}</h3>
+                                    <p class="connection-title">{{ connection.title or 'Professional' }}</p>
+                                    <p class="connection-company">{{ connection.company or 'Company' }}</p>
+                                    <div class="connection-mutual">
+                                        <i class="fas fa-link"></i>
+                                        <span>{{ connection.mutual_count or 0 }} mutual connections</span>
+                                    </div>
+                                </div>
+                                <div class="connection-actions">
+                                    <button class="btn-secondary btn-modern btn-sm" onclick="sendMessage({{ connection.id }})">
+                                        <i class="fas fa-envelope"></i>
+                                        Message
+                                    </button>
+                                    <button class="btn-primary btn-modern btn-sm" onclick="viewProfile({{ connection.id }})">
+                                        <i class="fas fa-eye"></i>
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Pending Requests Tab -->
+                <div class="tab-pane" id="pending-requests">
+                    <div class="connections-header">
+                        <h2>Connection Requests</h2>
+                        <p class="text-secondary">Review and respond to connection requests from other professionals.</p>
+                    </div>
+                    
+                    <div class="requests-container" id="requests-container">
+                        {% for request in pending_requests %}
+                        <div class="request-card" data-request-id="{{ request.id }}">
+                            <div class="request-header">
+                                <img src="/static/uploads/{{ request.sender.profile_image or 'default-avatar.svg' }}" alt="Profile" class="request-avatar">
+                                <div class="request-info">
+                                    <h3>{{ request.sender.full_name }}</h3>
+                                    <p class="request-title">{{ request.sender.title or 'Professional' }}</p>
+                                    <p class="request-company">{{ request.sender.company or 'Company' }}</p>
+                                    {% if request.message %}
+                                    <p class="request-message">{{ request.message }}</p>
+                                    {% endif %}
+                                    <div class="request-mutual">
+                                        <i class="fas fa-link"></i>
+                                        <span>{{ request.mutual_count or 0 }} mutual connections</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn-primary btn-modern" onclick="acceptRequest({{ request.id }})">
+                                    <i class="fas fa-check"></i>
+                                    Accept
+                                </button>
+                                <button class="btn-secondary btn-modern" onclick="declineRequest({{ request.id }})">
+                                    <i class="fas fa-times"></i>
+                                    Decline
+                                </button>
+                                <button class="btn-secondary btn-modern btn-sm" onclick="viewProfile({{ request.sender.id }})">
+                                    <i class="fas fa-eye"></i>
+                                    View Profile
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Sent Requests Tab -->
+                <div class="tab-pane" id="sent-requests">
+                    <div class="connections-header">
+                        <h2>Sent Requests</h2>
+                        <p class="text-secondary">Track the status of your connection requests.</p>
+                    </div>
+                    
+                    <div class="sent-requests-container" id="sent-requests-container">
+                        {% for request in sent_requests %}
+                        <div class="sent-request-card" data-request-id="{{ request.id }}">
+                            <div class="sent-request-header">
+                                <img src="/static/uploads/{{ request.receiver.profile_image or 'default-avatar.svg' }}" alt="Profile" class="sent-request-avatar">
+                                <div class="sent-request-info">
+                                    <h3>{{ request.receiver.full_name }}</h3>
+                                    <p class="sent-request-title">{{ request.receiver.title or 'Professional' }}</p>
+                                    <p class="sent-request-company">{{ request.receiver.company or 'Company' }}</p>
+                                    <div class="sent-request-status">
+                                        <span class="status-badge status-pending">Pending</span>
+                                        <span class="sent-date">Sent {{ request.created_at.strftime('%b %d, %Y') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sent-request-actions">
+                                <button class="btn-secondary btn-modern btn-sm" onclick="withdrawRequest({{ request.id }})">
+                                    <i class="fas fa-undo"></i>
+                                    Withdraw
+                                </button>
+                                <button class="btn-secondary btn-modern btn-sm" onclick="viewProfile({{ request.receiver.id }})">
+                                    <i class="fas fa-eye"></i>
+                                    View Profile
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Suggestions Tab -->
+                <div class="tab-pane" id="suggestions">
+                    <div class="connections-header">
+                        <h2>People You May Know</h2>
+                        <p class="text-secondary">Discover professionals in your network and industry.</p>
+                    </div>
+                    
+                    <div class="suggestions-container" id="suggestions-container">
+                        {% for suggestion in suggestions %}
+                        <div class="suggestion-card" data-suggestion-id="{{ suggestion.id }}">
+                            <div class="suggestion-header">
+                                <img src="/static/uploads/{{ suggestion.profile_image or 'default-avatar.svg' }}" alt="Profile" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h3>{{ suggestion.full_name }}</h3>
+                                    <p class="suggestion-title">{{ suggestion.title or 'Professional' }}</p>
+                                    <p class="suggestion-company">{{ suggestion.company or 'Company' }}</p>
+                                    <div class="suggestion-reason">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>{{ suggestion.reason or 'Based on your industry' }}</span>
+                                    </div>
+                                    <div class="suggestion-mutual">
+                                        <i class="fas fa-link"></i>
+                                        <span>{{ suggestion.mutual_count or 0 }} mutual connections</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="suggestion-actions">
+                                <button class="btn-primary btn-modern" onclick="sendConnectionRequest({{ suggestion.id }})">
+                                    <i class="fas fa-user-plus"></i>
+                                    Connect
+                                </button>
+                                <button class="btn-secondary btn-modern btn-sm" onclick="viewProfile({{ suggestion.id }})">
+                                    <i class="fas fa-eye"></i>
+                                    View Profile
+                                </button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Connection Request Modal -->
+<div class="modal" id="connection-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Send Connection Request</h2>
+            <button class="modal-close" id="connection-modal-close">&times;</button>
+        </div>
+        <form id="connection-request-form" class="connection-form">
+            <div class="form-group">
+                <label for="connection-message">Personal Message (Optional)</label>
+                <textarea name="message" id="connection-message" rows="4" class="form-textarea" 
+                          placeholder="Add a personal note to your connection request..."></textarea>
+                <div class="char-counter">
+                    <span id="message-char-count">0</span>/300 characters
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary btn-modern" id="cancel-connection">Cancel</button>
+                <button type="submit" class="btn-primary btn-modern">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Profile View Modal -->
+<div class="modal" id="profile-modal">
+    <div class="modal-content profile-modal-content">
+        <div class="modal-header">
+            <h2>Professional Profile</h2>
+            <button class="modal-close" id="profile-modal-close">&times;</button>
+        </div>
+        <div class="profile-modal-body" id="profile-modal-body">
+            <!-- Profile content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions Floating Menu -->
+<div class="floating-actions" id="floating-actions">
+    <div class="fab-main" id="fab-main">
+        <i class="fas fa-plus"></i>
+    </div>
+    <div class="fab-menu" id="fab-menu">
+        <button class="fab-item" data-action="connect" title="Find Connections">
+            <i class="fas fa-user-plus"></i>
+        </button>
+        <button class="fab-item" data-action="message" title="Send Message">
+            <i class="fas fa-envelope"></i>
+        </button>
+        <button class="fab-item" data-action="invite" title="Invite Colleagues">
+            <i class="fas fa-envelope-open-text"></i>
+        </button>
+        <button class="fab-item" data-action="export" title="Export Network">
+            <i class="fas fa-download"></i>
+        </button>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/connections.js"></script>
+{% endblock %}

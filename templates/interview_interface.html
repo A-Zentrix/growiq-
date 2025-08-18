@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview - CareerConnect</title>
+    <link rel="stylesheet" href="/static/css/interview_interface.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="interview-container">
+        <!-- Header -->
+        <div class="interview-header">
+            <div class="header-left">
+                <button class="btn-back" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h1>Mock Interview Session</h1>
+            </div>
+            <div class="header-right">
+                <div class="interview-info">
+                    <span class="interview-type" id="interviewTypeDisplay">Technical Interview</span>
+                    <span class="question-counter" id="questionCounter">Question 1 of 6</span>
+                    <div class="ai-status" id="aiStatus">
+                        <i class="fas fa-robot"></i>
+                        <span id="aiStatusText">AI Available</span>
+                    </div>
+                </div>
+                <div class="timer" id="mainTimer">00:00</div>
+            </div>
+        </div>
+
+        <!-- Main Interview Area -->
+        <div class="interview-main">
+            <!-- Left Panel - Video and Questions -->
+            <div class="left-panel">
+                <!-- Video Area -->
+                <div class="video-container">
+                    <div class="video-placeholder" id="videoPlaceholder">
+                        <i class="fas fa-video"></i>
+                        <p>Camera will activate when interview starts</p>
+                    </div>
+                    <video id="userVideo" autoplay muted style="display: none;"></video>
+                    <div class="video-overlay">
+                        <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+                            <i class="fas fa-circle recording-pulse"></i>
+                            <span>Recording</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Question Display -->
+                <div class="question-display">
+                    <h3>Current Question:</h3>
+                    <div class="question-text" id="currentQuestionText">
+                        Loading question...
+                    </div>
+                    <div class="question-actions">
+                        <button class="btn btn-secondary" onclick="repeatQuestion()">
+                            <i class="fas fa-redo"></i> Repeat Question
+                        </button>
+                        <button class="btn btn-primary" onclick="startAnswer()" id="startAnswerBtn">
+                            <i class="fas fa-microphone"></i> Start Answer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Controls and Progress -->
+            <div class="right-panel">
+                <!-- Interview Controls -->
+                <div class="interview-controls">
+                    <div class="control-group">
+                        <button class="btn btn-primary" onclick="startAnswer()" id="micBtn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <span>Microphone</span>
+                    </div>
+                    <div class="control-group">
+                        <button class="btn btn-secondary" onclick="toggleVideo()" id="videoBtn">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <span>Camera</span>
+                    </div>
+                    <div class="control-group">
+                        <button class="btn btn-danger" onclick="endInterview()" id="endBtn">
+                            <i class="fas fa-phone-slash"></i>
+                        </button>
+                        <span>End Interview</span>
+                    </div>
+                </div>
+
+                <!-- Answer Recording Section -->
+                <div class="answer-section" id="answerSection" style="display: none;">
+                    <h3>Recording Your Answer</h3>
+                    <div class="recording-status">
+                        <div class="recording-timer" id="answerTimer">00:00</div>
+                        <div class="recording-controls">
+                            <button class="btn btn-danger" onclick="stopAnswer()">
+                                <i class="fas fa-stop"></i> Stop Recording
+                            </button>
+                            <button class="btn btn-secondary" onclick="skipQuestion()">
+                                <i class="fas fa-forward"></i> Skip
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interview Progress -->
+                <div class="progress-section">
+                    <h3>Interview Progress</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0% Complete</div>
+                </div>
+
+                <!-- Question Navigation -->
+                <div class="navigation-section">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn btn-outline" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i> Fullscreen
+                    </button>
+                    <button class="btn btn-outline" onclick="toggleMute()">
+                        <i class="fas fa-volume-mute"></i> Mute
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Panel - Chat and Notes -->
+        <div class="bottom-panel">
+            <div class="panel-tabs">
+                <button class="tab-btn active" onclick="switchTab('chat')">Chat</button>
+                <button class="tab-btn" onclick="switchTab('notes')">Notes</button>
+                <button class="tab-btn" onclick="switchTab('feedback')">Feedback</button>
+            </div>
+
+            <!-- Chat Tab -->
+            <div class="tab-content active" id="chatTab">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system">
+                        <span class="message-time">00:00</span>
+                        <span class="message-text">Interview session started. Good luck!</span>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type a message...">
+                    <button onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div class="tab-content" id="notesTab">
+                <div class="notes-container">
+                    <textarea id="notesInput" placeholder="Take notes during your interview..."></textarea>
+                    <button class="btn btn-primary" onclick="saveNotes()">
+                        <i class="fas fa-save"></i> Save Notes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feedback Tab -->
+            <div class="tab-content" id="feedbackTab">
+                <div class="feedback-container" id="feedbackContainer">
+                    <p>Complete questions to see feedback here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>Preparing Interview...</h3>
+            <p>Please wait while we set up your interview session.</p>
+        </div>
+    </div>
+
+    <!-- End Interview Modal -->
+    <div class="modal" id="endInterviewModal">
+        <div class="modal-content">
+            <h3>End Interview Session?</h3>
+            <p>Are you sure you want to end this interview? Your progress will be saved.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeEndModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmEndInterview()">End Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/interview_interface.js"></script>
+</body>
+</html>

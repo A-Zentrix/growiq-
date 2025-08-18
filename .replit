@@ -1,12 +1,12 @@
 modules = ["python-3.11"]
 
 [nix]
-channel = "stable-25_05"
+channel = "stable-23.11"
 packages = ["openssl", "postgresql"]
 
 [deployment]
-deploymentTarget = "autoscale"
-run = ["gunicorn", "--bind", "0.0.0.0:5000", "main:app"]
+deploymentTarget = "cloudrun"
+run = ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port 8000"]
 
 [workflows]
 runButton = "Project"
@@ -32,3 +32,6 @@ waitForPort = 5000
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[env]
+PYTHONPATH = "${PYTHONPATH}:${REPL_HOME}"

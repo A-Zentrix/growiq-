@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Image Posting - CareerConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background: #52328B;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #6a4fa8;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #17a2b8; }
+        .image-preview {
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            text-align: center;
+            background: #f9f9f9;
+            display: none;
+        }
+        .image-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 4px;
+        }
+        .remove-image {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Image Posting Functionality</h1>
+    
+    <div class="test-container">
+        <h2>Test Image Post Creation</h2>
+        <form id="testPostForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="content">Post Content:</label>
+                <textarea id="content" name="content" placeholder="What's on your mind?" required rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="post_type">Post Type:</label>
+                <select id="post_type" name="post_type">
+                    <option value="general">General</option>
+                    <option value="job">Job</option>
+                    <option value="event">Event</option>
+                    <option value="announcement">Announcement</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="image">Image (optional):</label>
+                <input type="file" id="image" name="image" accept="image/*" onchange="handleImageSelect(event)">
+            </div>
+            
+            <div class="form-group">
+                <label for="is_public">Visibility:</label>
+                <select id="is_public" name="is_public">
+                    <option value="true">Public</option>
+                    <option value="false">Connections Only</option>
+                </select>
+            </div>
+            
+            <button type="submit">Create Post</button>
+            <button type="button" onclick="clearForm()">Clear Form</button>
+        </form>
+        
+        <div id="imagePreview" class="image-preview">
+            <strong>Image Preview:</strong><br>
+            <img id="previewImg" src="" alt="Preview">
+            <div id="imageInfo"></div>
+            <button type="button" class="remove-image" onclick="removeImage()">Remove Image</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test Authentication Status</h2>
+        <button onclick="checkAuth()">Check Authentication</button>
+        <div id="authResult"></div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Test API Endpoints</h2>
+        <button onclick="testEndpoints()">Test Endpoints</button>
+        <div id="endpointResult"></div>
+    </div>
+
+    <script>
+        // Handle image selection
+        function handleImageSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                console.log('Image selected:', file.name, 'Size:', file.size, 'Type:', file.type);
+                
+                // Validate file size (max 16MB)
+                if (file.size > 16 * 1024 * 1024) {
+                    alert('Image file is too large. Please select an image under 16MB.');
+                    event.target.value = '';
+                    return;
+                }
+                
+                // Validate file type
+                const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Please select a valid image file (JPEG, PNG, GIF, WebP, or SVG).');
+                    event.target.value = '';
+                    return;
+                }
+                
+                // Show preview
+                showImagePreview(file);
+            }
+        }
+        
+        // Show image preview
+        function showImagePreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('imageInfo').innerHTML = 
+                    `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                document.getElementById('imagePreview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // Remove image
+        function removeImage() {
+            document.getElementById('image').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+        }
+        
+        // Clear form
+        function clearForm() {
+            document.getElementById('testPostForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('result').innerHTML = '';
+        }
+        
+        // Form submission
+        document.getElementById('testPostForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '<p class="info">Creating post...</p>';
+            
+            try {
+                const response = await fetch('/social/posts/create', {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || 'Failed to create post');
+                }
+                
+                const result = await response.json();
+                resultDiv.innerHTML = `<p class="success">✅ Post created successfully! ID: ${result.post_id}</p>`;
+                
+                // Clear form after success
+                clearForm();
+                
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        });
+        
+        // Check authentication
+        async function checkAuth() {
+            const resultDiv = document.getElementById('authResult');
+            resultDiv.innerHTML = '<p class="info">Checking authentication...</p>';
+            
+            try {
+                const response = await fetch('/auth/check-auth', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<p class="success">✅ Authenticated as: ${data.user.full_name}</p>`;
+                } else {
+                    resultDiv.innerHTML = '<p class="error">❌ Not authenticated</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Test endpoints
+        async function testEndpoints() {
+            const resultDiv = document.getElementById('endpointResult');
+            resultDiv.innerHTML = '<p class="info">Testing endpoints...</p>';
+            
+            try {
+                // Test social endpoint
+                const socialResponse = await fetch('/social/posts/create', {
+                    method: 'POST',
+                    body: new FormData(),
+                    credentials: 'include'
+                });
+                
+                let result = '<h4>Endpoint Test Results:</h4>';
+                result += `<p>Social endpoint: ${socialResponse.status} ${socialResponse.statusText}</p>`;
+                
+                // Test auth endpoint
+                const authResponse = await fetch('/auth/check-auth', {
+                    credentials: 'include'
+                });
+                result += `<p>Auth endpoint: ${authResponse.status} ${authResponse.statusText}</p>`;
+                
+                resultDiv.innerHTML = result;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ Error testing endpoints: ${error.message}</p>`;
+            }
+        }
+        
+        // Check auth on page load
+        window.addEventListener('load', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>

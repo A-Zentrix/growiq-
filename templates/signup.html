@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Sign Up</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/signup.css">
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-card">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">
+                    <h1>CareerConnect</h1>
+                    <p>Professional Networking Platform</p>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="signup-form" action="/auth/signup" method="POST">
+                <h2>Create Your Account</h2>
+                <p class="subtitle">Join thousands of professionals and grow your network</p>
+                
+                <!-- Username and Email Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                        </div>
+                        <small>Must be at least 3 characters long</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                        </div>
+                        <small>We'll never share your email</small>
+                    </div>
+                </div>
+                
+                <!-- Full Name and Company Row -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" id="full_name" name="full_name" placeholder="Your full name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-building"></i>
+                            <input type="text" id="company" name="company" placeholder="Your company (optional)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Password Row -->
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('password')"></i>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Password strength</span>
+                    </div>
+                    <small>Must be at least 8 characters long</small>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                        <i class="fas fa-eye-slash toggle-password" onclick="togglePassword('confirm_password')"></i>
+                    </div>
+                </div>
+                
+                <!-- Terms and Conditions -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms" name="agree_terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn-signup">
+                    <span class="btn-text">Create Account</span>
+                    <i class="fas fa-user-plus"></i>
+                </button>
+                
+                <!-- Login Link -->
+                <p class="login-link">
+                    Already have an account? 
+                    <a href="/auth/login">Sign in here</a>
+                </p>
+            </form>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Creating your account...</p>
+        </div>
+        
+        <!-- Notification Container -->
+        <div id="notificationContainer" class="notification-container"></div>
+    </div>
+    
+    <!-- Custom JavaScript -->
+    <script src="/static/js/signup.js"></script>
+    
+    <!-- Debug JavaScript -->
+    <script>
+        console.log('Signup page loaded');
+        
+        // Check if main JavaScript loaded
+        if (typeof signupUser === 'undefined') {
+            console.error('Main signup JavaScript not loaded properly');
+        } else {
+            console.log('Main signup JavaScript loaded successfully');
+        }
+        
+        // Check if form exists
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+            console.log('Signup form found');
+            console.log('Form action:', signupForm.action);
+            console.log('Form method:', signupForm.method);
+            
+            // Add fallback form submission
+            signupForm.addEventListener('submit', function(e) {
+                console.log('Fallback form submission triggered');
+                console.log('Form data:', new FormData(this));
+                
+                // If JavaScript is working, prevent default and handle via AJAX
+                if (typeof signupUser !== 'undefined') {
+                    e.preventDefault();
+                    console.log('Using AJAX signup');
+                    const userData = {
+                        username: document.getElementById('username').value,
+                        email: document.getElementById('email').value,
+                        full_name: document.getElementById('full_name').value,
+                        company: document.getElementById('company').value,
+                        password: document.getElementById('password').value
+                    };
+                    signupUser(userData);
+                } else {
+                    console.log('Using fallback form submission');
+                    // Let the form submit normally
+                }
+            });
+        } else {
+            console.error('Signup form not found');
+        }
+        
+        // Check for JavaScript errors
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript error:', e.error);
+        });
+        
+        // Test form elements
+        console.log('Testing form elements...');
+        const usernameInput = document.getElementById('username');
+        const emailInput = document.getElementById('email');
+        const fullNameInput = document.getElementById('full_name');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+        const agreeTermsInput = document.getElementById('agreeTerms');
+        const submitButton = document.querySelector('button[type="submit"]');
+        
+        console.log('Username input:', usernameInput ? 'found' : 'not found');
+        console.log('Email input:', emailInput ? 'found' : 'not found');
+        console.log('Full name input:', fullNameInput ? 'found' : 'not found');
+        console.log('Password input:', passwordInput ? 'found' : 'not found');
+        console.log('Confirm password input:', confirmPasswordInput ? 'found' : 'not found');
+        console.log('Agree terms input:', agreeTermsInput ? 'found' : 'not found');
+        console.log('Submit button:', submitButton ? 'found' : 'not found');
+    </script>
+</body>
+</html>
