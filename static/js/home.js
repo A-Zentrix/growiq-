@@ -23,6 +23,7 @@ function initializeDashboard() {
 function loadInitialData() {
     console.log('Loading initial data...');
     loadPosts();
+    loadMessagingData();
 }
 
 // Setup Event Listeners
@@ -105,6 +106,9 @@ function showSection(sectionName) {
         case 'notifications':
             break;
         case 'create-post':
+            break;
+        case 'messages':
+            loadMessagingData();
             break;
     }
     
@@ -1082,3 +1086,440 @@ window.showPostMenu = showPostMenu;
 window.openImageModal = openImageModal;
 window.respondToConnectionRequest = respondToConnectionRequest;
 window.viewProfile = viewProfile;
+
+// ==================== MESSAGING FUNCTIONS ====================
+
+// Global messaging variables
+let userConversations = [];
+let userConnections = [];
+let messagingStats = {
+    totalConversations: 0,
+    unreadMessages: 0,
+    activeChats: 0
+};
+
+// Load Messaging Data
+async function loadMessagingData() {
+    console.log('Loading messaging data...');
+    
+    try {
+        // Load conversations and connections in parallel
+        await Promise.all([
+            loadConversations(),
+            loadConnectionsForMessaging(),
+            loadMessagingStats()
+        ]);
+        
+        updateMessagingUI();
+    } catch (error) {
+        console.error('Error loading messaging data:', error);
+        showMessageAlert('Failed to load messaging data', 'error');
+    }
+}
+
+// Load Conversations
+async function loadConversations() {
+    try {
+        const response = await fetch('/messaging/conversations');
+        if (response.ok) {
+            const data = await response.json();
+            userConversations = data.conversations || [];
+            console.log('Loaded conversations:', userConversations.length);
+        } else {
+            throw new Error('Failed to load conversations');
+        }
+    } catch (error) {
+        console.error('Error loading conversations:', error);
+        userConversations = [];
+    }
+}
+
+// Load Connections for Messaging
+async function loadConnectionsForMessaging() {
+    try {
+        const response = await fetch('/connections/accepted');
+        if (response.ok) {
+            const data = await response.json();
+            userConnections = data.connections || [];
+            console.log('Loaded connections for messaging:', userConnections.length);
+        } else {
+            throw new Error('Failed to load connections');
+        }
+    } catch (error) {
+        console.error('Error loading connections:', error);
+        userConnections = [];
+    }
+}
+
+// Load Messaging Stats
+async function loadMessagingStats() {
+    try {
+        messagingStats.totalConversations = userConversations.length;
+        messagingStats.unreadMessages = userConversations.reduce((total, conv) => total + (conv.unread_count || 0), 0);
+        messagingStats.activeChats = userConversations.filter(conv => {
+            const lastMessageTime = new Date(conv.last_message?.timestamp || 0);
+            const now = new Date();
+            const hoursDiff = (now - lastMessageTime) / (1000 * 60 * 60);
+            return hoursDiff < 24; // Active if message within 24 hours
+        }).length;
+    } catch (error) {
+        console.error('Error calculating messaging stats:', error);
+    }
+}
+
+// Update Messaging UI
+function updateMessagingUI() {
+    updateMessagingStats();
+    updateConversationsPreview();
+    updateQuickComposer();
+}
+
+// Update Messaging Stats
+function updateMessagingStats() {
+    const totalConversationsEl = document.getElementById('totalConversations');
+    const unreadMessagesEl = document.getElementById('unreadMessages');
+    const activeChatsEl = document.getElementById('activeChats');
+    
+    if (totalConversationsEl) totalConversationsEl.textContent = messagingStats.totalConversations;
+    if (unreadMessagesEl) unreadMessagesEl.textContent = messagingStats.unreadMessages;
+    if (activeChatsEl) activeChatsEl.textContent = messagingStats.activeChats;
+}
+
+// Update Conversations Preview
+function updateConversationsPreview() {
+    const previewContainer = document.getElementById('conversationsPreview');
+    if (!previewContainer) return;
+    
+    if (userConversations.length === 0) {
+        previewContainer.innerHTML = `
+            <div class="no-messages-compact">
+                <i class="fas fa-comments"></i>
+                <h4>No conversations yet</h4>
+                <p>Start a conversation with your connections</p>
+            </div>
+        `;
+        return;
+    }
+    
+    // Show up to 5 recent conversations
+    const recentConversations = userConversations.slice(0, 5);
+    let html = '';
+    
+    recentConversations.forEach(conversation => {
+        const otherUser = conversation.other_user;
+        const lastMessage = conversation.last_message;
+        const unreadCount = conversation.unread_count || 0;
+        
+        html += `
+            <div class="compact-conversation" onclick="openConversationFromHome(${conversation.id}, '${otherUser.full_name}', '${otherUser.profile_image}')">
+                <div class="compact-avatar">
+                    <img src="${otherUser.profile_image || '/static/uploads/default-avatar.svg'}" 
+                         alt="${otherUser.full_name}" 
+                         onerror="this.src='/static/uploads/default-avatar.svg'">
+                </div>
+                <div class="compact-content">
+                    <h4 class="compact-name">${otherUser.full_name}</h4>
+                    <p class="compact-preview">${lastMessage?.content || 'No messages yet'}</p>
+                </div>
+                <div class="compact-meta">
+                    <span class="compact-time">${formatTimeForPreview(lastMessage?.timestamp)}</span>
+                    ${unreadCount > 0 ? `<span class="compact-unread">${unreadCount}</span>` : ''}
+                </div>
+            </div>
+        `;
+    });
+    
+    previewContainer.innerHTML = html;
+}
+
+// Update Quick Composer
+function updateQuickComposer() {
+    const quickMessageTo = document.getElementById('quickMessageTo');
+    if (!quickMessageTo) return;
+    
+    // Clear existing options except the first one
+    quickMessageTo.innerHTML = '<option value="">Select a connection...</option>';
+    
+    // Add connections as options
+    userConnections.forEach(connection => {
+        const option = document.createElement('option');
+        option.value = connection.id;
+        option.textContent = `${connection.full_name} - ${connection.title || 'Professional'}`;
+        quickMessageTo.appendChild(option);
+    });
+}
+
+// Open Conversation from Home Page
+function openConversationFromHome(conversationId, userName, userImage) {
+    // Redirect to messaging page with conversation selected
+    window.location.href = `/messaging?conversation=${conversationId}`;
+}
+
+// Show New Message Modal for Home Page
+function showNewMessageModal() {
+    // Create modal if it doesn't exist
+    let modal = document.getElementById('newMessageModal');
+    if (!modal) {
+        modal = createNewMessageModal();
+        document.body.appendChild(modal);
+    }
+    
+    // Populate connections list
+    updateModalConnectionsList();
+    
+    // Show modal
+    modal.style.display = 'block';
+}
+
+// Create New Message Modal
+function createNewMessageModal() {
+    const modal = document.createElement('div');
+    modal.id = 'newMessageModal';
+    modal.className = 'new-message-modal';
+    
+    modal.innerHTML = `
+        <div class="new-message-modal-content">
+            <div class="new-message-modal-header">
+                <h3>New Message</h3>
+                <button class="new-message-modal-close" onclick="closeNewMessageModal()">&times;</button>
+            </div>
+            <div class="new-message-modal-body">
+                <div class="search-connections">
+                    <input type="text" id="modalConnectionSearch" placeholder="Search your connections..." onkeyup="filterModalConnections()">
+                </div>
+                <div class="connections-list" id="modalConnectionsList">
+                    <!-- Connections will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    `;
+    
+    return modal;
+}
+
+// Update Modal Connections List
+function updateModalConnectionsList() {
+    const connectionsList = document.getElementById('modalConnectionsList');
+    if (!connectionsList) return;
+    
+    if (userConnections.length === 0) {
+        connectionsList.innerHTML = `
+            <div class="no-connections">
+                <i class="fas fa-users"></i>
+                <h3>No connections yet</h3>
+                <p>Connect with people to start messaging</p>
+            </div>
+        `;
+        return;
+    }
+    
+    let html = '';
+    userConnections.forEach(connection => {
+        html += `
+            <div class="connection-item" onclick="startQuickConversation(${connection.id}, '${connection.full_name}', '${connection.profile_image || '/static/uploads/default-avatar.svg'}')">
+                <div class="connection-avatar">
+                    <img src="${connection.profile_image || '/static/uploads/default-avatar.svg'}" 
+                         alt="${connection.full_name}" 
+                         onerror="this.src='/static/uploads/default-avatar.svg'">
+                </div>
+                <div class="connection-content">
+                    <h4>${connection.full_name}</h4>
+                    <p>${connection.title || 'Professional'}</p>
+                    <p class="company">${connection.company || ''}</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    connectionsList.innerHTML = html;
+}
+
+// Filter Modal Connections
+function filterModalConnections() {
+    const searchInput = document.getElementById('modalConnectionSearch');
+    const searchTerm = searchInput.value.toLowerCase();
+    const connectionItems = document.querySelectorAll('#modalConnectionsList .connection-item');
+    
+    connectionItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Close New Message Modal
+function closeNewMessageModal() {
+    const modal = document.getElementById('newMessageModal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Start Quick Conversation
+async function startQuickConversation(userId, userName, userImage) {
+    try {
+        const formData = new FormData();
+        formData.append('receiver_id', userId);
+        
+        const response = await fetch('/messaging/conversations', {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            closeNewMessageModal();
+            // Redirect to messaging page with new conversation
+            window.location.href = `/messaging?conversation=${data.conversation_id}`;
+        } else {
+            throw new Error('Failed to create conversation');
+        }
+    } catch (error) {
+        console.error('Error starting conversation:', error);
+        showMessageAlert('Failed to start conversation. Please try again.', 'error');
+    }
+}
+
+// Send Quick Message
+async function sendQuickMessage() {
+    const toSelect = document.getElementById('quickMessageTo');
+    const contentTextarea = document.getElementById('quickMessageContent');
+    
+    if (!toSelect || !contentTextarea) return;
+    
+    const receiverId = toSelect.value;
+    const content = contentTextarea.value.trim();
+    
+    if (!receiverId) {
+        showMessageAlert('Please select a recipient', 'error');
+        return;
+    }
+    
+    if (!content) {
+        showMessageAlert('Please enter a message', 'error');
+        return;
+    }
+    
+    try {
+        // First create conversation
+        const formData = new FormData();
+        formData.append('receiver_id', receiverId);
+        
+        const conversationResponse = await fetch('/messaging/conversations', {
+            method: 'POST',
+            body: formData
+        });
+        
+        if (!conversationResponse.ok) {
+            throw new Error('Failed to create conversation');
+        }
+        
+        const conversationData = await conversationResponse.json();
+        
+        // Then send message
+        const messageFormData = new FormData();
+        messageFormData.append('content', content);
+        messageFormData.append('message_type', 'text');
+        
+        const messageResponse = await fetch(`/messaging/conversations/${conversationData.conversation_id}/messages`, {
+            method: 'POST',
+            body: messageFormData
+        });
+        
+        if (messageResponse.ok) {
+            showMessageAlert('Message sent successfully!', 'success');
+            clearQuickMessage();
+            loadMessagingData(); // Refresh data
+        } else {
+            throw new Error('Failed to send message');
+        }
+        
+    } catch (error) {
+        console.error('Error sending quick message:', error);
+        showMessageAlert('Failed to send message. Please try again.', 'error');
+    }
+}
+
+// Clear Quick Message
+function clearQuickMessage() {
+    const toSelect = document.getElementById('quickMessageTo');
+    const contentTextarea = document.getElementById('quickMessageContent');
+    
+    if (toSelect) toSelect.value = '';
+    if (contentTextarea) contentTextarea.value = '';
+}
+
+// Show Message Alert
+function showMessageAlert(message, type = 'info') {
+    // Remove existing alerts
+    const existingAlerts = document.querySelectorAll('.message-alert');
+    existingAlerts.forEach(alert => alert.remove());
+    
+    // Create new alert
+    const alert = document.createElement('div');
+    alert.className = `message-alert ${type}`;
+    alert.textContent = message;
+    
+    // Insert at top of messages section
+    const messagesSection = document.getElementById('messages-section');
+    if (messagesSection) {
+        const sectionHeader = messagesSection.querySelector('.section-header');
+        if (sectionHeader) {
+            sectionHeader.insertAdjacentElement('afterend', alert);
+        }
+    }
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        alert.remove();
+    }, 5000);
+}
+
+// Format Time for Preview
+function formatTimeForPreview(timestamp) {
+    if (!timestamp) return '';
+    
+    try {
+        const date = new Date(timestamp);
+        const now = new Date();
+        const diff = now - date;
+        
+        if (diff < 60000) { // Less than 1 minute
+            return 'Just now';
+        } else if (diff < 3600000) { // Less than 1 hour
+            const minutes = Math.floor(diff / 60000);
+            return `${minutes}m ago`;
+        } else if (diff < 86400000) { // Less than 1 day
+            const hours = Math.floor(diff / 3600000);
+            return `${hours}h ago`;
+        } else if (diff < 604800000) { // Less than 1 week
+            const days = Math.floor(diff / 86400000);
+            return `${days}d ago`;
+        } else {
+            return date.toLocaleDateString();
+        }
+    } catch {
+        return '';
+    }
+}
+
+// Close modal when clicking outside
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('newMessageModal');
+    if (modal && e.target === modal) {
+        closeNewMessageModal();
+    }
+});
+
+// Export messaging functions to global scope
+window.loadMessagingData = loadMessagingData;
+window.showNewMessageModal = showNewMessageModal;
+window.closeNewMessageModal = closeNewMessageModal;
+window.startQuickConversation = startQuickConversation;
+window.sendQuickMessage = sendQuickMessage;
+window.clearQuickMessage = clearQuickMessage;
+window.openConversationFromHome = openConversationFromHome;
+window.filterModalConnections = filterModalConnections;

@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/static/css/style.css?v=2">
     <link rel="stylesheet" href="/static/css/home.css?v=2">
     <link rel="stylesheet" href="/static/css/jobs.css">
+    <link rel="stylesheet" href="/static/css/messaging.css">
 </head>
 <body>
     <div class="dashboard-container">
@@ -47,6 +48,10 @@
                 <a href="#analytics" class="nav-item" onclick="showSection('analytics')">
                     <i class="fas fa-chart-line"></i>
                     <span class="nav-label">Analytics</span>
+                </a>
+                <a href="#messages" class="nav-item" onclick="showSection('messages')">
+                    <i class="fas fa-comments"></i>
+                    <span class="nav-label">Messages</span>
                 </a>
                 <a href="#more" class="nav-item" onclick="showSection('more')">
                     <i class="fas fa-ellipsis-h"></i>
@@ -99,6 +104,10 @@
                     <button class="action-btn" onclick="showSection('jobs')">
                         <i class="fas fa-search"></i>
                         Find Jobs
+                    </button>
+                    <button class="action-btn" onclick="showSection('messages')">
+                        <i class="fas fa-comments"></i>
+                        Messages
                     </button>
                 </div>
                 
@@ -419,6 +428,100 @@
                                 <i class="fas fa-list"></i>
                                 View All Jobs
                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messages-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Messages</h2>
+                        <p>Connect with your professional network</p>
+                    </div>
+                    
+                    <!-- Messages Overview -->
+                    <div class="messages-overview">
+                        <div class="messages-stats">
+                            <div class="stat-card messages-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="totalConversations">0</h3>
+                                    <p>Total Conversations</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card messages-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="unreadMessages">0</h3>
+                                    <p>Unread Messages</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card messages-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="activeChats">0</h3>
+                                    <p>Active Chats</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Conversations -->
+                    <div class="recent-messages">
+                        <div class="messages-compact">
+                            <div class="messages-compact-header">
+                                <h3><i class="fas fa-clock"></i> Recent Conversations</h3>
+                                <a href="/messaging" class="view-all-link">View All Messages</a>
+                            </div>
+                            
+                            <div class="conversations-preview" id="conversationsPreview">
+                                <div class="loading-conversations">
+                                    <div class="spinner"></div>
+                                    <p>Loading conversations...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="messages-actions">
+                                <a href="/messaging" class="messages-action-btn primary">
+                                    <i class="fas fa-comments"></i>
+                                    Open Messaging
+                                </a>
+                                <button class="messages-action-btn" onclick="showNewMessageModal()">
+                                    <i class="fas fa-plus"></i>
+                                    New Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Message Composer -->
+                    <div class="quick-composer">
+                        <div class="composer-header">
+                            <h3><i class="fas fa-edit"></i> Quick Message</h3>
+                        </div>
+                        <div class="composer-content">
+                            <div class="composer-row">
+                                <label for="quickMessageTo">To:</label>
+                                <select id="quickMessageTo" class="composer-select">
+                                    <option value="">Select a connection...</option>
+                                </select>
+                            </div>
+                            <div class="composer-row">
+                                <label for="quickMessageContent">Message:</label>
+                                <textarea id="quickMessageContent" placeholder="Type your message..." rows="3" class="composer-textarea"></textarea>
+                            </div>
+                            <div class="composer-actions">
+                                <button class="btn btn-secondary" onclick="clearQuickMessage()">Clear</button>
+                                <button class="btn btn-primary" onclick="sendQuickMessage()">Send Message</button>
+                            </div>
                         </div>
                     </div>
                 </div>

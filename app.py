@@ -116,6 +116,7 @@ from connection_routes import router as connection_router
 from social_routes import router as social_router
 from job_routes import router as job_router
 from interview_routes import router as interview_router
+from messaging_routes import router as messaging_router
 
 # Include routers
 app.include_router(auth_router, prefix="/auth", tags=["Authentication"])
@@ -127,6 +128,7 @@ app.include_router(connection_router, tags=["Connections"])
 app.include_router(social_router, tags=["Social"])
 app.include_router(job_router, tags=["Jobs"])
 app.include_router(interview_router, tags=["Interview"])
+app.include_router(messaging_router, tags=["Messaging"])
 
 # Global exception handler for authentication errors
 @app.exception_handler(HTTPException)
