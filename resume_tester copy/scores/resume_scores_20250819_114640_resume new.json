@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-19T11:46:40.880974",
+  "resume_filename": "resume new.pdf",
+  "total_score": 84,
+  "category_scores": {
+    "content_quality": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume uses a professional writing style and includes relevant information for an AI Engineer/Python Developer/Prompt Engineer role. The sections are mostly complete, but the descriptions could be more detailed and impactful. Strong start with the professional summary effectively highlighting skills and experience."
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume demonstrates a good match for the target roles. It lists relevant technical skills (Python, SQL, NLP, Deep Learning, etc.) and highlights soft skills like communication and leadership. The presence of industry keywords (AI, Machine Learning, Prompt Engineering) is strong. The frameworks and libraries are explicitly mentioned."
+    },
+    "experience_achievements": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The work experience section highlights relevant projects and achievements, especially founding and leading A-Zentrix. There are some quantified accomplishments (e.g., securing a 200K client project), but more quantification would strengthen this section. The project section is great at listing specific actions and results."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume has a clean and scannable layout. The information flow is logical, starting with a summary, followed by experience, skills, and education. A potential improvement would be more whitespace to allow for easier readability."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume lists relevant certifications, demonstrating a commitment to continuous learning. Mentioning the dates of certification completion for those already completed would be helpful and adding the institution for GUVI. Including the degree for the individual would also be a great addition."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (80%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (84%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (80%)"
+    ],
+    "areas_for_improvement": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 7051.63
+  }
+}

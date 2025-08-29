@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ATS Resume Scorer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>ATS Resume Scorer</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/pdf" required>
+        <button type="submit">Upload & Score</button>
+    </form>
+    {% if error %}
+        <div style="color: red;">Error: {{ error }}</div>
+    {% endif %}
+    {% if result %}
+        <h2>ATS Scoring Result</h2>
+        <pre>{{ result | tojson(indent=2) }}</pre>
+    {% endif %}
+</body>
+</html> 

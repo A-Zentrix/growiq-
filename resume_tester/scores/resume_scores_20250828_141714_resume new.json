@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-28T14:17:14.976971",
+  "resume_filename": "resume new.pdf",
+  "total_score": 85,
+  "category_scores": {
+    "content_quality": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume uses a professional writing style and the information is mostly relevant. Sections are generally complete, although some areas could benefit from more detail, especially in quantifying the impact of soft skills. The summary is well-written."
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume demonstrates a strong alignment of technical skills with the Al Engineering and Python Developer roles. Soft skills are implicitly demonstrated through leadership and communication examples. There is a good presence of industry keywords throughout the document. The candidate lists a variety of relevant skills and frameworks."
+    },
+    "experience_achievements": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume includes quantified achievements, such as the securing of a 200K client project. The work history is relevant, demonstrating experience in AI-related projects and startup environments. The experience section showcases progression from development to leadership, and incorporates achievement-based language. However, quantifiable metrics could be improved across all sections."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume has a clean and scannable layout with a logical information flow. It presents a professional appearance. However, better utilization of whitespace and consistent formatting would improve readability."
+    },
+    "education_certifications": {
+      "score": 9,
+      "max_score": 10,
+      "explanation": "The resume lists relevant certifications, demonstrating a commitment to continuous learning. The focus on certifications supports the technical skills presented. Includes credible institutions for certs."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A",
+    "strengths": [
+      "Content Quality (80%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (84%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (90%)"
+    ],
+    "improvements": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 13044.61
+  }
+}

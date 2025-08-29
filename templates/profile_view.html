@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile_user.full_name }} - Profile | CareerConnect</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .profile-view-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+                                                               
+        .cover-photo {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        
+        .profile-info-card {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            position: absolute;
+            top: -60px;
+            left: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-details {
+            margin-left: 160px;
+            padding-top: 10px;
+        }
+        
+        .profile-name {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 10px 0;
+        }
+        
+        .profile-headline {
+            font-size: 1.2em;
+            color: #666;
+            margin: 0 0 10px 0;
+        }
+        
+        .profile-company, .profile-location {
+            color: #666;
+            margin: 5px 0;
+            font-size: 1em;
+        }
+        
+        .profile-company i, .profile-location i {
+            margin-right: 8px;
+            color: #007bff;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #007bff;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary, .btn-secondary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .profile-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .profile-section-card {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-section-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h3 {
+            margin: 0;
+            color: #1a1a1a;
+            font-size: 1.3em;
+        }
+        
+        .section-header h3 i {
+            margin-right: 10px;
+            color: #007bff;
+        }
+        
+        .section-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .skills-container, .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .skill-tag, .interest-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .no-content {
+            color: #999;
+            font-style: italic;
+        }
+        
+        .back-button {
+            margin-bottom: 20px;
+        }
+        
+        .back-button a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-button a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-view-container">
+        <div class="back-button">
+            <a href="/home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+        
+        <div class="profile-header">
+            <div class="cover-photo"></div>
+            <div class="profile-info-card">
+                <div class="profile-avatar">
+                    <img src="{{ profile_user.get_profile_pic_url() if profile_user.profile_pic else (profile_user.get_profile_image_url() if profile_user.profile_image else '/static/default-avatar.svg') }}" alt="{{ profile_user.full_name }}" onerror="this.src='/static/default-avatar.svg'">
+                </div>
+                
+                <div class="profile-details">
+                    <h1 class="profile-name">{{ profile_user.full_name }}</h1>
+                    <p class="profile-headline">{{ profile_user.title or 'Professional' }}</p>
+                    {% if profile_user.company %}
+                    <p class="profile-company">
+                        <i class="fas fa-building"></i>
+                        {{ profile_user.company }}
+                    </p>
+                    {% endif %}
+                    {% if profile_user.location %}
+                    <p class="profile-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ profile_user.location }}
+                    </p>
+                    {% endif %}
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">{{ connection_count }}</span>
+                            <span class="stat-label">connections</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ post_count }}</span>
+                            <span class="stat-label">posts</span>
+                        </div>
+                        {% if profile_user.experience_years %}
+                        <div class="stat-item">
+                            <span class="stat-number">{{ profile_user.experience_years }}</span>
+                            <span class="stat-label">years experience</span>
+                        </div>
+                        {% endif %}
+                        {% if profile_user.skills %}
+                        <div class="stat-item">
+                            <span class="stat-number">{{ profile_user.skills.split(',')|length }}</span>
+                            <span class="stat-label">skills</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="profile-actions">
+                        {% if current_user.id != profile_user.id %}
+                        <button id="connectBtn" class="btn-primary" data-user-id="{{ profile_user.id }}">
+                            <i class="fas fa-user-plus"></i> Connect
+                        </button>
+                        <button id="messageBtn" class="btn-secondary" data-user-id="{{ profile_user.id }}">
+                            <i class="fas fa-envelope"></i> Message
+                        </button>
+                        {% endif %}
+                        <button id="shareBtn" class="btn-secondary" data-user-id="{{ profile_user.id }}">
+                            <i class="fas fa-share-alt"></i> Share Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            {% if profile_user.bio %}
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-info-circle"></i> About</h3>
+                </div>
+                <div class="section-content">
+                    <p>{{ profile_user.bio }}</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if profile_user.company and profile_user.title %}
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                </div>
+                <div class="section-content">
+                    <div class="experience-item">
+                        <h4>{{ profile_user.title }}</h4>
+                        <p class="company-name">{{ profile_user.company }}</p>
+                        {% if profile_user.experience_years %}
+                        <p>{{ profile_user.experience_years }} years of experience</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if profile_user.education %}
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                </div>
+                <div class="section-content">
+                    <p>{{ profile_user.education }}</p>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if profile_user.skills %}
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-star"></i> Skills</h3>
+                </div>
+                <div class="section-content">
+                    <div class="skills-container">
+                        {% for skill in profile_user.skills.split(',') %}
+                        <span class="skill-tag">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if profile_user.interests %}
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-heart"></i> Interests</h3>
+                </div>
+                <div class="section-content">
+                    <div class="interests-container">
+                        {% for interest in profile_user.interests.split(',') %}
+                        <span class="interest-tag">{{ interest.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Account Profile (scoped UI) -->
+            <div class="profile-section-card">
+                <div class="section-header">
+                    <h3><i class="fas fa-user-circle"></i> My Account – Profile</h3>
+                </div>
+                <div class="section-content">
+                    <div id="account-profile">
+                        <style>
+                            #account-profile{--bg:#0f0c29;--bg2:#302b63;--bg3:#24243e;--card:#ffffff;--muted:#6b7280;--text:#111827;--accent:#3b82f6;--accent-600:#2563eb;--accent-700:#1d4ed8;--ring:#93c5fd;--danger:#ef4444;--ok:#10b981;--chip:#f3f4f6;--chip-on:#e0ecff}
+                            #account-profile .card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 24px rgba(0,0,0,.10)}
+                            #account-profile .subtabs{display:flex;gap:18px;border-bottom:1px solid #eee;margin-bottom:18px}
+                            #account-profile .subtab{padding:10px 4px;color:var(--muted);font-weight:600;font-size:14px;position:relative;cursor:pointer}
+                            #account-profile .subtab.active{color:var(--text)}
+                            #account-profile .subtab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+                            #account-profile .profile{display:grid;grid-template-columns:220px 1fr;gap:22px}
+                            @media (max-width:860px){#account-profile .profile{grid-template-columns:1fr}}
+                            #account-profile .avatar-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+                            #account-profile .avatar{width:160px;height:160px;border-radius:999px;overflow:hidden;position:relative;border:4px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.15);background:#f3f4f6;display:flex;align-items:center;justify-content:center}
+                            #account-profile .avatar img{width:100%;height:100%;object-fit:cover}
+                            #account-profile .avatar .edit{position:absolute;right:8px;bottom:8px;background:#fff;border-radius:999px;border:1px solid #e5e7eb;width:40px;height:40px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.15);cursor:pointer}
+                            #account-profile .hint{font-size:12px;color:var(--muted);text-align:center}
+                            #account-profile .drop{width:100%;padding:12px;border:1px dashed #c7d2fe;border-radius:12px;text-align:center;font-size:13px;color:#4b5563;background:#fafbff}
+                            #account-profile .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+                            #account-profile .grid-1{display:grid;grid-template-columns:1fr;gap:16px}
+                            #account-profile label{display:block;font-size:12px;color:#4b5563;font-weight:700;margin-bottom:6px;letter-spacing:.02em}
+                            #account-profile input[type="text"], #account-profile input[type="email"], #account-profile input[type="url"], #account-profile textarea{width:100%;padding:12px 12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;outline:none;background:#fff}
+                            #account-profile input:focus, #account-profile textarea:focus{border-color:var(--ring);box-shadow:0 0 0 4px rgba(147,197,253,.3)}
+                            #account-profile textarea{min-height:110px;resize:vertical}
+                            #account-profile .muted{color:var(--muted);font-size:12px}
+                            #account-profile .disabled{background:#f9fafb;color:#9ca3af}
+                            #account-profile .chips{display:flex;flex-wrap:wrap;gap:10px}
+                            #account-profile .chip{padding:10px 12px;background:var(--chip);border-radius:999px;border:1px solid #e5e7eb;cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+                            #account-profile .chip.active{background:var(--chip-on);border-color:#c7d2fe}
+                            #account-profile .cap{font-size:12px;color:var(--muted)}
+                            #account-profile .row-end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+                            #account-profile .actions{display:flex;gap:10px;align-items:center}
+                            #account-profile .btn{padding:12px 16px;border-radius:12px;border:1px solid transparent;background:var(--accent);color:#fff;font-weight:800;cursor:pointer}
+                            #account-profile .btn:hover{background:var(--accent-600)}
+                            #account-profile .btn:active{background:var(--accent-700)}
+                            #account-profile .checkbox{display:flex;align-items:center;gap:8px;font-size:14px}
+                            #account-profile .error{color:var(--danger);font-size:13px}
+                            #account-profile .toast{position:fixed;right:18px;bottom:18px;background:#111827;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.2s ease;pointer-events:none;z-index:50}
+                            #account-profile .toast.show{opacity:1;transform:translateY(0)}
+                            #account-profile .toast.ok{background:linear-gradient(180deg,#0ea5e9,#2563eb)}
+                            #account-profile .toast.err{background:linear-gradient(180deg,#f43f5e,#be123c)}
+                            #account-profile .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+                        </style>
+
+                        <div class="card" role="region" aria-label="My Account Profile">
+                            <nav class="subtabs" aria-label="Sub Navigation">
+                                <div class="subtab active">My Profile</div>
+                                <div class="subtab">Billing Info</div>
+                                <div class="subtab">Payment History</div>
+                            </nav>
+
+                            <section class="profile">
+                                <aside class="avatar-wrap">
+                                    <div class="avatar" id="ap_avatarBox" aria-live="polite">
+                                        <img id="ap_avatarImg" alt="Profile photo" />
+                                        <button class="edit" id="ap_editBtn" title="Upload photo" aria-label="Upload photo">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                                <path d="M9 3l-1.5 2H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V7a2 2 0 00-2-2h-2.5L15 3H9z" stroke="#111827" stroke-width="1.5"/>
+                                                <circle cx="12" cy="12" r="4" stroke="#111827" stroke-width="1.5"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <input type="file" id="ap_fileInput" accept="image/*" class="sr-only" />
+                                    <div class="drop" id="ap_dropZone">Click the camera or drag & drop an image here</div>
+                                    <p class="hint">PNG/JPG up to ~5MB. Square works best.</p>
+                                </aside>
+
+                                <form id="ap_profileForm" class="grid-1" novalidate>
+                                    <div class="grid">
+                                        <div>
+                                            <label for="ap_firstName">First Name</label>
+                                            <input id="ap_firstName" type="text" placeholder="{{ profile_user.first_name or 'First' }}" required />
+                                            <div class="error" data-error="firstName"></div>
+                                        </div>
+                                        <div>
+                                            <label for="ap_lastName">Last Name</label>
+                                            <input id="ap_lastName" type="text" placeholder="{{ profile_user.last_name or 'Last' }}" required />
+                                            <div class="error" data-error="lastName"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="ap_email">Email</label>
+                                        <input id="ap_email" type="email" class="disabled" placeholder="{{ profile_user.email or 'user@example.com' }}" disabled />
+                                        <p class="muted">Email is managed by authentication and cannot be edited here.</p>
+                                    </div>
+
+                                    <div>
+                                        <label for="ap_about">About</label>
+                                        <textarea id="ap_about" placeholder="Tell us about your education, experience, specialization, and include notable samples."></textarea>
+                                    </div>
+
+                                    <div class="grid">
+                                        <div>
+                                            <label for="ap_pname">Portfolio Name</label>
+                                            <input id="ap_pname" type="text" placeholder="Portfolio" />
+                                        </div>
+                                        <div>
+                                            <label for="ap_plink">Portfolio Link</label>
+                                            <input id="ap_plink" type="url" placeholder="https://www.example.com" />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label>Categories (choose up to 2)</label>
+                                        <div class="chips" id="ap_chips">
+                                            <button type="button" class="chip" data-value="Legal">Legal</button>
+                                            <button type="button" class="chip" data-value="Tech & Internet">Tech & Internet</button>
+                                            <button type="button" class="chip" data-value="Medical & Healthcare">Medical & Healthcare</button>
+                                            <button type="button" class="chip" data-value="Food & Beverage">Food & Beverage</button>
+                                        </div>
+                                        <div class="cap" id="ap_cap">0 / 2 selected</div>
+                                    </div>
+
+                                    <div class="row-end">
+                                        <label class="checkbox">
+                                            <input id="ap_notify" type="checkbox" />
+                                            <span>I would like to receive notifications when new projects are available.</span>
+                                        </label>
+
+                                        <div class="actions">
+                                            <button type="button" class="btn" id="ap_saveBtn">Save Changes</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </section>
+                        </div>
+
+                        <div id="ap_toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+                        <script>
+                            (function(){
+                                const ROOT_ID = "account-profile";
+                                const LS_KEY = "profile_demo_v1";
+                                const MAX_CATS = 2;
+                                const root = document.getElementById(ROOT_ID);
+                                if(!root) return;
+
+                                const $ = id => document.getElementById(id);
+                                const avatarImg = $("ap_avatarImg");
+                                const fileInput = $("ap_fileInput");
+                                const editBtn   = $("ap_editBtn");
+                                const dropZone  = $("ap_dropZone");
+                                const saveBtn   = $("ap_saveBtn");
+                                const chipsWrap = $("ap_chips");
+                                const cap       = $("ap_cap");
+                                const toast     = $("ap_toast");
+
+                                const fields = {
+                                    firstName: $("ap_firstName"),
+                                    lastName: $("ap_lastName"),
+                                    email: $("ap_email"),
+                                    about: $("ap_about"),
+                                    pname: $("ap_pname"),
+                                    plink: $("ap_plink"),
+                                    notify: $("ap_notify"),
+                                };
+
+                                const showToast = (msg, ok=true)=>{
+                                    toast.textContent = msg;
+                                    toast.className = "toast " + (ok ? "ok" : "err") + " show";
+                                    setTimeout(()=> toast.classList.remove("show"), 1800);
+                                };
+
+                                const setError = (name, msg="")=>{
+                                    const el = root.querySelector(`[data-error="${name}"]`);
+                                    if(el) el.textContent = msg;
+                                };
+
+                                const readFileAsDataURL = (file)=> new Promise((res, rej)=>{
+                                    const fr = new FileReader();
+                                    fr.onload = ()=>res(fr.result);
+                                    fr.onerror = rej;
+                                    fr.readAsDataURL(file);
+                                });
+
+                                function selectedCategories(){
+                                    return Array.from(chipsWrap.querySelectorAll(".chip.active")).map(c=>c.dataset.value);
+                                }
+                                function updateCap(){
+                                    cap.textContent = `${selectedCategories().length} / ${MAX_CATS} selected`;
+                                }
+                                chipsWrap.addEventListener("click",(e)=>{
+                                    const btn = e.target.closest(".chip");
+                                    if(!btn) return;
+                                    const active = btn.classList.contains("active");
+                                    if(active){
+                                        btn.classList.remove("active");
+                                    }else{
+                                        const count = selectedCategories().length;
+                                        if(count >= MAX_CATS){ showToast("You can select up to 2 categories.", false); return; }
+                                        btn.classList.add("active");
+                                    }
+                                    updateCap();
+                                });
+
+                                // Avatar: open file picker
+                                editBtn.addEventListener("click", ()=> fileInput.click());
+                                fileInput.addEventListener("change", async (e)=>{
+                                    const file = e.target.files?.[0];
+                                    if(!file) return;
+                                    if(!file.type.startsWith("image/")) return showToast("Please choose an image file.", false);
+                                    if(file.size > 5 * 1024 * 1024) return showToast("Image too large (>5MB).", false);
+                                    const data = await readFileAsDataURL(file);
+                                    avatarImg.src = data;
+                                    avatarImg.dataset.dirty = "1";
+                                });
+
+                                ["dragenter","dragover"].forEach(ev => dropZone.addEventListener(ev, e=>{
+                                    e.preventDefault(); e.stopPropagation(); dropZone.style.borderColor = "#93c5fd";
+                                }));
+                                ["dragleave","drop"].forEach(ev => dropZone.addEventListener(ev, e=>{
+                                    e.preventDefault(); e.stopPropagation(); dropZone.style.borderColor = "#c7d2fe";
+                                }));
+                                dropZone.addEventListener("drop", async (e)=>{
+                                    const file = e.dataTransfer.files?.[0];
+                                    if(!file) return;
+                                    if(!file.type.startsWith("image/")) return showToast("Please drop an image.", false);
+                                    if(file.size > 5*1024*1024) return showToast("Image too large (>5MB).", false);
+                                    const data = await readFileAsDataURL(file);
+                                    avatarImg.src = data;
+                                    avatarImg.dataset.dirty = "1";
+                                });
+
+                                function load(){
+                                    const raw = localStorage.getItem(LS_KEY);
+                                    if(!raw){
+                                        avatarImg.src = "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=512&auto=format&fit=crop";
+                                        fields.firstName.value = "{{ profile_user.first_name or 'First' }}";
+                                        fields.lastName.value = "{{ profile_user.last_name or 'Last' }}";
+                                        fields.email.value = "{{ profile_user.email or 'user@example.com' }}";
+                                        return;
+                                    }
+                                    try{
+                                        const d = JSON.parse(raw);
+                                        avatarImg.src = d.avatar || "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=512&auto=format&fit=crop";
+                                        fields.firstName.value = d.firstName || "";
+                                        fields.lastName.value  = d.lastName || "";
+                                        fields.email.value     = d.email || "{{ profile_user.email or 'user@example.com' }}";
+                                        fields.about.value     = d.about || "";
+                                        fields.pname.value     = d.pname || "";
+                                        fields.plink.value     = d.plink || "";
+                                        fields.notify.checked  = !!d.notify;
+                                        Array.from(chipsWrap.querySelectorAll(".chip")).forEach(ch=>{
+                                            ch.classList.toggle("active", (d.categories||[]).includes(ch.dataset.value));
+                                        });
+                                        updateCap();
+                                    }catch{}
+                                }
+
+                                async function save(){
+                                    let ok = true;
+                                    setError("firstName"); setError("lastName");
+                                    if(!fields.firstName.value.trim()){
+                                        setError("firstName","First name is required"); ok = false;
+                                    }
+                                    if(!fields.lastName.value.trim()){
+                                        setError("lastName","Last name is required"); ok = false;
+                                    }
+                                    const cats = selectedCategories();
+                                    if(cats.length > MAX_CATS){ showToast("Pick only up to 2 categories.", false); ok = false; }
+                                    const url = fields.plink.value.trim();
+                                    if(url && !/^https?:\/\//i.test(url)){ showToast("Portfolio link must start with http:// or https://", false); ok = false; }
+                                    if(!ok) return;
+
+                                    const data = {
+                                        avatar: avatarImg.src,
+                                        firstName: fields.firstName.value.trim(),
+                                        lastName: fields.lastName.value.trim(),
+                                        email: fields.email.value.trim() || "{{ profile_user.email or 'user@example.com' }}",
+                                        about: fields.about.value.trim(),
+                                        pname: fields.pname.value.trim(),
+                                        plink: fields.plink.value.trim(),
+                                        categories: cats,
+                                        notify: fields.notify.checked,
+                                        updatedAt: new Date().toISOString()
+                                    };
+                                    localStorage.setItem(LS_KEY, JSON.stringify(data));
+                                    showToast("Profile saved ✓", true);
+                                    avatarImg.dataset.dirty = "";
+                                }
+
+                                document.addEventListener("DOMContentLoaded", ()=>{
+                                    load();
+                                    updateCap();
+                                });
+                                saveBtn.addEventListener("click", save);
+                            })();
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function sendConnectionRequest(userId) {
+            // Implement connection request functionality
+            alert('Connection request sent!');
+        }
+        
+        function sendMessage(userId) {
+            // Implement messaging functionality
+            window.location.href = `/messaging?user=${userId}`;
+        }
+        
+        function shareProfile(userId) {
+            // Implement profile sharing functionality
+            const profileUrl = `${window.location.origin}/profile/${userId}`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this profile',
+                    url: profileUrl
+                });
+            } else {
+                navigator.clipboard.writeText(profileUrl);
+                alert('Profile link copied to clipboard!');
+            }
+        }
+    </script>
+</body>
+</html>

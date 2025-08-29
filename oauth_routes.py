@@ -7,7 +7,7 @@ from fastapi.responses import RedirectResponse, HTMLResponse
 from sqlalchemy.orm import Session
 from database import get_db
 from models import User
-from routes import get_user_from_session, create_session, delete_session
+from auth_utils import get_user_from_session, create_session_token, delete_session
 from datetime import datetime, timedelta
 import secrets
 import hashlib
@@ -15,12 +15,12 @@ import hashlib
 # Initialize router
 router = APIRouter(prefix="/auth", tags=["oauth"])
 
-from config import config
+from config import settings
 
 # OAuth Configuration
-***REMOVED*** = config.***REMOVED***
-***REMOVED*** = config.***REMOVED***
-GOOGLE_REDIRECT_URI = config.GOOGLE_REDIRECT_URI
+***REMOVED*** = settings.***REMOVED***
+***REMOVED*** = settings.***REMOVED***
+GOOGLE_REDIRECT_URI = settings.GOOGLE_REDIRECT_URI
 
 # OAuth endpoints
 GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -127,7 +127,7 @@ async def google_oauth_callback(
         user = await process_google_user(userinfo, db)
         
         # Create session
-        session_token = create_session(user.id)
+        session_token = create_session_token(user.id)
         
         # Redirect to dashboard or intended page
         redirect_url = state_data.get("redirect_after", "/dashboard")

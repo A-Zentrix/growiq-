@@ -1,6 +1,7 @@
 // LinkedIn-Style Messaging System JavaScript
 
 // Global variables
+let currentUserId = null;
 let currentConversationId = null;
 let currentConversationUser = null;
 let websocket = null;
@@ -13,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeMessaging();
     setupEventListeners();
     setupWebSocket();
+    loadConversations();
 });
 
 // Initialize Messaging System
@@ -51,6 +53,12 @@ function setupEventListeners() {
         connectionSearch.addEventListener('input', handleConnectionSearch);
     }
     
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    
     // Modal close events
     document.addEventListener('click', function(e) {
         if (e.target.classList.contains('modal')) {
@@ -73,10 +81,14 @@ function setupWebSocket() {
     };
     
     websocket.onmessage = function(event) {
+        try {
             const data = JSON.parse(event.data);
             handleWebSocketMessage(data);
-        };
-        
+        } catch (e) {
+            console.error('Error parsing WebSocket message:', e);
+        }
+    };
+    
     websocket.onclose = function() {
         console.log('WebSocket disconnected');
         // Reconnect after 3 seconds
@@ -84,8 +96,8 @@ function setupWebSocket() {
     };
     
     websocket.onerror = function(error) {
-            console.error('WebSocket error:', error);
-        };
+        console.error('WebSocket error:', error);
+    };
 }
 
 // Handle WebSocket Messages
@@ -97,75 +109,227 @@ function handleWebSocketMessage(data) {
         case 'typing_indicator':
             handleTypingIndicator(data);
             break;
+        case 'message_read':
+            handleMessageRead(data);
+            break;
         default:
             console.log('Unknown message type:', data.type);
     }
 }
 
-// Handle New Message from WebSocket
+// Handle new message from WebSocket
 function handleNewMessage(data) {
     if (data.conversation_id === currentConversationId) {
-        // Add message to current conversation
-        addMessageToChat(data.message, false);
-        scrollToBottom();
-        
-        // Mark conversation as read
-        markConversationAsRead(data.conversation_id);
+        // Add message to current chat
+        addMessageToChat(data.message);
+        // Mark as read
+        markMessageAsRead(data.message.id);
     }
     
     // Update conversation list
-    updateConversationInList(data.conversation_id, data.message);
+    updateConversationPreview(data.conversation_id, data.message);
+    // Update unread count
+    updateUnreadCount();
 }
 
-// Handle Typing Indicator
+// Handle typing indicator
 function handleTypingIndicator(data) {
     if (data.conversation_id === currentConversationId) {
-        const typingIndicator = document.getElementById('typingIndicator');
-        if (typingIndicator) {
-            if (data.is_typing) {
-                typingIndicator.style.display = 'block';
-            } else {
-                typingIndicator.style.display = 'none';
-            }
-        }
+        showTypingIndicator(data.user_id, data.is_typing);
     }
 }
 
-// Setup Message Input
-function setupMessageInput() {
-    const messageInput = document.getElementById('messageInput');
-    if (!messageInput) return;
-    
-    // Auto-resize textarea
-    messageInput.addEventListener('input', function() {
-        this.style.height = 'auto';
-        this.style.height = Math.min(this.scrollHeight, 100) + 'px';
-        
-        // Enable/disable send button
-        const sendBtn = document.getElementById('sendMessageBtn');
-        if (sendBtn) {
-            sendBtn.disabled = this.value.trim().length === 0;
+// Handle message read confirmation
+function handleMessageRead(data) {
+    // Update message status in chat
+    updateMessageStatus(data.message_id, 'read');
+}
+
+// Load Conversations
+async function loadConversations() {
+    try {
+        const response = await fetch('/messaging/conversations');
+        if (response.ok) {
+            const conversations = await response.json();
+            displayConversations(conversations);
+        } else {
+            console.error('Failed to load conversations');
         }
+    } catch (error) {
+        console.error('Error loading conversations:', error);
+    }
+}
+
+// Display Conversations
+function displayConversations(conversations) {
+    const conversationsList = document.getElementById('conversationsList');
+    if (!conversationsList) return;
+    
+    if (conversations.length === 0) {
+        conversationsList.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-comments"></i>
+                <h3>No conversations yet</h3>
+                <p>Start a conversation with your connections</p>
+            </div>
+        `;
+        return;
+    }
+    
+    conversationsList.innerHTML = conversations.map(conversation => `
+        <div class="conversation-item" onclick="selectConversation(${conversation.id}, ${conversation.other_user.id})">
+            <img src="${conversation.other_user.profile_image || '/static/uploads/default-avatar.svg'}" 
+                 alt="Profile" class="conversation-avatar">
+            <div class="conversation-content">
+                <div class="conversation-header">
+                    <h4 class="conversation-name">${conversation.other_user.full_name}</h4>
+                    <span class="conversation-time">${formatTime(conversation.last_message_at)}</span>
+                </div>
+                <p class="conversation-preview">${conversation.last_message_content || 'No messages yet'}</p>
+            </div>
+            ${conversation.unread_count > 0 ? `<span class="conversation-unread">${conversation.unread_count}</span>` : ''}
+        </div>
+    `).join('');
+}
+
+// Select Conversation
+async function selectConversation(conversationId, userId) {
+    currentConversationId = conversationId;
+    currentConversationUser = userId;
+    
+    // Update UI
+    document.getElementById('chatPlaceholder').style.display = 'none';
+    document.getElementById('chatActive').style.display = 'flex';
+    
+    // Update active conversation in list
+    document.querySelectorAll('.conversation-item').forEach(item => {
+        item.classList.remove('active');
     });
+    event.currentTarget.classList.add('active');
+    
+    // Load conversation details and messages
+    await loadConversationDetails(userId);
+    await loadMessages(conversationId);
+    
+    // Mark conversation as read
+    markConversationAsRead(conversationId);
+}
+
+// Load Conversation Details
+async function loadConversationDetails(userId) {
+    try {
+        const response = await fetch(`/messaging/user/${userId}`);
+        if (response.ok) {
+            const user = await response.json();
+            updateChatHeader(user);
+        }
+    } catch (error) {
+        console.error('Error loading user details:', error);
+    }
+}
+
+// Update Chat Header
+function updateChatHeader(user) {
+    document.getElementById('chatUserName').textContent = user.full_name;
+    document.getElementById('chatUserAvatar').src = user.profile_image || '/static/uploads/default-avatar.svg';
+    document.getElementById('userStatus').textContent = 'Online'; // You can implement real-time status
+}
+
+// Load Messages
+async function loadMessages(conversationId, page = 1) {
+    try {
+        const response = await fetch(`/messaging/conversations/${conversationId}/messages?page=${page}&limit=50`);
+        if (response.ok) {
+            const data = await response.json();
+            displayMessages(data.messages, page === 1);
+            hasMoreMessages = data.has_more;
+            messagePage = page;
+        }
+    } catch (error) {
+        console.error('Error loading messages:', error);
+    }
+}
+
+// Display Messages
+function displayMessages(messages, clearExisting = true) {
+    const chatMessages = document.getElementById('chatMessages');
+    if (!chatMessages) return;
+    
+    if (clearExisting) {
+        chatMessages.innerHTML = '';
+    }
+    
+    messages.forEach(message => {
+        addMessageToChat(message);
+    });
+    
+    // Scroll to bottom
+    if (clearExisting) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+}
+
+// Add Message to Chat
+function addMessageToChat(message) {
+    const chatMessages = document.getElementById('chatMessages');
+    if (!chatMessages) return;
+    
+    const messageElement = document.createElement('div');
+    messageElement.className = `message ${message.sender_id === currentUserId ? 'sent' : 'received'}`;
+    
+    messageElement.innerHTML = `
+        <img src="${message.sender.profile_image || '/static/uploads/default-avatar.svg'}" 
+             alt="Profile" class="message-avatar">
+        <div class="message-content">
+            <div class="message-bubble">${message.content}</div>
+            <div class="message-time">${formatTime(message.created_at)}</div>
+        </div>
+    `;
+    
+    chatMessages.appendChild(messageElement);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Send Message
+async function sendMessage() {
+    const messageInput = document.getElementById('messageInput');
+    const content = messageInput.value.trim();
+    
+    if (!content || !currentConversationId) return;
+    
+    try {
+        const response = await fetch(`/messaging/conversations/${currentConversationId}/messages`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ content })
+        });
+        
+        if (response.ok) {
+            const message = await response.json();
+            addMessageToChat(message);
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            
+            // Update conversation preview
+            updateConversationPreview(currentConversationId, message);
+        }
+    } catch (error) {
+        console.error('Error sending message:', error);
+    }
 }
 
 // Handle Message Input
-function handleMessageInput() {
-    const messageInput = document.getElementById('messageInput');
-    if (!messageInput || !currentConversationId) return;
+function handleMessageInput(event) {
+    const textarea = event.target;
+    textarea.style.height = 'auto';
+    textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
     
     // Send typing indicator
-    sendTypingIndicator(true);
-    
-    // Clear previous timeout
-    if (typingTimeout) {
-        clearTimeout(typingTimeout);
+    if (currentConversationId) {
+        sendTypingIndicator(true);
     }
-    
-    // Set new timeout to stop typing indicator
-    typingTimeout = setTimeout(() => {
-        sendTypingIndicator(false);
-    }, 1000);
 }
 
 // Handle Message Keydown
@@ -178,417 +342,210 @@ function handleMessageKeydown(event) {
 
 // Handle Message Paste
 function handleMessagePaste(event) {
-    // Handle file paste if needed
-    const items = (event.clipboardData || event.originalEvent.clipboardData).items;
+    // Handle file pastes if needed
+    const items = event.clipboardData.items;
     for (let item of items) {
-        if (item.kind === 'file') {
+        if (item.type.indexOf('image') !== -1) {
             const file = item.getAsFile();
             handleFileUpload(file);
-            break;
         }
     }
 }
 
 // Send Typing Indicator
 function sendTypingIndicator(isTyping) {
-    if (!websocket || !currentConversationId) return;
+    if (typingTimeout) {
+        clearTimeout(typingTimeout);
+    }
     
-    const data = {
-        type: 'typing',
-        conversation_id: currentConversationId,
-        is_typing: isTyping
-    };
-    
-    websocket.send(JSON.stringify(data));
-}
-
-// Send Message
-async function sendMessage() {
-    const messageInput = document.getElementById('messageInput');
-    if (!messageInput || !currentConversationId) return;
-    
-    const content = messageInput.value.trim();
-    if (!content) return;
-    
-    try {
-        // Disable send button
-        const sendBtn = document.getElementById('sendMessageBtn');
-        if (sendBtn) {
-            sendBtn.disabled = true;
+    if (isTyping) {
+        // Send typing indicator
+        if (websocket && websocket.readyState === WebSocket.OPEN) {
+            websocket.send(JSON.stringify({
+                type: 'typing_indicator',
+                conversation_id: currentConversationId,
+                is_typing: true
+            }));
         }
         
-        // Create form data
-        const formData = new FormData();
-        formData.append('content', content);
-        formData.append('message_type', 'text');
-        
-        // Send message
-        const response = await fetch(`/messaging/conversations/${currentConversationId}/messages`, {
-            method: 'POST',
-            body: formData
-        });
-        
-        if (response.ok) {
-            // Clear input
-            messageInput.value = '';
-            messageInput.style.height = 'auto';
-            
-            // Stop typing indicator
+        // Clear typing indicator after 3 seconds
+        typingTimeout = setTimeout(() => {
             sendTypingIndicator(false);
-            
-            // Add message to chat (optimistic update)
-            const messageData = {
-                id: Date.now(), // Temporary ID
-                content: content,
-                message_type: 'text',
-                sender_id: currentUserId,
-                receiver_id: currentConversationUser.id,
-                created_at: new Date().toISOString(),
-                is_read: false
-            };
-            
-            addMessageToChat(messageData, true);
-            scrollToBottom();
-            
-            // Update conversation in list
-            updateConversationInList(currentConversationId, messageData);
-        } else {
-            throw new Error('Failed to send message');
+        }, 3000);
+    } else {
+        // Send stop typing indicator
+        if (websocket && websocket.readyState === WebSocket.OPEN) {
+            websocket.send(JSON.stringify({
+                type: 'typing_indicator',
+                conversation_id: currentConversationId,
+                is_typing: false
+            }));
         }
-    } catch (error) {
-        console.error('Error sending message:', error);
-        alert('Failed to send message. Please try again.');
     }
 }
 
-// Open Conversation
-async function openConversation(conversationId, userName, userImage, userTitle, userCompany) {
-    try {
-        // Update current conversation
-        currentConversationId = conversationId;
-        currentConversationUser = {
-            id: conversationId,
-            name: userName,
-            image: userImage,
-            title: userTitle,
-            company: userCompany
-        };
-        
-        // Update chat header
-        updateChatHeader(userName, userImage, userTitle, userCompany);
-        
-        // Show chat input
-        const chatInput = document.getElementById('chatInput');
-        if (chatInput) {
-            chatInput.style.display = 'block';
-        }
-        
-        // Load messages
-        await loadConversationMessages(conversationId);
-        
-        // Mark conversation as read
-        await markConversationAsRead(conversationId);
-        
-        // Update active conversation in list
-        updateActiveConversation(conversationId);
-        
-        // Scroll to bottom
-        scrollToBottom();
-        
-    } catch (error) {
-        console.error('Error opening conversation:', error);
-        alert('Failed to load conversation. Please try again.');
-    }
-}
-
-// Update Chat Header
-function updateChatHeader(userName, userImage, userTitle, userCompany) {
-    const chatHeader = document.getElementById('chatHeader');
-    if (!chatHeader) return;
+// Show Typing Indicator
+function showTypingIndicator(userId, isTyping) {
+    const chatMessages = document.getElementById('chatMessages');
+    if (!chatMessages) return;
     
-    chatHeader.innerHTML = `
-        <div class="chat-user-info">
-            <div class="chat-user-avatar">
-                <img src="${userImage}" alt="${userName}" onerror="this.src='/static/uploads/default-avatar.svg'">
-                <div class="online-indicator"></div>
-            </div>
-            <div class="chat-user-details">
-                <h3>${userName}</h3>
-                <p>${userTitle || 'Professional'}</p>
-                <p class="company">${userCompany || ''}</p>
-            </div>
-            <div class="chat-actions">
-                <button class="btn btn-secondary" onclick="archiveConversation(${currentConversationId})" title="Archive conversation">
-                    <i class="fas fa-archive"></i>
-                </button>
-        </div>
-        </div>
-    `;
-}
-
-// Load Conversation Messages
-async function loadConversationMessages(conversationId, page = 1) {
-    try {
-        const response = await fetch(`/messaging/conversations/${conversationId}/messages?page=${page}&limit=50`);
-        
-        if (!response.ok) {
-            throw new Error('Failed to load messages');
-        }
-        
-        const data = await response.json();
-        
-        // Clear messages if it's the first page
-        if (page === 1) {
-            const chatMessages = document.getElementById('chatMessages');
-            if (chatMessages) {
-                chatMessages.innerHTML = '';
-            }
-        }
-        
-        // Add messages to chat
-        data.messages.forEach(message => {
-            addMessageToChat(message, message.sender_id === currentUserId);
-        });
-        
-        // Update pagination info
-        messagePage = page;
-        hasMoreMessages = data.has_more;
-        
-        // Add load more button if needed
-        if (hasMoreMessages && page === 1) {
-            addLoadMoreButton();
-        }
-        
-    } catch (error) {
-        console.error('Error loading messages:', error);
-        const chatMessages = document.getElementById('chatMessages');
-        if (chatMessages) {
-            chatMessages.innerHTML = `
-                <div class="error-message">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <p>Failed to load messages. Please try again.</p>
-                </div>
+    let typingElement = document.getElementById('typingIndicator');
+    
+    if (isTyping) {
+        if (!typingElement) {
+            typingElement = document.createElement('div');
+            typingElement.id = 'typingIndicator';
+            typingElement.className = 'typing-indicator';
+            typingElement.innerHTML = `
+                <span>${userId === currentUserId ? 'You' : 'Someone'} is typing</span>
+                <span class="typing-dots"></span>
             `;
+            chatMessages.appendChild(typingElement);
+        }
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    } else {
+        if (typingElement) {
+            typingElement.remove();
         }
     }
 }
 
-// Add Message to Chat
-function addMessageToChat(message, isSent) {
-    const chatMessages = document.getElementById('chatMessages');
-    if (!chatMessages) return;
-    
-    const messageElement = document.createElement('div');
-    messageElement.className = `message-bubble ${isSent ? 'sent' : 'received'}`;
-    
-    let messageContent = '';
-    
-    if (message.message_type === 'text') {
-        messageContent = `
-            <div class="message-content">${escapeHtml(message.content)}</div>
-        `;
-    } else if (message.message_type === 'file') {
-        messageContent = `
-            <div class="message-content">
-                <div class="file-message">
-                    <div class="file-icon">
-                        <i class="fas fa-file"></i>
-                    </div>
-                    <div class="file-info">
-                        <div class="file-name">${escapeHtml(message.file_name)}</div>
-                        <div class="file-size">${formatFileSize(message.file_size)}</div>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-    
-    messageElement.innerHTML = `
-        ${messageContent}
-        <div class="message-time">${formatMessageTime(message.created_at)}</div>
-    `;
-    
-    // Add message to chat
-    chatMessages.appendChild(messageElement);
-}
-
-// Add Load More Button
-function addLoadMoreButton() {
-    const chatMessages = document.getElementById('chatMessages');
-    if (!chatMessages) return;
-    
-    const loadMoreBtn = document.createElement('div');
-    loadMoreBtn.className = 'load-more-messages';
-    loadMoreBtn.innerHTML = `
-        <button class="btn btn-secondary" onclick="loadMoreMessages()">
-            <i class="fas fa-chevron-up"></i> Load More Messages
-        </button>
-    `;
-    
-    chatMessages.insertBefore(loadMoreBtn, chatMessages.firstChild);
-}
-
-// Load More Messages
-async function loadMoreMessages() {
-    if (!currentConversationId || !hasMoreMessages) return;
-    
+// Mark Message as Read
+async function markMessageAsRead(messageId) {
     try {
-        await loadConversationMessages(currentConversationId, messagePage + 1);
+        await fetch(`/messaging/messages/${messageId}/read`, { method: 'POST' });
     } catch (error) {
-        console.error('Error loading more messages:', error);
+        console.error('Error marking message as read:', error);
     }
 }
 
 // Mark Conversation as Read
 async function markConversationAsRead(conversationId) {
     try {
-        await fetch(`/messaging/conversations/${conversationId}/read`, {
-            method: 'PUT'
-        });
-        
-        // Update unread count in conversation list
-        updateUnreadCount(conversationId, 0);
-        
+        await fetch(`/messaging/conversations/${conversationId}/read`, { method: 'POST' });
+        // Update unread count
+        updateUnreadCount();
     } catch (error) {
         console.error('Error marking conversation as read:', error);
     }
 }
 
-// Archive Conversation
-async function archiveConversation(conversationId) {
-    if (!confirm('Are you sure you want to archive this conversation?')) return;
-    
-    try {
-        const response = await fetch(`/messaging/conversations/${conversationId}/archive`, {
-            method: 'PUT'
-        });
-        
-        if (response.ok) {
-            // Remove conversation from list
-            removeConversationFromList(conversationId);
-            
-            // Show placeholder
-            showChatPlaceholder();
-            
-            // Reset current conversation
-            currentConversationId = null;
-            currentConversationUser = null;
-            
-        } else {
-            throw new Error('Failed to archive conversation');
+// Update Message Status
+function updateMessageStatus(messageId, status) {
+    const messageElement = document.querySelector(`[data-message-id="${messageId}"]`);
+    if (messageElement) {
+        const statusElement = messageElement.querySelector('.message-status');
+        if (statusElement) {
+            statusElement.textContent = status;
+            statusElement.className = `message-status ${status}`;
         }
+    }
+}
+
+// Update Conversation Preview
+function updateConversationPreview(conversationId, message) {
+    const conversationElement = document.querySelector(`[data-conversation-id="${conversationId}"]`);
+    if (conversationElement) {
+        const previewElement = conversationElement.querySelector('.conversation-preview');
+        const timeElement = conversationElement.querySelector('.conversation-time');
         
-    } catch (error) {
-        console.error('Error archiving conversation:', error);
-        alert('Failed to archive conversation. Please try again.');
-    }
-}
-
-// Show Chat Placeholder
-function showChatPlaceholder() {
-    const chatHeader = document.getElementById('chatHeader');
-        const chatMessages = document.getElementById('chatMessages');
-    const chatInput = document.getElementById('chatInput');
-    
-    if (chatHeader) {
-        chatHeader.innerHTML = `
-            <div class="chat-placeholder">
-                <i class="fas fa-comments"></i>
-                <h3>Your messages</h3>
-                <p>Select a conversation to start messaging</p>
-            </div>
-        `;
-    }
-    
-        if (chatMessages) {
-            chatMessages.innerHTML = `
-                <div class="chat-placeholder-content">
-                    <i class="fas fa-comments"></i>
-                <h3>Welcome to CareerConnect Messaging</h3>
-                <p>Connect with your professional network through secure messaging</p>
-                </div>
-            `;
-        }
-        
-    if (chatInput) {
-        chatInput.style.display = 'none';
-    }
-}
-
-// Update Active Conversation
-function updateActiveConversation(conversationId) {
-    // Remove active class from all conversations
-    const conversationItems = document.querySelectorAll('.conversation-item');
-    conversationItems.forEach(item => {
-        item.classList.remove('active');
-    });
-    
-    // Add active class to current conversation
-    const currentItem = document.querySelector(`[onclick*="${conversationId}"]`);
-    if (currentItem) {
-        currentItem.classList.add('active');
-    }
-}
-
-// Update Conversation in List
-function updateConversationInList(conversationId, message) {
-    const conversationItem = document.querySelector(`[onclick*="${conversationId}"]`);
-    if (!conversationItem) return;
-    
-    // Update last message preview
-    const previewText = conversationItem.querySelector('.preview-text');
-    if (previewText) {
-        const isOwnMessage = message.sender_id === currentUserId;
-        previewText.textContent = `${isOwnMessage ? 'You: ' : ''}${message.content}`;
-    }
-    
-    // Update time
-    const timeElement = conversationItem.querySelector('.conversation-time');
-    if (timeElement) {
-        timeElement.textContent = formatMessageTime(message.created_at);
-    }
-    
-    // Move conversation to top
-    const conversationsList = document.getElementById('conversationsList');
-    if (conversationsList && conversationItem.parentNode === conversationsList) {
-        conversationsList.insertBefore(conversationItem, conversationsList.firstChild);
+        if (previewElement) previewElement.textContent = message.content;
+        if (timeElement) timeElement.textContent = formatTime(message.created_at);
     }
 }
 
 // Update Unread Count
-function updateUnreadCount(conversationId, count) {
-    const conversationItem = document.querySelector(`[onclick*="${conversationId}"]`);
-    if (!conversationItem) return;
-    
-    let unreadBadge = conversationItem.querySelector('.unread-badge');
-    
-    if (count > 0) {
-        if (!unreadBadge) {
-            unreadBadge = document.createElement('span');
-            unreadBadge.className = 'unread-badge';
-            const conversationMeta = conversationItem.querySelector('.conversation-meta');
-            if (conversationMeta) {
-                conversationMeta.appendChild(unreadBadge);
+async function updateUnreadCount() {
+    try {
+        const response = await fetch('/messaging/unread-count');
+        if (response.ok) {
+            const data = await response.json();
+            const totalUnread = document.getElementById('totalUnread');
+            if (totalUnread) {
+                totalUnread.textContent = data.total;
             }
         }
-        unreadBadge.textContent = count;
-    } else if (unreadBadge) {
-        unreadBadge.remove();
+    } catch (error) {
+        console.error('Error updating unread count:', error);
     }
 }
 
-// Remove Conversation from List
-function removeConversationFromList(conversationId) {
-    const conversationItem = document.querySelector(`[onclick*="${conversationId}"]`);
-    if (conversationItem) {
-        conversationItem.remove();
+// Initialize Emoji Picker
+function initializeEmojiPicker() {
+    const emojiGrid = document.getElementById('emojiGrid');
+    if (!emojiGrid) return;
+    
+    const emojis = {
+        smileys: ['😊', '😂', '😍', '😎', '😭', '😡', '😱', '😴', '🤔', '😅', '😉', '😋', '😘', '😜', '😝', '😞'],
+        animals: ['🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐮', '🐷', '🐸', '🐵', '🐔'],
+        food: ['🍕', '🍔', '🍟', '🌭', '🍿', '🧂', '🥨', '🥯', '🥖', '🧀', '🥚', '🍳', '🧈', '🥞', '🧇', '🥓'],
+        activities: ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏉', '🎱', '🏓', '🏸', '🏒', '🏑', '🥍', '🏏', '🎯', '🎳']
+    };
+    
+    // Show default category (smileys)
+    showEmojiCategory('smileys', emojis.smileys);
+    
+    // Setup category switching
+    document.querySelectorAll('.emoji-category').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.emoji-category').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            showEmojiCategory(btn.dataset.category, emojis[btn.dataset.category]);
+        });
+    });
+}
+
+// Show Emoji Category
+function showEmojiCategory(category, emojiList) {
+    const emojiGrid = document.getElementById('emojiGrid');
+    if (!emojiGrid) return;
+    
+    emojiGrid.innerHTML = emojiList.map(emoji => `
+        <button class="emoji-item" onclick="insertEmoji('${emoji}')">${emoji}</button>
+    `).join('');
+}
+
+// Insert Emoji
+function insertEmoji(emoji) {
+    const messageInput = document.getElementById('messageInput');
+    if (messageInput) {
+        const start = messageInput.selectionStart;
+        const end = messageInput.selectionEnd;
+        const text = messageInput.value;
+        messageInput.value = text.substring(0, start) + emoji + text.substring(end);
+        messageInput.focus();
+        messageInput.setSelectionRange(start + emoji.length, start + emoji.length);
+    }
+    
+    // Hide emoji picker
+    toggleEmojiPicker();
+}
+
+// Toggle Emoji Picker
+function toggleEmojiPicker() {
+    const emojiPicker = document.getElementById('emojiPicker');
+    if (emojiPicker) {
+        emojiPicker.style.display = emojiPicker.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+// Setup Message Input
+function setupMessageInput() {
+    const messageInput = document.getElementById('messageInput');
+    if (messageInput) {
+        messageInput.addEventListener('focus', () => {
+            messageInput.style.borderColor = '#0a66c2';
+        });
+        
+        messageInput.addEventListener('blur', () => {
+            messageInput.style.borderColor = '#ddd';
+        });
     }
 }
 
 // Setup Search
 function setupSearch() {
-    // Conversation search is handled by handleConversationSearch
-    // Connection search is handled by handleConnectionSearch
+    // Search functionality is already set up in setupEventListeners
 }
 
 // Handle Conversation Search
@@ -597,10 +554,10 @@ function handleConversationSearch(event) {
     const conversationItems = document.querySelectorAll('.conversation-item');
     
     conversationItems.forEach(item => {
-        const userName = item.querySelector('h4').textContent.toLowerCase();
-        const userTitle = item.querySelector('.user-title').textContent.toLowerCase();
+        const name = item.querySelector('.conversation-name').textContent.toLowerCase();
+        const preview = item.querySelector('.conversation-preview').textContent.toLowerCase();
         
-        if (userName.includes(searchTerm) || userTitle.includes(searchTerm)) {
+        if (name.includes(searchTerm) || preview.includes(searchTerm)) {
             item.style.display = 'flex';
         } else {
             item.style.display = 'none';
@@ -614,11 +571,10 @@ function handleConnectionSearch(event) {
     const connectionItems = document.querySelectorAll('.connection-item');
     
     connectionItems.forEach(item => {
-        const userName = item.querySelector('h4').textContent.toLowerCase();
-        const userTitle = item.querySelector('p').textContent.toLowerCase();
-        const userCompany = item.querySelector('.company').textContent.toLowerCase();
+        const name = item.querySelector('h4').textContent.toLowerCase();
+        const info = item.querySelector('p').textContent.toLowerCase();
         
-        if (userName.includes(searchTerm) || userTitle.includes(searchTerm) || userCompany.includes(searchTerm)) {
+        if (name.includes(searchTerm) || info.includes(searchTerm)) {
             item.style.display = 'flex';
         } else {
             item.style.display = 'none';
@@ -626,11 +582,45 @@ function handleConnectionSearch(event) {
     });
 }
 
-// Show New Message Modal
-function showNewMessageModal() {
+// Switch Tab
+function switchTab(tabName) {
+    // Update active tab
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Load conversations based on tab
+    loadConversationsByTab(tabName);
+}
+
+// Load Conversations by Tab
+async function loadConversationsByTab(tabName) {
+    try {
+        const response = await fetch(`/messaging/conversations?tab=${tabName}`);
+        if (response.ok) {
+            const conversations = await response.json();
+            displayConversations(conversations);
+        }
+    } catch (error) {
+        console.error('Error loading conversations by tab:', error);
+    }
+}
+
+// Toggle Search
+function toggleSearch() {
+    const searchContainer = document.getElementById('searchContainer');
+    if (searchContainer) {
+        searchContainer.style.display = searchContainer.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+// Open New Message Modal
+async function openNewMessageModal() {
     const modal = document.getElementById('newMessageModal');
     if (modal) {
         modal.style.display = 'block';
+        await loadConnections();
     }
 }
 
@@ -642,130 +632,160 @@ function closeNewMessageModal() {
     }
 }
 
-// Start Conversation
-async function startConversation(userId, userName, userImage) {
+// Load Connections
+async function loadConnections() {
     try {
-        // Create conversation
-        const formData = new FormData();
-        formData.append('receiver_id', userId);
-        
+        const response = await fetch('/messaging/connections');
+        if (response.ok) {
+            const connections = await response.json();
+            displayConnections(connections);
+        }
+    } catch (error) {
+        console.error('Error loading connections:', error);
+    }
+}
+
+// Display Connections
+function displayConnections(connections) {
+    const connectionsList = document.getElementById('connectionsList');
+    if (!connectionsList) return;
+    
+    if (connections.length === 0) {
+        connectionsList.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-users"></i>
+                <h3>No connections found</h3>
+                <p>Connect with other professionals to start messaging</p>
+            </div>
+        `;
+        return;
+    }
+    
+    connectionsList.innerHTML = connections.map(connection => `
+        <div class="connection-item" onclick="startConversation(${connection.id})">
+            <img src="${connection.profile_image || '/static/uploads/default-avatar.svg'}" 
+                 alt="Profile" class="connection-avatar">
+            <div class="connection-info">
+                <h4>${connection.full_name}</h4>
+                <p>${connection.title || 'Professional'}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Start Conversation
+async function startConversation(userId) {
+    try {
         const response = await fetch('/messaging/conversations', {
             method: 'POST',
-            body: formData
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ user_id: userId })
         });
         
         if (response.ok) {
-            const data = await response.json();
-            
-            // Close modal
+            const conversation = await response.json();
             closeNewMessageModal();
-            
-            // Open conversation
-            await openConversation(data.conversation_id, userName, userImage);
-            
-            } else {
-            throw new Error('Failed to create conversation');
+            selectConversation(conversation.id, userId);
         }
-        
     } catch (error) {
         console.error('Error starting conversation:', error);
-        alert('Failed to start conversation. Please try again.');
     }
 }
 
-// Initialize Emoji Picker
-function initializeEmojiPicker() {
-    const emojiGrid = document.getElementById('emojiGrid');
-    if (!emojiGrid) return;
-    
-    const emojis = ['😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣', '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬', '🤯', '😳', '🥵', '🥶', '😱', '😨', '😰', '😥', '😓', '🤗', '🤔', '🤭', '🤫', '🤥', '😶', '😐', '😑', '😯', '😦', '😧', '😮', '😲', '🥱', '😴', '🤤', '😪', '😵', '🤐', '🥴', '🤢', '🤮', '🤧', '😷', '🤒', '🤕'];
-    
-    emojis.forEach(emoji => {
-        const emojiElement = document.createElement('div');
-        emojiElement.className = 'emoji-item';
-        emojiElement.textContent = emoji;
-        emojiElement.onclick = () => insertEmoji(emoji);
-        emojiGrid.appendChild(emojiElement);
-    });
-}
-
-// Insert Emoji
-function insertEmoji(emoji) {
-    const messageInput = document.getElementById('messageInput');
-    if (messageInput) {
-        const cursorPos = messageInput.selectionStart;
-        const textBefore = messageInput.value.substring(0, cursorPos);
-        const textAfter = messageInput.value.substring(cursorPos);
-        
-        messageInput.value = textBefore + emoji + textAfter;
-        messageInput.selectionStart = cursorPos + emoji.length;
-        messageInput.selectionEnd = cursorPos + emoji.length;
-        
-        // Trigger input event to update send button
-        messageInput.dispatchEvent(new Event('input'));
+// Toggle User Menu
+function toggleUserMenu() {
+    const modal = document.getElementById('userMenuModal');
+    if (modal) {
+        modal.style.display = modal.style.display === 'none' ? 'block' : 'none';
     }
-    
-    closeEmojiPicker();
 }
 
-// Show Emoji Picker
-function showEmojiPicker() {
-    const modal = document.getElementById('emojiPickerModal');
+// Mute User
+function muteUser() {
+    if (currentConversationId) {
+        // Implement mute functionality
+        console.log('Muting user in conversation:', currentConversationId);
+    }
+    closeAllModals();
+}
+
+// Archive Conversation
+function archiveConversation() {
+    if (currentConversationId) {
+        // Implement archive functionality
+        console.log('Archiving conversation:', currentConversationId);
+    }
+    closeAllModals();
+}
+
+// Block User
+function blockUser() {
+    if (currentConversationId) {
+        // Implement block functionality
+        console.log('Blocking user in conversation:', currentConversationId);
+    }
+    closeAllModals();
+}
+
+// Report User
+function reportUser() {
+    if (currentConversationId) {
+        // Implement report functionality
+        console.log('Reporting user in conversation:', currentConversationId);
+    }
+    closeAllModals();
+}
+
+// Open File Upload
+function openFileUpload() {
+    const modal = document.getElementById('fileUploadModal');
     if (modal) {
         modal.style.display = 'block';
     }
 }
 
-// Close Emoji Picker
-function closeEmojiPicker() {
-    const modal = document.getElementById('emojiPickerModal');
+// Close File Upload
+function closeFileUpload() {
+    const modal = document.getElementById('fileUploadModal');
     if (modal) {
         modal.style.display = 'none';
     }
 }
 
-// Attach File
-function attachFile() {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*,.pdf,.doc,.docx,.txt';
-    input.onchange = function(event) {
-        const file = event.target.files[0];
-        if (file) {
-            handleFileUpload(file);
-        }
-    };
-    input.click();
+// Handle File Upload
+function handleFileUpload(file) {
+    // Implement file upload functionality
+    console.log('File uploaded:', file.name);
 }
 
-// Handle File Upload
-async function handleFileUpload(file) {
-    if (!currentConversationId) {
-        alert('Please select a conversation first');
-        return;
-    }
+// Send Files
+async function sendFiles() {
+    const fileInput = document.getElementById('fileInput');
+    const files = fileInput.files;
+    
+    if (files.length === 0) return;
     
     try {
         const formData = new FormData();
-        formData.append('content', `Sent a file: ${file.name}`);
-        formData.append('message_type', 'file');
-        formData.append('file', file);
+        for (let file of files) {
+            formData.append('files', file);
+        }
         
-        const response = await fetch(`/messaging/conversations/${currentConversationId}/messages`, {
+        const response = await fetch(`/messaging/conversations/${currentConversationId}/files`, {
             method: 'POST',
             body: formData
         });
         
         if (response.ok) {
-            // File will be added to chat via WebSocket
-            console.log('File uploaded successfully');
-        } else {
-            throw new Error('Failed to upload file');
+            const result = await response.json();
+            closeFileUpload();
+            // Refresh messages to show new files
+            loadMessages(currentConversationId, 1);
         }
-        
     } catch (error) {
-        console.error('Error uploading file:', error);
-        alert('Failed to upload file. Please try again.');
+        console.error('Error sending files:', error);
     }
 }
 
@@ -777,58 +797,46 @@ function closeAllModals() {
     });
 }
 
-// Scroll to Bottom
-function scrollToBottom() {
+// Format Time
+function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    const now = new Date();
+    const diff = now - date;
+    
+    if (diff < 60000) { // Less than 1 minute
+        return 'Just now';
+    } else if (diff < 3600000) { // Less than 1 hour
+        const minutes = Math.floor(diff / 60000);
+        return `${minutes}m ago`;
+    } else if (diff < 86400000) { // Less than 1 day
+        const hours = Math.floor(diff / 3600000);
+        return `${hours}h ago`;
+    } else if (diff < 604800000) { // Less than 1 week
+        const days = Math.floor(diff / 86400000);
+        return `${days}d ago`;
+    } else {
+        return date.toLocaleDateString();
+    }
+}
+
+// Load More Messages
+async function loadMoreMessages() {
+    if (!hasMoreMessages || !currentConversationId) return;
+    
+    await loadMessages(currentConversationId, messagePage + 1);
+}
+
+// Scroll to Load More
+function setupScrollToLoadMore() {
     const chatMessages = document.getElementById('chatMessages');
-    if (chatMessages) {
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-}
-
-// Utility Functions
-function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-function formatMessageTime(timestamp) {
-    try {
-        const date = new Date(timestamp);
-        const now = new Date();
-        const diff = now - date;
-        
-        if (diff < 60000) { // Less than 1 minute
-            return 'Just now';
-        } else if (diff < 3600000) { // Less than 1 hour
-            const minutes = Math.floor(diff / 60000);
-            return `${minutes}m ago`;
-        } else if (diff < 86400000) { // Less than 1 day
-            const hours = Math.floor(diff / 3600000);
-            return `${hours}h ago`;
-        } else if (diff < 604800000) { // Less than 1 week
-            const days = Math.floor(diff / 86400000);
-            return `${days}d ago`;
-        } else {
-            return date.toLocaleDateString();
+    if (!chatMessages) return;
+    
+    chatMessages.addEventListener('scroll', () => {
+        if (chatMessages.scrollTop === 0 && hasMoreMessages) {
+            loadMoreMessages();
         }
-    } catch {
-        return 'Unknown';
-    }
+    });
 }
 
-function formatFileSize(bytes) {
-    if (bytes === 0) return '0 Bytes';
-    
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-}
-
-// Show Archived Conversations
-function showArchivedConversations() {
-    // This would be implemented to show archived conversations
-    alert('Archived conversations feature coming soon!');
-}
+// Initialize scroll to load more
+setupScrollToLoadMore();

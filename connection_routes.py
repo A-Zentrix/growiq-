@@ -497,13 +497,56 @@ async def accept_connection_by_user_id(
         
         return JSONResponse(content={
             "message": "Connection request accepted successfully",
-            "status": "success"
+            "status": "success",
+            "connection_id": new_connection.id
         })
         
     except Exception as e:
         db.rollback()
         logging.error(f"Error accepting connection request: {str(e)}")
         raise HTTPException(status_code=500, detail="Error accepting connection request")
+
+@router.get("/accepted")
+async def get_accepted_connections(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Get all accepted connections for the current user"""
+    try:
+        current_user_id = get_default_user_id(db)
+        
+        # Get accepted connections
+        connections = db.query(Connection, User).join(
+            User, Connection.connected_user_id == User.id
+        ).filter(
+            Connection.user_id == current_user_id,
+            Connection.status == 'accepted'
+        ).all()
+        
+        # Format connection data
+        connection_data = []
+        for conn, user in connections:
+            connection_data.append({
+                "id": conn.id,
+                "user_id": user.id,
+                "full_name": user.full_name,
+                "title": user.title,
+                "company": user.company,
+                "location": user.location,
+                "profile_image": user.profile_image,
+                "connected_since": conn.created_at.isoformat() if conn.created_at else None,
+                "status": conn.status
+            })
+        
+        return JSONResponse(content={
+            "status": "success",
+            "connections": connection_data,
+            "total_count": len(connection_data)
+        })
+        
+    except Exception as e:
+        logging.error(f"Error getting accepted connections: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error getting accepted connections")
 
 @router.post("/api/send-request")
 async def send_connection_request(
@@ -553,6 +596,32 @@ async def send_connection_request(
             message=message,
             status='pending'
         )
+        
+        db.add(friend_request)
+        
+        # Create notification
+        notification = Notification(
+            user_id=receiver_id,
+            title="New Connection Request",
+            message=f"{db.query(User).get(sender_id).full_name} sent you a connection request",
+            notification_type="connection_request",
+            related_id=friend_request.id,
+            related_type="friend_request"
+        )
+        
+        db.add(notification)
+        db.commit()
+        
+        return JSONResponse(content={
+            "message": "Connection request sent successfully",
+            "status": "success",
+            "request_id": friend_request.id
+        })
+        
+    except Exception as e:
+        db.rollback()
+        logging.error(f"Error sending connection request: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error sending connection request")
         
         db.add(friend_request)
         

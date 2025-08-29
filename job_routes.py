@@ -90,7 +90,7 @@ async def create_job(
         logger.info(f"Session data: {session_data}")
         
         if not session_data:
-            raise HTTPException(status_code=401, detail="Session expired. Please log in again.")
+            raise HTTPException(status_code=401, detail="Not authenticated. Please log in again.")
         
         # Get user from database
         current_user = db.query(User).filter(User.id == session_data['user_id']).first()
@@ -276,9 +276,18 @@ async def apply_for_job(
     """Apply for a job (all users can apply)"""
     try:
         # Get current user from session
-        current_user = get_user_from_session(request)
-        if not current_user:
+        session_token = request.cookies.get("session_token")
+        if not session_token:
             raise HTTPException(status_code=401, detail="Please log in.")
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Not authenticated. Please log in again.")
+        
+        # Get user from database
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        if not current_user:
+            raise HTTPException(status_code=401, detail="User not found.")
         
         # Check if job exists and is active
         job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
@@ -336,9 +345,18 @@ async def delete_job(
     """Delete a job (only the poster can delete)"""
     try:
         # Get current user from session
-        current_user = get_user_from_session(request)
-        if not current_user:
+        session_token = request.cookies.get("session_token")
+        if not session_token:
             raise HTTPException(status_code=401, detail="Please log in.")
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Not authenticated. Please log in again.")
+        
+        # Get user from database
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        if not current_user:
+            raise HTTPException(status_code=401, detail="User not found.")
         
         # Check if job exists
         job = db.query(Job).filter(Job.id == job_id).first()
@@ -464,3 +482,133 @@ async def create_debug_session(response: Response, db: Session = Depends(get_db)
     except Exception as e:
         logger.error(f"Error creating debug session: {e}")
         raise HTTPException(status_code=500, detail=f"Error creating debug session: {str(e)}")
+
+# ==================== JOB SEARCH API ====================
+
+@router.get("/api/jobs/search")
+async def search_jobs(
+    q: Optional[str] = Query(None, description="Search query"),
+    location: Optional[str] = Query(None, description="Location filter"),
+    job_type: Optional[str] = Query(None, description="Job type filter"),
+    db: Session = Depends(get_db)
+):
+    """Search jobs with filters"""
+    try:
+        query = db.query(Job).filter(Job.is_active == True)
+        
+        # Apply search filters
+        if q:
+            search_term = f"%{q}%"
+            query = query.filter(
+                (Job.title.ilike(search_term)) |
+                (Job.company.ilike(search_term)) |
+                (Job.description.ilike(search_term))
+            )
+        
+        if location:
+            location_term = f"%{location}%"
+            query = query.filter(Job.location.ilike(location_term))
+        
+        if job_type:
+            query = query.filter(Job.job_type == job_type)
+        
+        # Order by most recent
+        jobs = query.order_by(Job.posted_at.desc()).all()
+        
+        # Convert to dict for JSON response
+        job_list = []
+        for job in jobs:
+            job_dict = {
+                "id": job.id,
+                "title": job.title,
+                "company": job.company,
+                "location": job.location,
+                "job_type": job.job_type,
+                "salary_range": job.salary_range,
+                "description": job.description,
+                "posted_at": job.posted_at.isoformat() if job.posted_at else None,
+                "is_active": job.is_active
+            }
+            job_list.append(job_dict)
+        
+        return {"jobs": job_list, "total": len(job_list)}
+        
+    except Exception as e:
+        logger.error(f"Error searching jobs: {e}")
+        raise HTTPException(status_code=500, detail=f"Error searching jobs: {str(e)}")
+
+# ==================== JOB BOOKMARKING API ====================
+
+@router.post("/api/jobs/bookmark")
+async def bookmark_job(
+    request: Request,
+    job_data: dict,
+    db: Session = Depends(get_db)
+):
+    """Add a job to user's bookmarks"""
+    try:
+        # Get current user from session
+        session_token = request.cookies.get("session_token")
+        if not session_token:
+            raise HTTPException(status_code=401, detail="Please log in.")
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Not authenticated.")
+        
+        user_id = session_data['user_id']
+        job_id = job_data.get('job_id')
+        
+        if not job_id:
+            raise HTTPException(status_code=400, detail="Job ID is required")
+        
+        # Check if job exists and is active
+        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found or inactive")
+        
+        # For now, just return success (bookmark system can be implemented later)
+        # TODO: Implement actual bookmark storage in database
+        
+        return {"message": "Job bookmarked successfully", "status": "success"}
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error bookmarking job: {e}")
+        raise HTTPException(status_code=500, detail=f"Error bookmarking job: {str(e)}")
+
+@router.delete("/api/jobs/bookmark/{job_id}")
+async def remove_bookmark(
+    job_id: int,
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Remove a job from user's bookmarks"""
+    try:
+        # Get current user from session
+        session_token = request.cookies.get("session_token")
+        if not session_token:
+            raise HTTPException(status_code=401, detail="Not authenticated.")
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Not authenticated.")
+        
+        user_id = session_data['user_id']
+        
+        # Check if job exists
+        job = db.query(Job).filter(Job.id == job_id).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found")
+        
+        # For now, just return success (bookmark system can be implemented later)
+        # TODO: Implement actual bookmark storage in database
+        
+        return {"message": "Bookmark removed successfully", "status": "success"}
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error removing bookmark: {e}")
+        raise HTTPException(status_code=500, detail=f"Error removing bookmark: {str(e)}")

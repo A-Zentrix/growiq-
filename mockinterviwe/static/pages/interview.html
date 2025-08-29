@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Interview Call</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <div class="hr-call-app">
+    <!-- Simple Header -->
+    <header class="call-header">
+      <div class="call-info">
+        <div class="company-name">TechCorp HR Department</div>
+        <div class="interview-status" id="interviewStatus">Connecting...</div>
+      </div>
+      <div class="call-time" id="callTime">00:00</div>
+    </header>
+
+    <!-- Main Video Call Interface -->
+    <main class="call-main">
+      <div class="video-call-grid">
+        <!-- HR Interviewer (Main View) -->
+        <div class="video-participant hr-interviewer" id="hrTile">
+          <div class="video-frame">
+            <div class="hr-avatar" id="hrAvatar">
+              <div class="professional-avatar">
+                <span class="material-icons">business_center</span>
+              </div>
+              <div class="speaking-ring" id="hrSpeaking"></div>
+            </div>
+            <canvas id="hrVoiceWave" class="voice-wave"></canvas>
+          </div>
+          <div class="name-tag">
+            <span class="participant-name">Sarah Johnson - HR Manager</span>
+            <div class="mic-status active" id="hrMicStatus">
+              <span class="material-icons">mic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate (You) -->
+        <div class="video-participant candidate" id="candidateTile">
+          <div class="video-frame">
+            <video id="candidateVideo" autoplay muted playsinline></video>
+            <div class="candidate-avatar" id="candidateAvatar">
+              <div class="professional-avatar">
+                <span class="material-icons">person</span>
+              </div>
+            </div>
+            <canvas id="candidateVoiceWave" class="voice-wave"></canvas>
+          </div>
+          <div class="name-tag">
+            <span class="participant-name">You</span>
+            <div class="mic-status" id="candidateMicStatus">
+              <span class="material-icons">mic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Control Bar -->
+    <div class="call-controls">
+      <div class="control-center">
+        <button class="end-call-btn" id="endCallBtn" title="End Interview">
+          <span class="material-icons">call_end</span>
+        </button>
+      </div>
+      <div class="call-status-text" id="callStatusText">
+        Interview in progress - Speak naturally when prompted
+      </div>
+    </div>
+
+    <!-- Auto Voice Listening Indicator -->
+    <div class="listening-indicator" id="listeningIndicator">
+      <div class="listening-animation">
+        <div class="sound-wave"></div>
+        <div class="sound-wave"></div>
+        <div class="sound-wave"></div>
+      </div>
+      <span class="listening-text">Listening...</span>
+    </div>
+
+    <!-- Connection Loading -->
+    <div class="connection-overlay" id="connectionOverlay">
+      <div class="connection-content">
+        <div class="connection-spinner"></div>
+        <h3>Connecting to HR Interview</h3>
+        <p>Please wait while we connect you with the interviewer...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,554 @@
+2025-08-21 21:47:45 - database_enhanced - ERROR - check_health:187 - Database health check failed: 'StaticPool' object has no attribute 'size'
+2025-08-21 21:47:45 - careerconnect - ERROR - lifespan:56 - Database connection failed!
+2025-08-21 21:49:52 - database_enhanced - ERROR - check_health:196 - Database health check failed: cannot access local variable 'pool_status' where it is not associated with a value
+2025-08-21 21:49:52 - careerconnect - ERROR - lifespan:56 - Database connection failed!
+2025-08-23 22:54:50 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:54:50 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:10 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:11 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:12 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:12 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:17 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:18 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 22:59:18 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:00:51 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:01:04 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:01:14 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:02:16 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:02:45 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:03:07 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:03:33 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:04:35 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:06:23 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:10:13 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:15:46 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:22:46 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:27:42 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:31:39 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:31:39 - home_routes - ERROR - home_page:311 - Home page error: 'models.ResumeTestResult object' has no attribute 'grade'
+2025-08-23 23:31:39 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-23 23:31:59 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:31:59 - home_routes - ERROR - home_page:311 - Home page error: 'models.ResumeTestResult object' has no attribute 'grade'
+2025-08-23 23:31:59 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-23 23:32:38 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:32:38 - home_routes - ERROR - home_page:311 - Home page error: 'models.ResumeTestResult object' has no attribute 'grade'
+2025-08-23 23:32:38 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-23 23:33:00 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:38:19 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:40:18 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:40:27 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:41:59 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-23 23:43:27 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 11:51:30 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 11:51:30 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 11:53:09 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:03:17 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:07:47 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:07:47 - home_routes - ERROR - home_page:334 - Home page error: '>' not supported between instances of 'str' and 'int'
+2025-08-24 12:07:47 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:08:10 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:08:10 - home_routes - ERROR - home_page:334 - Home page error: '>' not supported between instances of 'str' and 'int'
+2025-08-24 12:08:10 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:18:20 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:18:33 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:18:33 - home_routes - ERROR - home_page:334 - Home page error: '>' not supported between instances of 'str' and 'int'
+2025-08-24 12:18:33 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:20:41 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:20:42 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-24 12:22:23 - home_routes - ERROR - home_page:341 - Home page error: '>' not supported between instances of 'str' and 'int'
+2025-08-24 12:22:23 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:34:33 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:34:33 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:34:34 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:34:34 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:34:43 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:34:43 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:34:45 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:34:45 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:35:03 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:35:03 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:35:06 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:35:06 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:35:09 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:35:09 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:36:57 - home_routes - ERROR - home_page:377 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:36:57 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:37:01 - home_routes - ERROR - home_page:377 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:37:01 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:37:17 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:37:17 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:37:21 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:37:21 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:39:24 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:39:24 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:39:29 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:39:29 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:39:36 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:39:38 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:40:05 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:40:05 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:40:25 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:40:25 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:40:28 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:40:28 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:40:28 - home_routes - ERROR - home_page:377 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:40:28 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:42:02 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:42:21 - home_routes - ERROR - home_page:404 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:42:21 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:42:25 - home_routes - ERROR - home_page:404 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:42:25 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:42:25 - home_routes - ERROR - home_page:404 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:42:25 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:43:01 - auth_routes - ERROR - login:134 - Login error: 'NoneType' object has no attribute 'split'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/auth_routes.py", line 83, in login
+    if not check_password_hash(user.password_hash, password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/werkzeug/security.py", line 127, in check_password_hash
+    method, salt, hashval = pwhash.split("$", 2)
+                            ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+2025-08-24 12:43:01 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred during login
+2025-08-24 12:43:17 - auth_routes - ERROR - login:134 - Login error: 'NoneType' object has no attribute 'split'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/auth_routes.py", line 83, in login
+    if not check_password_hash(user.password_hash, password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/werkzeug/security.py", line 127, in check_password_hash
+    method, salt, hashval = pwhash.split("$", 2)
+                            ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+2025-08-24 12:43:17 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred during login
+2025-08-24 12:43:22 - auth_routes - ERROR - login:134 - Login error: 'NoneType' object has no attribute 'split'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/auth_routes.py", line 83, in login
+    if not check_password_hash(user.password_hash, password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/werkzeug/security.py", line 127, in check_password_hash
+    method, salt, hashval = pwhash.split("$", 2)
+                            ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+2025-08-24 12:43:22 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred during login
+2025-08-24 12:43:22 - auth_routes - ERROR - login:134 - Login error: 'NoneType' object has no attribute 'split'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/auth_routes.py", line 83, in login
+    if not check_password_hash(user.password_hash, password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/werkzeug/security.py", line 127, in check_password_hash
+    method, salt, hashval = pwhash.split("$", 2)
+                            ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+2025-08-24 12:43:22 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred during login
+2025-08-24 12:43:38 - home_routes - ERROR - home_page:404 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:43:38 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:46:42 - auth_routes - ERROR - login:129 - Login error: 'NoneType' object has no attribute 'split'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/auth_routes.py", line 83, in login
+    if not check_password_hash(user.password_hash, password):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/werkzeug/security.py", line 127, in check_password_hash
+    method, salt, hashval = pwhash.split("$", 2)
+                            ^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'split'
+2025-08-24 12:46:42 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred during login
+2025-08-24 12:47:32 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:47:49 - home_routes - ERROR - home_page:344 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:47:49 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:47:53 - home_routes - ERROR - home_page:344 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:47:53 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:47:53 - home_routes - ERROR - home_page:344 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:47:53 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:48:04 - home_routes - ERROR - home_page:344 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:48:04 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 12:51:31 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:51:54 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:51:54 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-24 12:52:15 - home_routes - ERROR - home_page:351 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 12:52:15 - home_routes - ERROR - home_page:353 - Full traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/home_routes.py", line 332, in home_page
+    return templates.TemplateResponse("home.html", {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/starlette/templating.py", line 210, in TemplateResponse
+    return _TemplateResponse(
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/starlette/templating.py", line 41, in __init__
+    content = template.render(context)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3/Glow-IQ/templates/home.html", line 1701, in top-level template code
+    <span><i class="fas fa-calendar"></i> {{ post.created_at.strftime('%b %d') }}</span>
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/jinja2/utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'str object' has no attribute 'strftime'
+
+2025-08-24 12:52:28 - root - ERROR - messaging_page:293 - Error rendering messaging page: '\n                        initializeMessaging();\n                        setupEventListeners();\n                        setupWebSocket();\n                        loadConversations();\n                    '
+2025-08-24 12:52:28 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-24 12:53:09 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 12:53:09 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:19:04 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Session expired
+2025-08-24 21:19:09 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Session expired
+2025-08-24 21:19:30 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 21:19:30 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:20:59 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 21:20:59 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:21:12 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 21:21:12 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:21:51 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-24 21:22:03 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 21:22:03 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:23:19 - home_routes - ERROR - home_page:341 - Home page error: Object of type datetime is not JSON serializable
+2025-08-24 21:23:19 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:26:18 - home_routes - ERROR - home_page:375 - Home page error: 'dict object' has no attribute 'is_hr_user'
+2025-08-24 21:26:18 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:27:03 - home_routes - ERROR - home_page:375 - Home page error: 'dict object' has no attribute 'is_hr_user'
+2025-08-24 21:27:03 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:29:44 - home_routes - ERROR - home_page:386 - Home page error: 'bool' object is not callable
+2025-08-24 21:29:44 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:29:58 - home_routes - ERROR - home_page:386 - Home page error: 'bool' object is not callable
+2025-08-24 21:29:58 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:39:35 - home_routes - ERROR - home_page:386 - Home page error: 'bool' object is not callable
+2025-08-24 21:39:35 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:39:38 - home_routes - ERROR - home_page:386 - Home page error: 'bool' object is not callable
+2025-08-24 21:39:38 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:40:24 - home_routes - ERROR - home_page:386 - Home page error: 'bool' object is not callable
+2025-08-24 21:40:24 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:41:52 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:41:52 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:41:52 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:41:52 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:42:04 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:42:04 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:43:31 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:43:31 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:43:31 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:43:31 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-24 21:49:32 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-24 21:49:41 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-24 21:49:46 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-24 21:50:02 - home_routes - ERROR - home_page:399 - Home page error: 'str object' has no attribute 'strftime'
+2025-08-24 21:50:02 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 11:42:16 - hr_routes - ERROR - hr_dashboard:153 - Error loading HR dashboard: 'str' object is not callable
+2025-08-25 11:42:16 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Error loading HR dashboard
+2025-08-25 11:51:52 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Username already exists
+2025-08-25 12:09:19 - hr_routes - ERROR - hr_dashboard:153 - Error loading HR dashboard: 'str' object is not callable
+2025-08-25 12:09:19 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Error loading HR dashboard
+2025-08-25 12:12:50 - hr_routes - ERROR - hr_dashboard:153 - Error loading HR dashboard: 'str' object is not callable
+2025-08-25 12:12:50 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Error loading HR dashboard
+2025-08-25 12:19:04 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:25:24 - database - ERROR - get_db:46 - Unexpected error in database session: 400: You have already applied for this job
+2025-08-25 19:27:00 - database - ERROR - get_db:46 - Unexpected error in database session: 400: You have already applied for this job
+2025-08-25 19:27:05 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:05 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:27:10 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:10 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:27:20 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:20 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:27:21 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:21 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:27:21 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:21 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:27:32 - home_routes - ERROR - home_page:334 - Home page error: 'job' is undefined
+2025-08-25 19:27:32 - database - ERROR - get_db:46 - Unexpected error in database session: 500: An error occurred while loading home page
+2025-08-25 19:35:00 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-25 19:35:10 - database - ERROR - get_db:46 - Unexpected error in database session: 400: Email already exists
+2025-08-25 19:58:15 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:58:15 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:58:15 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:58:15 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:59:51 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:59:51 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:59:51 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:59:51 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 19:59:57 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:01 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:06 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:12 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:40 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:40 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:40 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:01:40 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:03:12 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:08:39 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:08:39 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:10:33 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:10:33 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:10:33 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-25 20:11:42 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:14:44 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:24:10 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:25:56 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:26:15 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:26:29 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:31:02 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:39:39 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:40:03 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:42:39 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-25 20:43:05 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 11:56:46 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 12:13:00 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:13:05 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:13:05 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:13:05 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:14:11 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:14:11 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:14:11 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:14:11 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:15:55 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:15:57 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 12:15:57 - streak_routes - ERROR - get_calendar_data:215 - Error getting calendar data: 'generator' object has no attribute 'query'
+2025-08-28 12:15:57 - streak_routes - ERROR - get_streak_stats:259 - Error getting streak stats: 'generator' object has no attribute 'query'
+2025-08-28 12:15:57 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 12:15:57 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 12:16:16 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 12:16:16 - streak_routes - ERROR - get_streak_stats:259 - Error getting streak stats: 'generator' object has no attribute 'query'
+2025-08-28 12:16:16 - streak_routes - ERROR - get_calendar_data:215 - Error getting calendar data: 'generator' object has no attribute 'query'
+2025-08-28 12:16:16 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 12:16:16 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 12:19:20 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:19:20 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:19:20 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:19:20 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:19:42 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:19:45 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:20:13 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:20:13 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:20:13 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:20:13 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:30 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:30 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:30 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:30 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:35 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:39 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:21:51 - database - ERROR - get_db:46 - Unexpected error in database session: 401: Not authenticated
+2025-08-28 12:24:03 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:24:03 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:24:03 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:24:03 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:24:05 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:24:05 - auth_routes - ERROR - login:132 - Login error: 'generator' object has no attribute 'query'
+Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3 (3)1122/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0.2/Glow-IQ 3 (3)1122.5.0.1/Glow-IQ 3 (3)1122.5.0/Glow-IQ 3/Glow-IQ/auth_routes.py", line 67, in login
+    user = db.query(User).filter(
+           ^^^^^^^^
+AttributeError: 'generator' object has no attribute 'query'
+2025-08-28 12:29:45 - home_routes - ERROR - get_analytics_data:100 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 12:31:57 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 12:50:40 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:00:13 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:02:43 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:08:47 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:10:51 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:24:43 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:24:54 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:31:26 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:33:51 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:34:11 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:34:26 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:41:48 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:43:58 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:46:39 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:52:29 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 13:53:21 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:03:21 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:14:06 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:15:43 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:34:45 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:41:47 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:41:48 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 14:58:16 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:01:11 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:04:51 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:19:27 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:23:00 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:23:48 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:43:54 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:54:50 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:55:03 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:55:17 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:55:18 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:55:39 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 15:58:52 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 16:05:49 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-28 16:10:28 - root - ERROR - messaging_page:293 - Error rendering messaging page: '\n                        initializeMessaging();\n                        setupEventListeners();\n                        setupWebSocket();\n                        loadConversations();\n                    '
+2025-08-28 16:10:28 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 16:10:32 - root - ERROR - messaging_page:293 - Error rendering messaging page: '\n                        initializeMessaging();\n                        setupEventListeners();\n                        setupWebSocket();\n                        loadConversations();\n                    '
+2025-08-28 16:10:32 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 16:10:34 - root - ERROR - messaging_page:293 - Error rendering messaging page: '\n                        initializeMessaging();\n                        setupEventListeners();\n                        setupWebSocket();\n                        loadConversations();\n                    '
+2025-08-28 16:10:34 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Internal server error
+2025-08-28 16:13:36 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-29 14:08:13 - home_routes - ERROR - home_page:345 - Home page error: Missing end of comment tag
+2025-08-29 14:08:14 - home_routes - ERROR - home_page:345 - Home page error: Missing end of comment tag
+2025-08-29 14:08:15 - home_routes - ERROR - home_page:345 - Home page error: Missing end of comment tag
+2025-08-29 14:08:15 - home_routes - ERROR - home_page:345 - Home page error: Missing end of comment tag
+2025-08-29 14:21:19 - profile_api_routes - ERROR - get_current_profile:117 - Error fetching profile: Instance '<User at 0x10ceb1ed0>' is not persistent within this Session
+2025-08-29 14:21:19 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data
+2025-08-29 14:21:52 - profile_api_routes - ERROR - update_profile:227 - Database error updating profile: Instance '<User at 0x10cde19d0>' is not persistent within this Session
+2025-08-29 14:21:52 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Database error occurred
+2025-08-29 14:25:43 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 81: Instance '<User at 0x1317e29d0>' is not persistent within this Session
+2025-08-29 14:25:43 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1317e29d0>' is not persistent within this Session
+
+2025-08-29 14:25:43 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x1317e29d0>' is not persistent within this Session
+2025-08-29 14:28:36 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 81: Instance '<User at 0x1179bc090>' is not persistent within this Session
+2025-08-29 14:28:36 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1179bc090>' is not persistent within this Session
+
+2025-08-29 14:28:36 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x1179bc090>' is not persistent within this Session
+2025-08-29 14:28:47 - profile_api_routes - ERROR - update_profile:247 - Database error updating profile for user 81: Instance '<User at 0x117a24910>' is not persistent within this Session
+2025-08-29 14:28:47 - profile_api_routes - ERROR - update_profile:249 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 228, in update_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x117a24910>' is not persistent within this Session
+
+2025-08-29 14:28:47 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Database error occurred: Instance '<User at 0x117a24910>' is not persistent within this Session
+2025-08-29 14:28:48 - profile_api_routes - ERROR - update_profile:247 - Database error updating profile for user 81: Instance '<User at 0x114de1810>' is not persistent within this Session
+2025-08-29 14:28:48 - profile_api_routes - ERROR - update_profile:249 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 228, in update_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x114de1810>' is not persistent within this Session
+
+2025-08-29 14:28:48 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Database error occurred: Instance '<User at 0x114de1810>' is not persistent within this Session
+2025-08-29 14:28:50 - profile_api_routes - ERROR - update_profile:247 - Database error updating profile for user 81: Instance '<User at 0x1179bfa50>' is not persistent within this Session
+2025-08-29 14:28:50 - profile_api_routes - ERROR - update_profile:249 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 228, in update_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1179bfa50>' is not persistent within this Session
+
+2025-08-29 14:28:50 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Database error occurred: Instance '<User at 0x1179bfa50>' is not persistent within this Session
+2025-08-29 14:36:19 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 81: Instance '<User at 0x10f0ae3d0>' is not persistent within this Session
+2025-08-29 14:36:19 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x10f0ae3d0>' is not persistent within this Session
+
+2025-08-29 14:36:19 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x10f0ae3d0>' is not persistent within this Session
+2025-08-29 14:36:25 - profile_api_routes - ERROR - update_profile:247 - Database error updating profile for user 81: Instance '<User at 0x10bfefd90>' is not persistent within this Session
+2025-08-29 14:36:25 - profile_api_routes - ERROR - update_profile:249 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 228, in update_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x10bfefd90>' is not persistent within this Session
+
+2025-08-29 14:36:25 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Database error occurred: Instance '<User at 0x10bfefd90>' is not persistent within this Session
+2025-08-29 14:43:35 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 81: Instance '<User at 0x109775b50>' is not persistent within this Session
+2025-08-29 14:43:35 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x109775b50>' is not persistent within this Session
+
+2025-08-29 14:43:35 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x109775b50>' is not persistent within this Session
+2025-08-29 14:43:42 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 81: Instance '<User at 0x1097fad50>' is not persistent within this Session
+2025-08-29 14:43:42 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1097fad50>' is not persistent within this Session
+
+2025-08-29 14:43:42 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x1097fad50>' is not persistent within this Session
+2025-08-29 14:44:09 - profile_api_routes - ERROR - upload_avatar:320 - Error uploading avatar: Instance '<User at 0x1097fb2d0>' is not persistent within this Session
+2025-08-29 14:44:09 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to upload avatar
+2025-08-29 14:53:02 - profile_api_routes - ERROR - get_current_profile:128 - Error fetching profile for user 1: Instance '<User at 0x1189b4a90>' is not persistent within this Session
+2025-08-29 14:53:02 - profile_api_routes - ERROR - get_current_profile:130 - Traceback: Traceback (most recent call last):
+  File "/Users/asmohamedarfeen/Desktop/project/chacha_projects/backend_for_intweb/CareerConnect/Glow-IQ 3/Glow-IQ/profile_api_routes.py", line 84, in get_current_profile
+    db.refresh(current_user)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3147, in refresh
+    self._expire_state(state, attribute_names)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 3273, in _expire_state
+    self._validate_persistent(state)
+  File "/opt/anaconda3/envs/intre/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4131, in _validate_persistent
+    raise sa_exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1189b4a90>' is not persistent within this Session
+
+2025-08-29 14:53:02 - database - ERROR - get_db:46 - Unexpected error in database session: 500: Failed to fetch profile data: Instance '<User at 0x1189b4a90>' is not persistent within this Session
+2025-08-29 14:57:40 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-29 20:11:59 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-29 20:12:06 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-29 20:12:14 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'

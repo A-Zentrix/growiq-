@@ -51,6 +51,8 @@ async def get_posts(
                 "content": post.content,
                 "post_type": post.post_type,
                 "image_path": post.image_path,
+                "video_path": post.video_path,
+                "certificate_path": post.certificate_path,
                 "created_at": post.created_at.isoformat(),
                 "user": {
                     "id": user.id,
@@ -84,10 +86,12 @@ async def create_post(
     content: str = Form(...),
     post_type: str = Form("general"),
     image: UploadFile = File(None),
+    video: UploadFile = File(None),
+    certificate: UploadFile = File(None),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Create a new post"""
+    """Create a new post with support for images, videos, and certificates"""
     try:
         # Validate content
         if not content.strip():
@@ -103,7 +107,7 @@ async def create_post(
             if not image.content_type.startswith('image/'):
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Only image files are allowed"
+                    detail="Only image files are allowed for image upload"
                 )
             
             # Generate unique filename
@@ -114,8 +118,59 @@ async def create_post(
             # Save file
             file_path = os.path.join(UPLOADS_DIR, filename)
             with open(file_path, "wb") as buffer:
-                content = await image.read()
-                buffer.write(content)
+                content_data = await image.read()
+                buffer.write(content_data)
+        
+        # Handle video upload if provided
+        video_path = None
+        if video:
+            # Validate file type
+            if not video.content_type.startswith('video/'):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Only video files are allowed for video upload"
+                )
+            
+            # Generate unique filename
+            file_extension = os.path.splitext(video.filename)[1]
+            filename = f"{uuid.uuid4()}{file_extension}"
+            video_path = filename
+            
+            # Save file
+            file_path = os.path.join(UPLOADS_DIR, filename)
+            with open(file_path, "wb") as buffer:
+                content_data = await video.read()
+                buffer.write(content_data)
+        
+        # Handle certificate upload if provided
+        certificate_path = None
+        if certificate:
+            # Validate file type (PDF, DOC, DOCX, images)
+            allowed_certificate_types = [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'image/jpeg',
+                'image/png',
+                'image/gif'
+            ]
+            
+            if certificate.content_type not in allowed_certificate_types:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Only PDF, DOC, DOCX, and image files are allowed for certificates"
+                )
+            
+            # Generate unique filename
+            file_extension = os.path.splitext(certificate.filename)[1]
+            filename = f"{uuid.uuid4()}{file_extension}"
+            certificate_path = filename
+            
+            # Save file
+            file_path = os.path.join(UPLOADS_DIR, filename)
+            with open(file_path, "wb") as buffer:
+                content_data = await certificate.read()
+                buffer.write(content_data)
         
         # Create post
         new_post = Post(
@@ -123,6 +178,8 @@ async def create_post(
             content=content.strip(),
             post_type=post_type,
             image_path=image_path,
+            video_path=video_path,
+            certificate_path=certificate_path,
             created_at=datetime.now()
         )
         
@@ -130,12 +187,15 @@ async def create_post(
         db.commit()
         db.refresh(new_post)
         
-        logger.info(f"User {current_user.username} created post {new_post.id}")
+        logger.info(f"User {current_user.username} created post {new_post.id} with type {post_type}")
         
         return {
             "success": True,
             "message": "Post created successfully",
-            "post_id": new_post.id
+            "post_id": new_post.id,
+            "has_image": bool(image_path),
+            "has_video": bool(video_path),
+            "has_certificate": bool(certificate_path)
         }
         
     except HTTPException:

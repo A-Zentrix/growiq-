@@ -43,10 +43,16 @@
                 
                 <div class="nav-actions">
                     <div class="user-profile">
-                        <img src="{{ hr_user.get_profile_image_url() }}" alt="Profile" class="profile-img">
+                        <img src="{{ hr_user.get_profile_image_url }}" alt="Profile" class="profile-img">
                         <span>{{ hr_user.full_name }}</span>
                         <span class="hr-badge">HR</span>
                     </div>
+                    {% if hr_user.domain_id or hr_user.hr_id %}
+                    <a href="/hr/enhanced-dashboard" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Enhanced Dashboard
+                    </a>
+                    {% endif %}
                     <a href="/home" class="btn btn-outline">
                         <i class="fas fa-home"></i>
                         Back to Home
@@ -117,7 +123,7 @@
                         {% for app in applications %}
                         <div class="application-item" data-application-id="{{ app.id }}">
                             <div class="applicant-info">
-                                <img src="{{ app.applicant.get_profile_image_url() }}" alt="Profile" class="applicant-avatar">
+                                <img src="{{ app.applicant.get_profile_image_url }}" alt="Profile" class="applicant-avatar">
                                 <div class="applicant-details">
                                     <h4>{{ app.applicant.full_name }}</h4>
                                     <p>Applied for: {{ app.job.title }}</p>

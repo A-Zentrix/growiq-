@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-29T16:00:30.705283",
+  "resume_filename": "resume new_20250828_141714.pdf",
+  "total_score": 84,
+  "category_scores": {
+    "content_quality": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume demonstrates a professional writing style and provides relevant information regarding the applicant's skills and experience. The sections are complete and well-defined, contributing to a clear understanding of the candidate's qualifications. However, some sentences could be more concise."
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume showcases a strong alignment with the requirements of an AI Engineer, Python Developer, and Prompt Engineer role. Technical skills such as Python, C, SQL, NLP, Deep Learning, and relevant frameworks/libraries are explicitly listed. Soft skills are implicitly demonstrated through descriptions of teamwork, communication, and leadership. Industry keywords like 'generative AI,' 'FastAPI,' 'GPT APIs,' and 'prompt engineering' are present."
+    },
+    "experience_achievements": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume includes quantifiable accomplishments, such as securing a 200K client project and achieving 85% emotion detection accuracy. The work history demonstrates relevant experience in building AI-powered solutions and managing cross-functional teams. There's a pattern of career growth from founding a startup to leading product development. Mentioning the time duration would be beneficial."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume exhibits a clean and scannable layout with a logical flow of information. The sections are well-organized and contribute to a professional appearance. The format is standard and easy to read, facilitating parsing by ATS systems."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume includes a list of relevant certifications that demonstrate continuous learning in Machine Learning, Python, and Deep Learning. These certifications enhance the candidate's credibility and show a commitment to staying current with industry trends. The inclusion of the institution providing the certification is helpful."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (80%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (84%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (80%)"
+    ],
+    "improvements": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 9144.154999999999
+  }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Interview Meet</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">AI Interview Meet</div>
+            <div class="status" id="status">Disconnected</div>
+        </header>
+
+        <main class="main">
+            <!-- Setup: Role + Description on one page -->
+            <section class="setup" id="setupPanel">
+                <div class="card intro">
+                    <h2 class="title">Set up your interview</h2>
+                    <p class="hint">Provide the role and description to personalize your interview.</p>
+                    <label class="hint">Job Role</label>
+                    <input id="jobRole" type="text" class="big-input" placeholder="e.g., Backend Engineer" />
+                    <div style="height:10px"></div>
+                    <label class="hint">Job Description</label>
+                    <textarea id="jobDesc" rows="10" class="big-input" placeholder="Describe the role responsibilities"></textarea>
+                    <div class="row">
+                        <span></span>
+                        <button id="startBtn" class="primary big">Start Interview</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interview page (shown after Start) -->
+            <section class="step-interview" id="interviewPanel" hidden>
+                <section class="stage">
+                    <div class="video self">
+                        <div class="avatar ring" id="micIndicator">🎤</div>
+                        <canvas id="micViz" width="320" height="80"></canvas>
+                        <div class="label">You</div>
+                    </div>
+                    <div class="video remote">
+                        <div class="avatar ring" id="hrIndicator">💼</div>
+                        <canvas id="hrViz" width="320" height="80"></canvas>
+                        <div class="label">HR</div>
+                    </div>
+                </section>
+
+                <section class="sidebar">
+                    <div class="chat" id="chatPanel">
+                        <div class="chat-body" id="chatBody"></div>
+                        <div class="chat-controls">
+                            <button id="micBtn" class="primary">Start Talking</button>
+                            <input id="textInput" type="text" placeholder="Type a message..." />
+                            <button id="sendBtn">Send</button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <footer class="bottombar">
+            <button id="toggleTTS">🔈 TTS: On</button>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
+

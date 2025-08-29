@@ -7,13 +7,12 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from database import get_db
+from database_enhanced import get_db
 from models import User
 from werkzeug.security import generate_password_hash, check_password_hash
 from auth_utils import (
     create_session_token, 
     get_user_from_session, 
-    cleanup_expired_sessions, 
     validate_profile_image
 )
 
@@ -115,8 +114,7 @@ async def login(
             samesite="lax"
         )
         
-        # Cleanup expired sessions
-        cleanup_expired_sessions()
+
         
         logger.info(f"User {user.username} logged in successfully")
         
@@ -301,9 +299,6 @@ async def logout(response: Response):
         # Clear session cookie
         response.delete_cookie(key="session_token")
         
-        # Cleanup expired sessions
-        cleanup_expired_sessions()
-        
         logger.info("User logged out successfully")
         
         # Return redirect response instead of JSON
@@ -320,9 +315,6 @@ async def logout_get(request: Request, response: Response):
     try:
         # Clear session cookie
         response.delete_cookie(key="session_token")
-        
-        # Cleanup expired sessions
-        cleanup_expired_sessions()
         
         logger.info("User logged out successfully via GET request")
         
@@ -354,7 +346,7 @@ async def get_profile(
         if not session_data:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Session expired"
+                detail="Not authenticated"
             )
         
         # Get user from database
@@ -385,7 +377,7 @@ async def update_profile(
     try:
         # Get session token from cookie
         session_token = request.cookies.get("session_token")
-        if not session_token:
+        if not session_data:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Not authenticated"
@@ -396,7 +388,7 @@ async def update_profile(
         if not session_data:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Session expired"
+                detail="Not authenticated"
             )
         
         # Get user from database
@@ -492,7 +484,7 @@ async def upload_profile_image(
         if not session_data:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Session expired"
+                detail="Not authenticated"
             )
         
         # Get user from database
@@ -556,7 +548,7 @@ async def change_password(
         if not session_data:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Session expired"
+                detail="Not authenticated"
             )
         
         # Get user from database

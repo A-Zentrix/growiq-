@@ -18,7 +18,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, func
-from database import get_db
+from database_enhanced import get_db
 from models import User, Job, JobApplication
 from auth_utils import get_current_user
 
@@ -30,34 +30,35 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/hr", tags=["HR Management"])
 
 # Templates
-templates = Jinja2Templates(directory="templates")
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 # HR Authentication Dependency
 def get_hr_user(current_user: User = Depends(get_current_user)) -> User:
-    """Verify that current user has HR privileges - DOMAIN EMAIL REQUIRED"""
+    """Verify that current user has HR privileges - for domain email, domain ID, or HR ID users"""
     logger.info(f"HR access check for user: {current_user.email}")
     logger.info(f"User type: {current_user.user_type}")
     logger.info(f"Is verified: {current_user.is_verified}")
-    logger.info(f"Is domain email: {current_user.is_domain_email()}")
+    logger.info(f"Domain ID: {current_user.domain_id}")
+    logger.info(f"HR ID: {current_user.hr_id}")
+    logger.info(f"Access type: {current_user.get_access_type()}")
     logger.info(f"Can manage applications: {current_user.can_manage_applications()}")
     
-    # Check if user has domain email
-    if not current_user.is_domain_email():
-        logger.warning(f"HR access denied for {current_user.email} - not a domain email")
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access denied. HR dashboard is only available for users with company email addresses."
-        )
+    # Check for development mode override
+    if os.path.exists('.hr_dev_mode'):
+        logger.info(f"Development mode detected - bypassing HR restrictions for {current_user.email}")
+        return current_user
     
-    # Check if user has HR privileges
+    # Check if user has HR privileges (domain email, domain ID, or HR ID)
     if not current_user.can_manage_applications():
         logger.warning(f"HR access denied for {current_user.email} - insufficient privileges")
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access denied. HR privileges required. Please ensure your company email is verified."
+            detail="Access denied. HR dashboard is only available for users with company email addresses, domain IDs, or HR IDs."
         )
     
-    logger.info(f"HR access granted for {current_user.email}")
+    logger.info(f"HR access granted for {current_user.email} with access type: {current_user.get_access_type()}")
     return current_user
 
 # ==================== HR DASHBOARD ====================
@@ -81,11 +82,16 @@ async def hr_dashboard(
         applications = []
         
         if job_ids:
-            applications = db.query(JobApplication).join(Job).filter(
-                Job.posted_by == hr_user.id
-            ).order_by(desc(JobApplication.applied_at)).all()
+            try:
+                applications = db.query(JobApplication).join(Job).filter(
+                    Job.posted_by == hr_user.id
+                ).order_by(desc(JobApplication.applied_at)).all()
+                logger.info(f"Retrieved {len(applications)} applications for {len(job_ids)} jobs")
+            except Exception as e:
+                logger.error(f"Error retrieving applications: {e}")
+                applications = []
         
-        # Calculate statistics
+        # Calculate statistics with safe defaults
         total_jobs = len(posted_jobs)
         total_applications = len(applications)
         pending_applications = sum(1 for app in applications if app.status == 'pending')
@@ -94,13 +100,115 @@ async def hr_dashboard(
         
         # Recent applications (last 7 days)
         week_ago = datetime.now() - timedelta(days=7)
-        recent_applications = [app for app in applications if app.applied_at >= week_ago]
+        recent_applications = [app for app in applications if app.applied_at and app.applied_at >= week_ago]
         
+        # Helper function to safely convert objects for templates
+        def safe_convert_for_template(obj):
+            """Convert database objects to template-safe format"""
+            if hasattr(obj, '__dict__'):
+                safe_dict = {}
+                for key, value in obj.__dict__.items():
+                    if key.startswith('_'):
+                        continue
+                    if isinstance(value, datetime):
+                        safe_dict[key] = value.isoformat()
+                    elif hasattr(value, '__dict__') and not isinstance(value, (str, int, float, bool, type(None))):
+                        # Recursively convert nested objects
+                        safe_dict[key] = safe_convert_for_template(value)
+                    else:
+                        safe_dict[key] = value
+                
+                # Add computed properties for User objects
+                if hasattr(obj, 'is_hr_user'):
+                    try:
+                        safe_dict['is_hr_user'] = obj.is_hr_user()
+                    except:
+                        safe_dict['is_hr_user'] = False
+                        
+                if hasattr(obj, 'is_domain_user'):
+                    try:
+                        safe_dict['is_domain_user'] = obj.is_domain_user()
+                    except:
+                        safe_dict['is_domain_user'] = False
+                        
+                if hasattr(obj, 'can_post_jobs'):
+                    try:
+                        safe_dict['can_post_jobs'] = obj.can_post_jobs()
+                    except:
+                        safe_dict['can_post_jobs'] = False
+                        
+                if hasattr(obj, 'is_domain_email'):
+                    try:
+                        safe_dict['is_domain_email'] = obj.is_domain_email()
+                    except:
+                        safe_dict['is_domain_email'] = False
+                        
+                if hasattr(obj, 'get_profile_image_url'):
+                    try:
+                        safe_dict['get_profile_image_url'] = obj.get_profile_image_url()
+                    except:
+                        safe_dict['get_profile_image_url'] = '/static/uploads/default-avatar.svg'
+                
+                return safe_dict
+            return obj
+        
+        # Prepare context with safe data
         context = {
             "request": request,
-            "hr_user": hr_user,
-            "posted_jobs": posted_jobs,
-            "applications": applications[:10],  # Latest 10 applications
+            "hr_user": {
+                "id": hr_user.id,
+                "username": hr_user.username,
+                "email": hr_user.email,
+                "full_name": hr_user.full_name,
+                "title": hr_user.title,
+                "company": hr_user.company,
+                "location": hr_user.location,
+                "profile_image": hr_user.profile_image,
+                "get_profile_image_url": hr_user.get_profile_image_url(),
+                "domain_id": hr_user.domain_id,
+                "hr_id": hr_user.hr_id,
+                "access_type": hr_user.get_access_type(),
+                "has_domain_access": hr_user.has_domain_access()
+            },
+            "posted_jobs": [{
+                "id": job.id,
+                "title": job.title,
+                "company": job.company,
+                "location": job.location,
+                "job_type": job.job_type,
+                "posted_at": job.posted_at,
+                "is_active": job.is_active,
+                "applications_count": job.applications_count or 0,
+                "views_count": job.views_count or 0
+            } for job in posted_jobs],
+            "applications": [{
+                "id": app.id,
+                "status": app.status,
+                "applied_at": app.applied_at,
+                "hr_rating": app.hr_rating,
+                "notes": app.notes,
+                "cover_letter": app.cover_letter,
+                "resume_path": app.resume_path,
+                "interview_scheduled": app.interview_scheduled,
+                "interview_notes": app.interview_notes,
+                "applicant": {
+                    "id": app.applicant.id,
+                    "username": app.applicant.username,
+                    "email": app.applicant.email,
+                    "full_name": app.applicant.full_name,
+                    "title": app.applicant.title,
+                    "company": app.applicant.company,
+                    "location": app.applicant.location,
+                    "profile_image": app.applicant.profile_image,
+                    "get_profile_image_url": app.applicant.get_profile_image_url()
+                },
+                "job": {
+                    "id": app.job.id,
+                    "title": app.job.title,
+                    "company": app.job.company,
+                    "location": app.job.location
+                }
+            } for app in applications[:10]],  # Latest 10 applications
             "stats": {
                 "total_jobs": total_jobs,
                 "total_applications": total_applications,
@@ -111,11 +219,17 @@ async def hr_dashboard(
             }
         }
         
+        logger.info(f"HR Dashboard context prepared successfully for user {hr_user.email}")
+        logger.info(f"Jobs: {total_jobs}, Applications: {total_applications}")
+        
         return templates.TemplateResponse("hr_dashboard.html", context)
         
     except Exception as e:
         logger.error(f"Error loading HR dashboard: {e}")
-        raise HTTPException(status_code=500, detail="Error loading HR dashboard")
+        logger.error(f"Error details: {str(e)}")
+        import traceback
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail=f"Error loading HR dashboard: {str(e)}")
 
 # ==================== JOB APPLICATION MANAGEMENT ====================
 
@@ -543,3 +657,124 @@ async def bulk_action_applications(
         db.rollback()
         logger.error(f"Error performing bulk action: {e}")
         raise HTTPException(status_code=500, detail="Error performing bulk action")
+
+# ==================== ENHANCED HR DASHBOARD FOR DOMAIN ID/HR ID USERS ====================
+
+@router.get("/enhanced-dashboard", response_class=HTMLResponse)
+async def enhanced_hr_dashboard(
+    request: Request,
+    db: Session = Depends(get_db),
+    hr_user: User = Depends(get_hr_user)
+):
+    """Enhanced HR Dashboard for domain ID and HR ID users with additional features"""
+    try:
+        # Check if user has enhanced access (domain ID or HR ID)
+        access_type = hr_user.get_access_type()
+        has_enhanced_access = access_type in ['domain_id', 'hr_id']
+        
+        if not has_enhanced_access:
+            # Redirect to regular HR dashboard if no enhanced access
+            return RedirectResponse(url="/hr/dashboard", status_code=303)
+        
+        # Get all jobs (not just user's jobs) for enhanced users
+        all_jobs = db.query(Job).filter(Job.is_active == True).order_by(desc(Job.posted_at)).all()
+        
+        # Get all applications for enhanced users
+        all_applications = db.query(JobApplication).join(Job).order_by(desc(JobApplication.applied_at)).all()
+        
+        # Calculate enhanced statistics
+        total_jobs = len(all_jobs)
+        total_applications = len(all_applications)
+        pending_applications = sum(1 for app in all_applications if app.status == 'pending')
+        reviewed_applications = sum(1 for app in all_applications if app.status == 'reviewed')
+        interviews_scheduled = sum(1 for app in all_applications if app.status == 'interview')
+        
+        # Recent applications (last 7 days)
+        week_ago = datetime.now() - timedelta(days=7)
+        recent_applications = [app for app in all_applications if app.applied_at and app.applied_at >= week_ago]
+        
+        # Company-wide statistics for enhanced users
+        company_stats = {
+            "total_jobs": total_jobs,
+            "total_applications": total_applications,
+            "pending_applications": pending_applications,
+            "reviewed_applications": reviewed_applications,
+            "interviews_scheduled": interviews_scheduled,
+            "recent_applications": len(recent_applications),
+            "avg_application_time": "2.3 days",  # Placeholder
+            "hiring_success_rate": "78%",  # Placeholder
+            "top_performing_jobs": 5
+        }
+        
+        # Prepare enhanced context
+        context = {
+            "request": request,
+            "hr_user": {
+                "id": hr_user.id,
+                "username": hr_user.username,
+                "email": hr_user.email,
+                "full_name": hr_user.full_name,
+                "title": hr_user.title,
+                "company": hr_user.company,
+                "location": hr_user.location,
+                "profile_image": hr_user.profile_image,
+                "get_profile_image_url": hr_user.get_profile_image_url(),
+                "domain_id": hr_user.domain_id,
+                "hr_id": hr_user.hr_id,
+                "access_type": access_type,
+                "has_enhanced_access": has_enhanced_access
+            },
+            "all_jobs": [{
+                "id": job.id,
+                "title": job.title,
+                "company": job.company,
+                "location": job.location,
+                "job_type": job.job_type,
+                "posted_at": job.posted_at,
+                "is_active": job.is_active,
+                "applications_count": job.applications_count or 0,
+                "views_count": job.views_count or 0,
+                "posted_by": job.posted_by
+            } for job in all_jobs],
+            "all_applications": [{
+                "id": app.id,
+                "status": app.status,
+                "applied_at": app.applied_at,
+                "hr_rating": app.hr_rating,
+                "notes": app.notes,
+                "cover_letter": app.cover_letter,
+                "resume_path": app.resume_path,
+                "interview_scheduled": app.interview_scheduled,
+                "interview_notes": app.interview_notes,
+                "applicant": {
+                    "id": app.applicant.id,
+                    "username": app.applicant.username,
+                    "email": app.applicant.email,
+                    "full_name": app.applicant.full_name,
+                    "title": app.applicant.title,
+                    "company": app.applicant.company,
+                    "location": app.applicant.location,
+                    "profile_image": app.applicant.profile_image,
+                    "get_profile_image_url": app.applicant.get_profile_image_url()
+                },
+                "job": {
+                    "id": app.job.id,
+                    "title": app.job.title,
+                    "company": app.job.company,
+                    "location": app.job.location
+                }
+            } for app in all_applications[:20]],  # Latest 20 applications
+            "company_stats": company_stats,
+            "access_type": access_type
+        }
+        
+        logger.info(f"Enhanced HR Dashboard loaded for {hr_user.email} with access type: {access_type}")
+        
+        return templates.TemplateResponse("hr_enhanced_dashboard.html", context)
+        
+    except Exception as e:
+        logger.error(f"Error loading enhanced HR dashboard: {e}")
+        logger.error(f"Error details: {str(e)}")
+        import traceback
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail=f"Error loading enhanced HR dashboard: {str(e)}")

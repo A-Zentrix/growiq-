@@ -1,58 +1,25 @@
-# CareerConnect FastAPI Application Requirements
-# Core FastAPI and ASGI server
-fastapi>=0.104.1
-uvicorn[standard]>=0.24.0
+# Core Dependencies
+fastapi>=0.68.0
+uvicorn>=0.15.0
+sqlalchemy>=1.4.0
+python-multipart>=0.0.5
+jinja2>=3.0.0
 
-# Database and ORM
-sqlalchemy>=2.0.42
-alembic>=1.13.0
+# OAuth Dependencies
+requests>=2.25.0
+python-dotenv>=0.19.0
 
-# Authentication and security
-python-multipart>=0.0.6
+# Database
+sqlite3  # Built-in with Python
+
+# Security
 python-jose[cryptography]>=3.3.0
 passlib[bcrypt]>=1.7.4
-werkzeug>=3.0.0
 
-# Template engine
-jinja2>=3.1.2
+# File Handling
+pillow>=8.0.0
+python-magic>=0.4.24
 
-# File handling
-aiofiles>=23.2.1
-python-multipart>=0.0.6
-
-# Data validation
-email-validator>=2.2.0
-pydantic>=2.0.0
-
-# HTTP client (for testing and external API calls)
-requests>=2.31.0
-
-# Date and time handling
-python-dateutil>=2.8.2
-
-# Environment and configuration
-python-dotenv>=1.0.0
-
-# CORS middleware (included with FastAPI but explicit)
-# fastapi-cors>=0.0.6
-
-# Development and testing (optional)
-pytest>=7.4.0
-pytest-asyncio>=0.21.0
-httpx>=0.25.0
-
-# Production deployment (optional)
-gunicorn>=21.2.0
-
-# Database drivers (optional - for production databases)
-# psycopg2-binary>=2.9.0  # For PostgreSQL
-# pymysql>=1.1.0          # For MySQL
-# cx-oracle>=8.3.0        # For Oracle
-
-# Monitoring and logging (optional)
-# structlog>=23.1.0
-# prometheus-client>=0.17.0
-
-# Cache and session management (optional)
-# redis>=5.0.0
-# aioredis>=2.0.0
+# Development
+pytest>=6.0.0
+pytest-asyncio>=0.15.0

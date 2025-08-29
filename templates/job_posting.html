@@ -583,7 +583,7 @@
                             errorMessage = '🚫 Only verified domain users can post jobs. Please use a company email address.';
                         } else if (response.status === 500) {
                             if (result.detail && result.detail.includes('401')) {
-                                errorMessage = '🔐 Session expired. Please log in again. Redirecting...';
+                                errorMessage = '🔐 Not authenticated. Please log in again. Redirecting...';
                                 setTimeout(() => {
                                     window.location.href = '/auth/login';
                                 }, 2000);

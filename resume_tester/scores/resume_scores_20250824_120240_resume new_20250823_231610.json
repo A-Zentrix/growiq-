@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-24T12:02:40.860282",
+  "resume_filename": "resume new_20250823_231610.pdf",
+  "total_score": 84,
+  "category_scores": {
+    "content_quality": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume presents a professional overview with clear and concise language. Information is highly relevant, focusing on AI and related technologies. The summary effectively highlights key skills and aspirations. Sections are complete and well-defined, contributing to a strong overall presentation. The writing is tailored towards an AI engineering role, enhancing its relevance."
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume demonstrates a strong alignment with technical skills required for AI Engineer, Python Developer, and Prompt Engineer roles. Proficiency in Python, SQL, NLP, Deep Learning, and relevant frameworks/libraries like TensorFlow and FastAPI are explicitly mentioned. The resume effectively showcases soft skills like communication, leadership, and problem-solving through descriptions of work experience and projects. It also includes industry-relevant keywords such as 'generative AI,' 'prompt engineering,' and 'backend automation.'"
+    },
+    "experience_achievements": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume includes quantified accomplishments, such as securing a 200K client project and achieving 85% emotion detection accuracy. The work history at A-Zentrix highlights relevant experience in founding a startup and leading product development. There is evidence of career growth through involvement in projects, workshops, and presentations."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume presents a clean and scannable layout with clear section headings and bullet points. Information is presented in a logical flow, starting with a summary and then detailing work experience, projects, certifications, and skills. The visual appearance is professional and easy to read."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume includes professional certifications in relevant areas such as Machine Learning, Deep Learning, and Prompt Engineering. The mention of continuous learning through LinkedIn Learning certifications demonstrates a commitment to professional development. It would be stronger with academic degrees listed."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (84%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (80%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (80%)"
+    ],
+    "improvements": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 7662.994000000001
+  }
+}

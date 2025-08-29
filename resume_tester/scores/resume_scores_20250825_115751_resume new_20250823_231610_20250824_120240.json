@@ -1,0 +1,52 @@
+{
+  "analysis_timestamp": "2025-08-25T11:57:51.625701",
+  "resume_filename": "resume new_20250823_231610_20250824_120240.pdf",
+  "total_score": 81,
+  "category_scores": {
+    "content_quality": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume demonstrates a professional writing style and is well-organized. The information is generally relevant to the listed job titles (Al Engineer, Python Developer, Prompt Engineer). The summary is well-written and highlights key skills. However, some sections could benefit from further detail to provide a more complete picture of capabilities."
+    },
+    "skills_match": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume presents a good match for technical skills related to Al, Python development, and prompt engineering. Skills such as Python, SQL, NLP, Deep Learning, FastAPI, and GPT APIs are explicitly mentioned. Soft skills like communication and leadership are also included. However, the resume could further benefit from quantifying the impact of these skills on projects and initiatives."
+    },
+    "experience_achievements": {
+      "score": 19,
+      "max_score": 25,
+      "explanation": "The experience section showcases relevant work history, including founding a startup and leading product development. It includes quantified achievements such as securing a 200K client project. The career growth pattern is emerging. Adding more specific details on achievements and project impact would increase the score."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume has a clean and scannable layout with a logical flow of information. The use of bolding and clear section headings enhances readability. The overall appearance is professional. However, ensure consistent formatting throughout."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume includes professional certifications related to machine learning and Python. This demonstrates continuous learning. Listing educational qualifications (degree, university) would strengthen this section."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (80%)",
+      "Skills Match (84%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (80%)"
+    ],
+    "improvements": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Quantify achievements with specific metrics and numbers"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 321050.602
+  }
+}

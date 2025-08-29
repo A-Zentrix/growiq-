@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Messaging</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/messaging.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+</head>
+<body>
+    <div class="messaging-container">
+        <!-- Header -->
+        <div class="messaging-header">
+            <div class="header-left">
+                <h1><i class="fas fa-comments"></i> Messaging</h1>
+                <span class="unread-badge" id="totalUnread">0</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openNewMessageModal()">
+                    <i class="fas fa-plus"></i> New Message
+                </button>
+                <button class="btn btn-secondary" onclick="toggleSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="messaging-layout">
+            <!-- Conversations Panel -->
+            <div class="conversations-panel">
+                <div class="conversations-header">
+                    <div class="search-container" id="searchContainer" style="display: none;">
+                        <input type="text" id="conversationSearch" placeholder="Search conversations..." class="search-input">
+                    </div>
+                    <div class="conversations-tabs">
+                        <button class="tab-btn active" data-tab="all">All</button>
+                        <button class="tab-btn" data-tab="unread">Unread</button>
+                        <button class="tab-btn" data-tab="archived">Archived</button>
+                    </div>
+                </div>
+                
+                <div class="conversations-list" id="conversationsList">
+                    <!-- Conversations will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="chat-panel" id="chatPanel">
+                <div class="chat-placeholder" id="chatPlaceholder">
+                    <div class="placeholder-content">
+                        <i class="fas fa-comments"></i>
+                        <h3>Select a conversation</h3>
+                        <p>Choose a conversation from the list to start messaging</p>
+                    </div>
+                </div>
+                
+                <div class="chat-active" id="chatActive" style="display: none;">
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <img src="/static/uploads/default-avatar.svg" alt="Profile" class="chat-user-avatar" id="chatUserAvatar">
+                            <div class="chat-user-details">
+                                <h3 id="chatUserName">User Name</h3>
+                                <span class="user-status" id="userStatus">Online</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="action-btn" onclick="toggleUserMenu()">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <div class="input-actions">
+                            <button class="action-btn" onclick="toggleEmojiPicker()">
+                                <i class="far fa-smile"></i>
+                            </button>
+                            <button class="action-btn" onclick="openFileUpload()">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                        </div>
+                        <div class="message-input-wrapper">
+                            <textarea 
+                                id="messageInput" 
+                                placeholder="Type a message..." 
+                                class="message-input"
+                                rows="1"
+                            ></textarea>
+                            <button class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Emoji Picker -->
+                    <div class="emoji-picker" id="emojiPicker" style="display: none;">
+                        <div class="emoji-categories">
+                            <button class="emoji-category active" data-category="smileys">😊</button>
+                            <button class="emoji-category" data-category="animals">🐶</button>
+                            <button class="emoji-category" data-category="food">🍕</button>
+                            <button class="emoji-category" data-category="activities">⚽</button>
+                        </div>
+                        <div class="emoji-grid" id="emojiGrid">
+                            <!-- Emojis will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div class="modal" id="newMessageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Message</h3>
+                <button class="close-btn" onclick="closeNewMessageModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-container">
+                    <input type="text" id="connectionSearch" placeholder="Search connections..." class="search-input">
+                </div>
+                <div class="connections-list" id="connectionsList">
+                    <!-- Connections will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Menu Modal -->
+    <div class="modal" id="userMenuModal">
+        <div class="modal-content user-menu">
+            <div class="menu-item" onclick="muteUser()">
+                <i class="fas fa-volume-mute"></i> Mute
+            </div>
+            <div class="menu-item" onclick="archiveConversation()">
+                <i class="fas fa-archive"></i> Archive
+            </div>
+            <div class="menu-item" onclick="blockUser()">
+                <i class="fas fa-ban"></i> Block
+            </div>
+            <div class="menu-item" onclick="reportUser()">
+                <i class="fas fa-flag"></i> Report
+            </div>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="fileUploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send File</h3>
+                <button class="close-btn" onclick="closeFileUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-upload-area">
+                    <input type="file" id="fileInput" multiple accept="image/*,.pdf,.doc,.docx,.txt">
+                    <div class="upload-placeholder">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop files here or click to browse</p>
+                    </div>
+                </div>
+                <div class="selected-files" id="selectedFiles"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeFileUploadModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="sendFiles()">Send Files</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/messaging.js"></script>
+    <script>
+        // Global variables
+        let currentUserId = {{ current_user.id if current_user else 'null' }};
+        let currentConversationId = null;
+        let currentConversationUser = null;
+        let websocket = null;
+        let typingTimeout = null;
+        let messagePage = 1;
+        let hasMoreMessages = true;
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMessaging();
+            setupEventListeners();
+            setupWebSocket();
+            loadConversations();
+        });
+    </script>
+</body>
+</html>

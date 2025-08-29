@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ready • AI Interview Meet</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">AI Interview Meet</div>
+      <div class="status">Step 2 / 2</div>
+    </header>
+    <main class="main">
+      <section class="setup">
+        <div class="card">
+          <h2 class="title">Ready to start the interview?</h2>
+          <p class="hint">We’ll connect you to the AI Assistant (HR) and begin with an introduction.</p>
+          <div class="row" style="justify-content:center; gap:12px;">
+            <button id="noBtn">Not ready</button>
+            <button id="yesBtn" class="primary big">Yes, start</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bottombar"></footer>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yesBtn');
+    const no = document.getElementById('noBtn');
+    yes.addEventListener('click', ()=>{ sessionStorage.setItem('readyToStart','1'); location.href = '/interview'; });
+    no.addEventListener('click', ()=>{
+      // Show a persistent start button
+      let btn = document.getElementById('floatingStart');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'floatingStart';
+        btn.className = 'floating-start show';
+        btn.textContent = "Start when you're ready";
+        document.body.appendChild(btn);
+        btn.addEventListener('click', ()=>{ sessionStorage.setItem('readyToStart','1'); btn.classList.add('hide'); setTimeout(()=>btn.remove(), 250); location.href = '/interview'; });
+      }
+    });
+  </script>
+</body>
+</html>
+
+

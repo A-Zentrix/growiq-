@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-19T23:27:26.947143",
+  "resume_filename": "resume new.pdf",
+  "total_score": 83,
+  "category_scores": {
+    "content_quality": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume uses a professional writing style and relevant information, highlighting key skills and experiences. The sections are reasonably complete and contribute to a cohesive narrative. However, some areas could benefit from further detail or elaboration to strengthen the overall impact. "
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume showcases a strong alignment of technical skills with the job description (Al Engineer, Python Developer, Prompt Engineer). It effectively demonstrates skills in Python, NLP, Deep Learning, and relevant frameworks. The presence of industry keywords enhances its match to potential job requirements.  The resume also mentions soft skills like communication and leadership through demonstrated experience."
+    },
+    "experience_achievements": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume presents quantified accomplishments, such as securing a 200K client project and achieving 85% emotion detection accuracy. The work history is relevant to the target roles, demonstrating experience in AI development, prompt engineering, and team management. The career growth pattern is evident through the founding of a startup and involvement in innovative projects.  More quantifiable achievements will increase the impact."
+    },
+    "format_structure": {
+      "score": 12,
+      "max_score": 15,
+      "explanation": "The resume features a clean and scannable layout, facilitating easy readability for both humans and ATS systems. The information flow is generally logical, guiding the reader through key aspects of the candidate's background. The overall appearance is professional. While the format is good, ensure it's easily parsed by common ATS systems (avoiding tables or unusual formatting that might cause parsing errors)."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume includes relevant certifications that demonstrate continuous learning and expertise in areas like Machine Learning, Deep Learning, and Prompt Engineering. Educational qualifications are implied through the mention of being an AI & Data Science undergraduate but could be explicitly stated for clarity."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (80%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (84%)",
+      "Format & Structure (80%)",
+      "Education & Certifications (80%)"
+    ],
+    "areas_for_improvement": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 8037.411000000001
+  }
+}

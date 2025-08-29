@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Role • AI Interview Meet</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">AI Interview Meet</div>
+      <div class="status" id="status">Step 1 / 2</div>
+    </header>
+
+    <main class="main">
+      <section class="setup">
+        <div class="card intro">
+          <h2 class="title">What role are you applying for?</h2>
+          <p class="hint">Enter your target role to personalize the interview.</p>
+          
+          <div class="form-group">
+            <label for="jobRole">Job Role</label>
+            <input id="jobRole" type="text" class="big-input" placeholder="e.g., Backend Engineer" />
+          </div>
+          
+          <div class="row">
+            <button id="goBack" class="secondary big">← Back</button>
+            <button id="goNext" class="primary big">Next →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar"></footer>
+  </div>
+
+  <script>
+    const nextBtn = document.getElementById('goNext');
+    const backBtn = document.getElementById('goBack');
+    const roleInput = document.getElementById('jobRole');
+    
+    nextBtn.addEventListener('click', () => {
+      const role = roleInput.value.trim();
+      
+      if (!role) { 
+        roleInput.focus(); 
+        return; 
+      }
+      
+      sessionStorage.setItem('jobRole', role);
+      sessionStorage.setItem('jobDesc', 'General interview for ' + role + ' position');
+      location.href = '/ready';
+    });
+    
+    backBtn.addEventListener('click', () => {
+      window.close();
+    });
+    
+    // Allow Enter key to submit
+    roleInput.addEventListener('keydown', (e) => { 
+      if (e.key === 'Enter') nextBtn.click(); 
+    });
+  </script>
+</body>
+</html>
+
+

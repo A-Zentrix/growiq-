@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, status, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
-from database import get_db
+from database_enhanced import get_db
 from auth_utils import get_current_user
 from models import User, Post, Connection, Comment, Job
 
@@ -15,6 +15,12 @@ logger = logging.getLogger(__name__)
 
 # Initialize router
 router = APIRouter(tags=["Home"])
+
+# Test route to verify router is working
+@router.get("/test")
+async def test_home_router():
+    """Test route to verify home router is working"""
+    return {"message": "Home router is working!"}
 
 # Get templates
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -226,11 +232,21 @@ def get_default_growth_data():
 @router.get("/home", response_class=HTMLResponse)
 async def home_page(
     request: Request,
-    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
     """Display LinkedIn-style home page"""
     try:
+        # Check if user is authenticated
+        current_user = None
+        try:
+            current_user = get_current_user(request, db)
+        except HTTPException:
+            # User not authenticated, show login page
+            return templates.TemplateResponse("login.html", {
+                "request": request,
+                "error": "Please log in to access your home page"
+            })
+        
         # Get user's posts
         posts = db.query(Post).filter(Post.user_id == current_user.id).order_by(Post.created_at.desc()).limit(10).all()
         
@@ -252,7 +268,11 @@ async def home_page(
         post_count = db.query(Post).filter(Post.user_id == current_user.id).count()
         
         # Get active jobs for the jobs section
-        jobs = db.query(Job).filter(Job.is_active == True).order_by(Job.posted_at.desc()).all()
+        try:
+            jobs = db.query(Job).filter(Job.is_active == True).order_by(Job.posted_at.desc()).all()
+        except Exception as e:
+            logger.error(f"Error fetching jobs: {e}")
+            jobs = []  # Set to empty list if there's an error
         
         # Get suggested connections (users not connected to)
         connected_user_ids = set()
@@ -286,6 +306,33 @@ async def home_page(
         # Get analytics data for dashboard
         analytics_data = get_analytics_data(db, current_user.id)
         
+        # No profile data needed anymore
+        # Get resume test data for profile
+        from models import ResumeTestResult
+        resume_test_result = db.query(ResumeTestResult).filter(
+            ResumeTestResult.user_id == current_user.id
+        ).order_by(ResumeTestResult.analysis_timestamp.desc()).first()
+        
+        # Calculate resume test score (default to 0 if no data)
+        resume_test_score = 0
+        resume_test_grade = "N/A"
+        if resume_test_result:
+            resume_test_score = resume_test_result.total_score
+            resume_test_grade = resume_test_result.overall_grade or "N/A"
+        
+        # Get mock interview data for profile
+        from models import MockInterviewSession
+        mock_interview_result = db.query(MockInterviewSession).filter(
+            MockInterviewSession.user_id == current_user.id
+        ).order_by(MockInterviewSession.started_at.desc()).first()
+        
+        # Calculate mock interview score (default to 0 if no data)
+        mock_interview_score = 0
+        mock_interview_grade = "N/A"
+        if mock_interview_result and mock_interview_result.score_overall is not None:
+            mock_interview_score = mock_interview_result.score_overall
+            mock_interview_grade = mock_interview_result.overall_grade or "N/A"
+        
         return templates.TemplateResponse("home.html", {
             "request": request,
             "user": current_user,
@@ -297,14 +344,151 @@ async def home_page(
             "post_count": post_count,
             "user_liked_posts": user_liked_posts,
             "jobs": jobs,
-            "analytics": analytics_data
+            "analytics": analytics_data,
+            "resume_test_score": resume_test_score,
+            "resume_test_grade": resume_test_grade,
+            "mock_interview_score": mock_interview_score,
+            "mock_interview_grade": mock_interview_grade
         })
         
     except Exception as e:
         logger.error(f"Home page error: {e}")
+        # Return a basic template with minimal data instead of crashing
+        return templates.TemplateResponse("home.html", {
+            "request": request,
+            "user": current_user,
+            "posts": [],
+            "connections": [],
+            "recent_connections": [],
+            "suggested_connections": [],
+            "connection_count": 0,
+            "post_count": 0,
+            "user_liked_posts": set(),
+            "jobs": [],
+            "analytics": {},
+            "resume_test_score": 0,
+            "resume_test_grade": "N/A",
+            "mock_interview_score": 0,
+            "mock_interview_grade": "N/A"
+        })
+
+@router.post("/update-profile")
+async def update_profile(
+    request: Request,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Update user profile information"""
+    try:
+        form_data = await request.form()
+        
+        # Update user fields
+        if 'full_name' in form_data:
+            current_user.full_name = form_data['full_name']
+        
+        if 'title' in form_data:
+            current_user.title = form_data['title']
+        
+        if 'company' in form_data:
+            current_user.company = form_data['company']
+        
+        if 'location' in form_data:
+            current_user.location = form_data['location']
+        
+        if 'experience_years' in form_data:
+            try:
+                current_user.experience_years = int(form_data['experience_years'])
+            except ValueError:
+                current_user.experience_years = 0
+        
+        if 'bio' in form_data:
+            current_user.bio = form_data['bio']
+        
+        if 'skills' in form_data:
+            current_user.skills = form_data['skills']
+        
+        if 'interests' in form_data:
+            current_user.interests = form_data['interests']
+        
+        if 'education' in form_data:
+            current_user.education = form_data['education']
+        
+        if 'profile_visibility' in form_data:
+            current_user.profile_visibility = form_data['profile_visibility']
+        
+        if 'show_email' in form_data:
+            current_user.show_email = form_data['show_email'] == 'true'
+        
+        if 'show_phone' in form_data:
+            current_user.show_phone = form_data['show_phone'] == 'true'
+        
+        # Save changes
+        db.commit()
+        
+        return {"success": True, "message": "Profile updated successfully"}
+        
+    except Exception as e:
+        logger.error(f"Error updating profile: {e}")
+        db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="An error occurred while loading home page"
+            detail="An error occurred while updating profile"
         )
+
+@router.get("/profile/{user_id}")
+async def get_user_profile(
+    user_id: int,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get a user's public profile"""
+    try:
+        user = db.query(User).filter(User.id == user_id).first()
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found"
+            )
+        
+        # Check if profile is visible to current user
+        if user.profile_visibility == 'private' and current_user.id != user_id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This profile is private"
+            )
+        
+        # Get user's connections
+        connections = db.query(Connection).filter(
+            (Connection.user_id == user_id) | (Connection.connected_user_id == user_id)
+        ).filter(Connection.status == 'accepted').count()
+        
+        # Get user's posts count
+        post_count = db.query(Post).filter(Post.user_id == user_id).count()
+        
+        return templates.TemplateResponse("profile_view.html", {
+            "request": request,
+            "profile_user": user,
+            "current_user": current_user,
+            "connection_count": connections,
+            "post_count": post_count
+        })
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting user profile: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="An error occurred while getting profile"
+        )
+
+@router.get("/debug-hr", response_class=HTMLResponse)
+async def debug_hr_page(request: Request, current_user: User = Depends(get_current_user)):
+    """Debug page to troubleshoot HR dashboard button visibility"""
+    return templates.TemplateResponse("debug_hr.html", {
+        "request": request,
+        "user": current_user
+    })
 
 

@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-21T20:28:27.718116",
+  "resume_filename": "resume new.pdf",
+  "total_score": 84,
+  "category_scores": {
+    "content_quality": {
+      "score": 21,
+      "max_score": 25,
+      "explanation": "The resume has a professional writing style and relevant information, particularly in the experience and project sections. The summary is well-written and highlights key skills. Sections are complete, however, could be more detailed. Information relevance is strong. The description of his responsibilities in A-Zentrix is well-written, highlighting skills in a business context."
+    },
+    "skills_match": {
+      "score": 22,
+      "max_score": 25,
+      "explanation": "The resume showcases a strong match with technical skills (Python, SQL, NLP, Deep Learning) that are crucial for AI and data science roles. Demonstrates strong soft skills like communication, leadership, and project management. Includes relevant industry keywords such as 'generative AI', 'FastAPI', 'GPT APIs', 'CNN'."
+    },
+    "experience_achievements": {
+      "score": 20,
+      "max_score": 25,
+      "explanation": "The resume provides evidence of quantified accomplishments, like securing a 200K client project and achieving 85% emotion detection accuracy. The experience section illustrates a career growth pattern from individual projects to founding a startup. The work history is relevant, highlighting AI-powered solutions development."
+    },
+    "format_structure": {
+      "score": 13,
+      "max_score": 15,
+      "explanation": "The resume has a clean, scannable layout and a logical flow of information. The resume presents information in a standard format. The bolding and section headings are appropriate for quickly scanning the document. The formatting is clean and professional. The sections are logical."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The resume lists professional certifications from reputable platforms like SWAYAM, NPTEL, and LinkedIn Learning. It showcases a commitment to continuous learning in relevant areas like Machine Learning and Prompt Engineering. The exact educational degree and major were not explicitly stated. The resume indicates that the candidate is an undergraduate, which is acceptable."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "A-",
+    "strengths": [
+      "Content Quality (84%)",
+      "Skills Match (88%)",
+      "Experience & Achievements (80%)",
+      "Format & Structure (87%)",
+      "Education & Certifications (80%)"
+    ],
+    "areas_for_improvement": [
+      "All areas are performing well"
+    ],
+    "recommendations": [
+      "Maintain current resume quality and continue professional development"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 7810.53
+  }
+}

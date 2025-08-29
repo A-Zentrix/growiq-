@@ -8,10 +8,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from sqlalchemy.orm import Session
 from werkzeug.utils import secure_filename
 from passlib.context import CryptContext
-from database import get_db
+from database_enhanced import get_db
 from auth_utils import get_current_user
 from models import (
-    User, Post, Job, Notification, Connection, FriendRequest, 
+    User, Post, PostLike, Job, Notification, Connection, FriendRequest, 
     Event, EventRegistration, Comment, Message, Conversation
 )
 from datetime import datetime, timedelta
@@ -494,16 +494,18 @@ async def create_post(
     content: str = Form(...),
     post_type: str = Form("general"),
     image: Optional[UploadFile] = File(None),
+    video: Optional[UploadFile] = File(None),
+    certificate: Optional[UploadFile] = File(None),
     is_public: bool = Form(True),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Create a new post (all users can post content)"""
+    """Create a new post with support for images, videos, and certificates"""
     try:
         if not current_user.can_post_content():
             raise HTTPException(status_code=403, detail="You cannot post content.")
         
-        # Handle file upload
+        # Handle image upload
         image_path = None
         if image and image.filename:
             if allowed_file(image.filename):
@@ -517,11 +519,54 @@ async def create_post(
                 
                 image_path = filename
             else:
-                raise HTTPException(status_code=400, detail="Invalid file type")
+                raise HTTPException(status_code=400, detail="Invalid image file type")
+        
+        # Handle video upload
+        video_path = None
+        if video and video.filename:
+            if video.content_type.startswith('video/'):
+                filename = str(uuid.uuid4()) + '.' + video.filename.rsplit('.', 1)[1].lower()
+                file_path = os.path.join(get_upload_folder(), filename)
+                
+                # Save file
+                with open(file_path, "wb") as buffer:
+                    content_data = await video.read()
+                    buffer.write(content_data)
+                
+                video_path = filename
+            else:
+                raise HTTPException(status_code=400, detail="Invalid video file type")
+        
+        # Handle certificate upload
+        certificate_path = None
+        if certificate and certificate.filename:
+            allowed_certificate_types = [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'image/jpeg',
+                'image/png',
+                'image/gif'
+            ]
+            
+            if certificate.content_type in allowed_certificate_types:
+                filename = str(uuid.uuid4()) + '.' + certificate.filename.rsplit('.', 1)[1].lower()
+                file_path = os.path.join(get_upload_folder(), filename)
+                
+                # Save file
+                with open(file_path, "wb") as buffer:
+                    content_data = await certificate.read()
+                    buffer.write(content_data)
+                
+                certificate_path = filename
+            else:
+                raise HTTPException(status_code=400, detail="Invalid certificate file type")
         
         post = Post(
             content=content,
             image_path=image_path,
+            video_path=video_path,
+            certificate_path=certificate_path,
             post_type=post_type,
             is_public=is_public,
             user_id=current_user.id
@@ -530,7 +575,14 @@ async def create_post(
         db.add(post)
         db.commit()
         
-        return {"message": "Post created successfully!", "post_id": post.id, "status": "success"}
+        return {
+            "message": "Post created successfully!", 
+            "post_id": post.id, 
+            "status": "success",
+            "has_image": bool(image_path),
+            "has_video": bool(video_path),
+            "has_certificate": bool(certificate_path)
+        }
         
     except Exception as e:
         db.rollback()
@@ -551,13 +603,18 @@ async def get_posts(
             Post.is_public == True
         ).order_by(Post.created_at.desc()).offset(offset).limit(limit).all()
         
-        # Format posts for frontend
+        # Format posts for frontend (include likes and whether current user liked)
         formatted_posts = []
         for post in posts:
+            likes_count = db.query(PostLike).filter(PostLike.post_id == post.id).count()
+            comments_count = db.query(Comment).filter(Comment.post_id == post.id).count()
+            is_liked = db.query(PostLike).filter(PostLike.post_id == post.id, PostLike.user_id == current_user.id).first() is not None
             formatted_post = {
                 "id": post.id,
                 "content": post.content,
                 "image_path": post.image_path,
+                "video_path": post.video_path,
+                "certificate_path": post.certificate_path,
                 "post_type": post.post_type,
                 "is_public": post.is_public,
                 "created_at": post.created_at.isoformat(),
@@ -568,10 +625,10 @@ async def get_posts(
                     "company": post.author.company,
                     "profile_image": post.author.profile_image
                 },
-                "likes_count": 0,  # TODO: Implement likes
-                "comments_count": 0,  # TODO: Implement comments
-                "shares_count": 0,  # TODO: Implement shares
-                "is_liked": False  # TODO: Implement user like status
+                "likes_count": likes_count,
+                "comments_count": comments_count,
+                "shares_count": 0,
+                "is_liked": is_liked
             }
             formatted_posts.append(formatted_post)
         
@@ -580,6 +637,111 @@ async def get_posts(
     except Exception as e:
         logging.error(f"Error fetching posts: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error fetching posts: {str(e)}")
+
+# ==================== COMMENTS ====================
+@router.get("/posts/{post_id}/comments")
+async def list_comments(
+    post_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    try:
+        post = db.query(Post).filter(Post.id == post_id).first()
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+        comments = db.query(Comment).filter(Comment.post_id == post_id).order_by(Comment.created_at.asc()).all()
+        result = []
+        for c in comments:
+            author = db.query(User).get(c.user_id)
+            result.append({
+                "id": c.id,
+                "content": c.content,
+                "created_at": c.created_at.isoformat(),
+                "author": {
+                    "id": author.id,
+                    "full_name": author.full_name,
+                    "profile_image": author.profile_image
+                }
+            })
+        return result
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.error(f"Error listing comments: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error listing comments")
+
+@router.post("/posts/{post_id}/comments")
+async def create_comment(
+    post_id: int,
+    content: str = Form(...),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    try:
+        if not content or not content.strip():
+            raise HTTPException(status_code=400, detail="Comment cannot be empty")
+        post = db.query(Post).filter(Post.id == post_id).first()
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+        comment = Comment(content=content.strip(), post_id=post_id, user_id=current_user.id)
+        db.add(comment)
+        db.commit()
+        db.refresh(comment)
+        count = db.query(Comment).filter(Comment.post_id == post_id).count()
+        return {
+            "id": comment.id,
+            "content": comment.content,
+            "created_at": comment.created_at.isoformat(),
+            "comments_count": count
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        db.rollback()
+        logging.error(f"Error creating comment: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error creating comment")
+
+
+@router.post("/posts/{post_id}/like")
+async def toggle_like_post(
+    post_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Toggle like for a post; each user can like at most once.
+    Returns the new like state and total count."""
+    try:
+        post = db.query(Post).filter(Post.id == post_id).first()
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+
+        existing = db.query(PostLike).filter(
+            PostLike.post_id == post_id,
+            PostLike.user_id == current_user.id
+        ).first()
+
+        if existing:
+            db.delete(existing)
+            db.commit()
+            new_state = False
+        else:
+            like = PostLike(post_id=post_id, user_id=current_user.id)
+            db.add(like)
+            db.commit()
+            new_state = True
+
+        total = db.query(PostLike).filter(PostLike.post_id == post_id).count()
+        # Optionally mirror into posts.likes_count for fast lookup
+        post.likes_count = total
+        db.commit()
+
+        return {"post_id": post_id, "is_liked": new_state, "likes_count": total}
+    except HTTPException:
+        raise
+    except Exception as e:
+        db.rollback()
+        logging.error(f"Error toggling like: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error toggling like")
 
 # ==================== ENHANCED JOBS (Domain Users Only) ====================
 # Job functionality moved to job_routes.py to avoid conflicts
