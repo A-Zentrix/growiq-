@@ -713,6 +713,14 @@ try:
 except Exception as e:
     logger.warning(f"Could not include streak routes: {e}")
 
+# Import and include job recommendation routes
+try:
+    from job_recommendation_routes import router as job_recommendation_router
+    app.include_router(job_recommendation_router, tags=["Job Recommendations"])
+    logger.info("Job recommendation routes included successfully")
+except Exception as e:
+    logger.warning(f"Could not include job recommendation routes: {e}")
+
 # Import and include test auth routes for debugging
 try:
     from test_auth_route import router as test_auth_router

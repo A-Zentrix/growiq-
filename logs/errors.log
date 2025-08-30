@@ -552,3 +552,118 @@ sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1189b4a90>' is not pers
 2025-08-29 20:11:59 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
 2025-08-29 20:12:06 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
 2025-08-29 20:12:14 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 10:40:49 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 10:41:10 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 10:41:10 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:23:29 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:23:57 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:23:57 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:36:35 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:45:00 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:52:32 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:06:25 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:11:53 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:12:13 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:12:13 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:34 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:34 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:17:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:17:28 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:18:55 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:22:30 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:25:06 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:28:20 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:28:41 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:30:56 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:35:13 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:36:23 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:37:33 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:41:59 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:42:29 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:44:37 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:50:01 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:50:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:50:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:27:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:29:58 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:45:38 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:46:18 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:46:34 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:51:56 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:07:42 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:06 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:06 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:20 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:54 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:54 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:57 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:16:39 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:16:39 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:21:42 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:21:43 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:26:35 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:26:35 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:29:01 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:29:01 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:29:01 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:34:18 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:34:18 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:34:18 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:36:43 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:36:43 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:36:43 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:11 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:11 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:11 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:18 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:18 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:18 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:23 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:23 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:23 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:42:44 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:42:44 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:42:44 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:42:56 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:42:56 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:42:57 - job_recommendation_routes - ERROR - analyze_user_profile:223 - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:46:27 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:46:27 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:46:56 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:46:56 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:47:52 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:47:52 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:48:12 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:12 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:15 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:13 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:13 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:49:38 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:38 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:47 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:48 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:54:06 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:54:06 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:55:25 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:55:25 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:56:04 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:56:04 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:56:42 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:56:42 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:58:18 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:58:18 - home_routes - ERROR - get_analytics_data:106 - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:59:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:59:16 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 23:03:29 - home_routes - ERROR - home_page:284 - Error fetching user applications: name 'JobApplication' is not defined

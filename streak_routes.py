@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/streaks", tags=["Streaks"])
 
 @router.get("/")
+#"test_strakere routes is rehister ing working ever"
 async def test_streak():
     """Test endpoint to verify streak routes are working"""
     return {"message": "Streak routes are working!"}

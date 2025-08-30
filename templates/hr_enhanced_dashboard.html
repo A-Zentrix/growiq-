@@ -116,6 +116,33 @@
             font-weight: bold;
             color: #667eea;
         }
+        
+        .section-actions {
+            margin-top: 15px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>
@@ -380,6 +407,11 @@
             <div class="section-header">
                 <h1>All Company Job Postings</h1>
                 <p>Monitor all active job postings across the company</p>
+                <div class="section-actions">
+                    <a href="/hr/jobs/post-form" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Post New Job
+                    </a>
+                </div>
             </div>
             
             <div class="company-jobs-section">

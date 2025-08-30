@@ -24,4 +24,4 @@ if __name__ == "__main__":
         reload=settings.DEBUG,  # Auto-reload only in development
         log_level="info",  # Set to info to reduce debug output
         workers=settings.WORKERS if not settings.DEBUG else 1 
-    )
+    )   

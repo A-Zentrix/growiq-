@@ -1,0 +1,55 @@
+{
+  "analysis_timestamp": "2025-08-30T22:55:16.377567",
+  "resume_filename": "od.pdf",
+  "total_score": 43,
+  "category_scores": {
+    "content_quality": {
+      "score": 18,
+      "max_score": 25,
+      "explanation": "The writing style is formal and appropriate for a request letter. The information is relevant to the request, clearly stating the reason for needing to be marked 'On Duty.' The sections are complete for the purpose of the letter, including sender and recipient information, subject, and a concise explanation."
+    },
+    "skills_match": {
+      "score": 5,
+      "max_score": 25,
+      "explanation": "This document does not showcase technical or soft skills, as it is a request letter and not a resume. The only potential keywords are 'Research,' 'documentary,' and 'academic,' which are minimal."
+    },
+    "experience_achievements": {
+      "score": 3,
+      "max_score": 25,
+      "explanation": "This is a request, not a resume, so there are no quantified achievements or demonstrated career growth. The involvement in the documentary shooting is mentioned, but it lacks specific details about roles or responsibilities, essentially not an experience section."
+    },
+    "format_structure": {
+      "score": 10,
+      "max_score": 15,
+      "explanation": "The layout is clean and scannable, typical of a standard letter. The information flow is logical, starting with the sender and recipient, followed by the subject and body of the letter. It appears professional."
+    },
+    "education_certifications": {
+      "score": 7,
+      "max_score": 10,
+      "explanation": "The educational qualifications are implicitly present, as the senders are students at Nandha Engineering College. No certifications are mentioned, and there's no explicit demonstration of continuous learning, as expected from a letter."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "D",
+    "strengths": [
+      "No specific strengths identified"
+    ],
+    "improvements": [
+      "Skills Match (20%)",
+      "Experience & Achievements (12%)",
+      "Format & Structure (67%)"
+    ],
+    "recommendations": [
+      "Enhance professional writing style and add more detailed descriptions",
+      "Include more industry-specific keywords and technical skills",
+      "Quantify achievements with specific metrics and numbers",
+      "Improve layout and ensure consistent formatting throughout",
+      "Add relevant certifications and highlight educational achievements"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 5846.494
+  }
+}

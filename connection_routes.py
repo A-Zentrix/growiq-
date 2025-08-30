@@ -302,6 +302,8 @@ async def get_connections(
         logging.error(f"Error getting connections: {str(e)}")
         raise HTTPException(status_code=500, detail="Error getting connections")
 
+
+
 @router.get("/api/pending-requests")
 async def get_pending_requests(
     request: Request,

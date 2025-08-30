@@ -778,3 +778,85 @@ async def enhanced_hr_dashboard(
         import traceback
         logger.error(f"Traceback: {traceback.format_exc()}")
         raise HTTPException(status_code=500, detail=f"Error loading enhanced HR dashboard: {str(e)}")
+
+# ==================== JOB POSTING ====================
+
+@router.post("/jobs/post", response_class=JSONResponse)
+async def post_job(
+    request: Request,
+    db: Session = Depends(get_db),
+    hr_user: User = Depends(get_hr_user)
+):
+    """HR users can post new jobs"""
+    try:
+        # Get form data
+        form_data = await request.form()
+        
+        # Extract job details
+        title = form_data.get("title")
+        company = form_data.get("company", hr_user.company or "Company")
+        location = form_data.get("location", hr_user.location or "Location")
+        job_type = form_data.get("job_type", "full-time")
+        salary_range = form_data.get("salary_range", "")
+        description = form_data.get("description", "")
+        requirements = form_data.get("requirements", "")
+        benefits = form_data.get("benefits", "")
+        
+        # Validate required fields
+        if not title:
+            raise HTTPException(status_code=400, detail="Job title is required")
+        
+        # Create new job
+        new_job = Job(
+            title=title,
+            company=company,
+            location=location,
+            job_type=job_type,
+            salary_range=salary_range,
+            description=description,
+            requirements=requirements,
+            benefits=benefits,
+            posted_by=hr_user.id,
+            is_active=True,
+            posted_at=datetime.now()
+        )
+        
+        db.add(new_job)
+        db.commit()
+        db.refresh(new_job)
+        
+        logger.info(f"New job posted by HR user {hr_user.email}: {title}")
+        
+        return {
+            "success": True,
+            "message": "Job posted successfully",
+            "job_id": new_job.id,
+            "job": {
+                "id": new_job.id,
+                "title": new_job.title,
+                "company": new_job.company,
+                "location": new_job.location,
+                "job_type": new_job.job_type,
+                "salary_range": new_job.salary_range,
+                "description": new_job.description,
+                "posted_at": new_job.posted_at.isoformat()
+            }
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error posting job: {e}")
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Error posting job: {str(e)}")
+
+@router.get("/jobs/post-form", response_class=HTMLResponse)
+async def get_job_post_form(
+    request: Request,
+    hr_user: User = Depends(get_hr_user)
+):
+    """Get the job posting form for HR users"""
+    return templates.TemplateResponse("hr_job_post_form.html", {
+        "request": request,
+        "hr_user": hr_user
+    })

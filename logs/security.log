@@ -755,3 +755,190 @@ sqlalchemy.exc.InvalidRequestError: Instance '<User at 0x1189b4a90>' is not pers
 2025-08-29 20:12:06 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
 2025-08-29 20:12:14 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
 2025-08-29 20:18:46 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 09:32:02 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:18:26 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:30:28 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:31:09 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:31:12 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:36:18 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:40:01 - SECURITY - WARNING - Could not include home routes: unmatched ')' (home_routes.py, line 515)
+2025-08-30 10:40:04 - SECURITY - WARNING - Could not include home routes: unmatched ')' (home_routes.py, line 515)
+2025-08-30 10:40:47 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:40:49 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 10:41:05 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:41:10 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 10:41:10 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 10:47:28 - SECURITY - WARNING - No session token in cookies
+2025-08-30 10:48:18 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:50:14 - SECURITY - WARNING - No session token in cookies
+2025-08-30 10:50:17 - SECURITY - WARNING - No session token in cookies
+2025-08-30 10:51:47 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:52:06 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 10:54:15 - SECURITY - WARNING - No session token in cookies
+2025-08-30 10:55:47 - SECURITY - WARNING - No session token in cookies
+2025-08-30 11:16:57 - SECURITY - WARNING - No session token in cookies
+2025-08-30 11:20:32 - SECURITY - WARNING - No session token in cookies
+2025-08-30 11:23:14 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 11:23:29 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:23:52 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 11:23:57 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:23:57 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:36:35 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:44:53 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 11:45:00 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 11:51:19 - SECURITY - WARNING - Could not include API routes: name 'Query' is not defined
+2025-08-30 11:51:55 - SECURITY - WARNING - No session token in cookies
+2025-08-30 11:51:59 - SECURITY - WARNING - No session token in cookies
+2025-08-30 11:52:26 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 11:52:32 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:06:17 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:06:25 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:11:47 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:11:47 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:11:53 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:12:08 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:12:13 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:12:13 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:05 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:16:09 - SECURITY - WARNING - Login failed: Invalid password for user: hello
+2025-08-30 12:16:09 - SECURITY - WARNING - Login failed: Invalid password for user: hello
+2025-08-30 12:16:09 - SECURITY - WARNING - Login failed: Invalid password for user: hello
+2025-08-30 12:16:09 - SECURITY - WARNING - Login failed: Invalid password for user: hello
+2025-08-30 12:16:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:30 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:16:34 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:16:34 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:17:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:17:28 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:18:55 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:22:30 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:25:02 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:25:06 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:28:16 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:28:20 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:28:37 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:28:41 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:30:56 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:35:09 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:35:13 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:36:23 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:37:33 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:41:59 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:42:29 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:44:37 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:48:47 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 20)
+2025-08-30 12:48:48 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 20)
+2025-08-30 12:48:51 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 20)
+2025-08-30 12:48:51 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 20)
+2025-08-30 12:48:53 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:48:53 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:48:57 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:48:57 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:48:59 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:48:59 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:49:03 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:49:03 - SECURITY - WARNING - Could not include streak routes: invalid syntax (streak_routes.py, line 21)
+2025-08-30 12:49:56 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:50:01 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:50:11 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 12:50:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 12:50:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:27:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:29:58 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:45:38 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:46:18 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:46:34 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 18:51:56 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:07:42 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:03 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 19:24:06 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:06 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:20 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:21 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:54 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 19:24:54 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 19:24:57 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:16:28 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:16:36 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:16:37 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:16:39 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:16:39 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:20:45 - SECURITY - WARNING - No session token in cookies
+2025-08-30 22:21:42 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:21:43 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:26:35 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:26:35 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:29:01 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:29:01 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:29:01 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:34:15 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:34:18 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:34:18 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:34:18 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:36:40 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:36:43 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:36:43 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:36:43 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:11 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:11 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:11 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:18 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:18 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:18 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:39:23 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:39:23 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:39:23 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:42:42 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:42:44 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:42:44 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:42:44 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:42:56 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:42:56 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:42:57 - SECURITY - ERROR - Error analyzing user profile: name 'self' is not defined
+2025-08-30 22:46:27 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:46:27 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:46:56 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:46:56 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:47:48 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:47:52 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:47:52 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:48:12 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:12 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:15 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:48:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:07 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:49:11 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:49:13 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:13 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:49:31 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:49:38 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:38 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:47 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:48 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:49:49 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:54:04 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:54:06 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:54:06 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:54:32 - SECURITY - WARNING - Request: POST /resume-tester/score-resume - Duration: 4.634s - Status: 200
+2025-08-30 22:55:16 - SECURITY - WARNING - Request: POST /resume-tester/score-resume - Duration: 5.864s - Status: 200
+2025-08-30 22:55:25 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:55:25 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:56:04 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:56:04 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:56:38 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:56:42 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:56:42 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:58:18 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:58:18 - SECURITY - ERROR - Error getting analytics data: 'Post' object has no attribute 'user'
+2025-08-30 22:59:12 - SECURITY - WARNING - Session data not found or expired
+2025-08-30 22:59:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 22:59:16 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined
+2025-08-30 23:03:29 - SECURITY - ERROR - Error fetching user applications: name 'JobApplication' is not defined

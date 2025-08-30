@@ -70,11 +70,11 @@ def test_environment():
     try:
         from config import settings
         
-        print(f"Google Client ID: {'✅ Set' if settings.***REMOVED*** else '❌ Not set'}")
-        print(f"Google Client Secret: {'✅ Set' if settings.***REMOVED*** else '❌ Not set'}")
+        print(f"Google Client ID: {'✅ Set' if settings.GOOGLE_CLIENT_ID else '❌ Not set'}")
+        print(f"Google Client Secret: {'✅ Set' if settings.GOOGLE_CLIENT_SECRET else '❌ Not set'}")
         print(f"Google Redirect URI: {settings.GOOGLE_REDIRECT_URI}")
         
-        if not settings.***REMOVED*** or not settings.***REMOVED***:
+        if not settings.GOOGLE_CLIENT_ID or not settings.GOOGLE_CLIENT_SECRET:
             print("\n⚠️  Google OAuth credentials not configured!")
             print("   Run: python setup_google_oauth.py")
             return False

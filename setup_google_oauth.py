@@ -55,8 +55,8 @@ def create_env_file():
     
     # Create .env content
     env_content = f"""# Google OAuth Configuration
-***REMOVED***={client_id}
-***REMOVED***={client_secret}
+GOOGLE_CLIENT_ID={client_id}
+GOOGLE_CLIENT_SECRET={client_secret}
 GOOGLE_REDIRECT_URI={redirect_uri}
 
 # Application Settings

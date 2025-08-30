@@ -1,6 +1,6 @@
 import os
 import logging
-from fastapi import APIRouter, Depends, HTTPException, status, Request, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, status, Request, UploadFile, File, Form, Query
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 from database import get_db
@@ -19,6 +19,9 @@ router = APIRouter(prefix="/api", tags=["API"])
 # Ensure uploads directory exists
 UPLOADS_DIR = os.path.join("static", "uploads")
 os.makedirs(UPLOADS_DIR, exist_ok=True)
+
+# Import connection-related functions
+from connection_routes import get_filtered_connections, get_user_sent_requests
 
 # Posts API
 @router.get("/posts")
@@ -610,4 +613,49 @@ async def reject_connection_request(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to reject connection request"
+        )
+
+# ==================== CONNECTION API ROUTES ====================
+
+@router.get("/connections/current")
+async def get_current_connections(
+    request: Request,
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get user's current accepted connections"""
+    try:
+        connections = await get_filtered_connections(
+            current_user.id, db, page, limit, "name", None, None, None
+        )
+        
+        return connections
+        
+    except Exception as e:
+        logger.error(f"Error getting current connections: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to get current connections"
+        )
+
+@router.get("/connections/sent")
+async def get_sent_connections(
+    request: Request,
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get user's sent connection requests"""
+    try:
+        sent_requests = await get_user_sent_requests(current_user.id, db, page, limit)
+        return sent_requests
+        
+    except Exception as e:
+        logger.error(f"Error getting sent connections: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to get sent connections"
         )

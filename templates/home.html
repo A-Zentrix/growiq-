@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CareerConnect - Advanced Dashboard</title>
     
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="apple-touch-icon" href="/static/favicon.svg">
+    
     <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
     
@@ -19,7 +24,7 @@
     <link rel="stylesheet" href="/static/css/home.css?v=7">
     <link rel="stylesheet" href="/static/css/modern-profile.css">
     <link rel="stylesheet" href="/static/css/profile-picture-upload.css">
-    <link rel="stylesheet" href="/static/css/jobs.css">
+
     <link rel="stylesheet" href="/static/css/messaging.css">
     <link rel="stylesheet" href="/static/css/hr_navigation.css">
     <link rel="stylesheet" href="/static/css/feature_modules.css">
@@ -1493,6 +1498,9 @@
         .score-label {
             font-size: 0.85em;
             color: #6b7280;
+        }
+        
+
             font-weight: 500;
         }
         
@@ -1549,104 +1557,7 @@
             font-size: 0.9em;
         }
         
-        /* Network Section Styling */
-        .network-section {
-            margin-top: 25px;
-            padding-top: 25px;
-            border-top: 1px solid #eee;
-        }
-        
-        .network-title {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .network-title i {
-            color: #3b82f6;
-        }
-        
-        .network-subsection {
-            margin-bottom: 25px;
-        }
-        
-        .network-subtitle {
-            font-size: 1em;
-            font-weight: 600;
-            color: #4b5563;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .network-subtitle i {
-            color: #6b7280;
-        }
-        
-        .connection-requests,
-        .sent-requests,
-        .current-connections {
-            min-height: 60px;
-        }
-        
-        .loading-connections {
-            text-align: center;
-            padding: 20px;
-            color: #6b7280;
-        }
-        
-        .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2px solid #e5e7eb;
-            border-top: 2px solid #3b82f6;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        .connection-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            background: #f8fafc;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 10px;
-        }
-        
-        .connection-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #e5e7eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6b7280;
-            font-size: 16px;
-        }
-        
-        .connection-info {
-            flex: 1;
-        }
-        
-        .connection-name {
-            font-weight: 600;
-            color: #1f2937;
-            margin-bottom: 2px;
-        }
+
         
         .connection-title {
             font-size: 0.85em;
@@ -1837,59 +1748,188 @@
             cursor: not-allowed;
         }
         
-
-
-        /* Jobs Section Styling */
-        .jobs-section__header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        /* HR Job Posting Section Styles */
+        .hr-job-posting-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
             margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e5e7eb;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
         
-        .jobs-section__title-wrapper h2 {
+        .hr-posting-header {
+            text-align: center;
+        }
+        
+        .hr-posting-header h3 {
             font-size: 1.8em;
-            font-weight: 700;
-            color: #1f2937;
-            margin: 0 0 8px 0;
+            margin-bottom: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
         
-        .jobs-section__subtitle {
-            color: #6b7280;
+        .hr-posting-header p {
             font-size: 1.1em;
-            margin: 0;
-        }
-        
-        .jobs-section__divider {
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            margin-top: 15px;
-            border-radius: 2px;
+            opacity: 0.9;
+            margin-bottom: 20px;
         }
         
         .post-job-btn {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background: rgba(255, 255, 255, 0.2);
             color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
             padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            border-radius: 25px;
+            cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+            font-weight: 600;
+            font-size: 1.1em;
         }
         
         .post-job-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
         }
         
-        .jobs-search {
+        /* Job Posting Modal Styles */
+        .job-posting-modal {
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .job-posting-modal .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .job-posting-modal .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .job-posting-modal .form-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .job-posting-modal .form-row {
+            margin-bottom: 20px;
+        }
+        
+        .job-posting-modal .form-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .job-posting-modal .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95em;
+        }
+        
+        .job-posting-modal .form-group input,
+        .job-posting-modal .form-group select,
+        .job-posting-modal .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .job-posting-modal .form-group input:focus,
+        .job-posting-modal .form-group select:focus,
+        .job-posting-modal .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .job-posting-modal .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .job-posting-modal .form-group input::placeholder,
+        .job-posting-modal .form-group textarea::placeholder {
+            color: #9ca3af;
+            opacity: 0.7;
+        }
+        
+        .job-posting-modal .form-group label.required::after {
+            content: ' *';
+            color: #ef4444;
+        }
+        
+        .job-posting-modal .modal-footer {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        .job-posting-modal .char-counter {
+            text-align: right;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .job-posting-modal .char-counter span {
+            font-weight: 600;
+        }
+        
+        .job-posting-modal .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .job-posting-modal .btn-primary:disabled {
+            background: #9ca3af;
+        }
+        
+        /* Success animation for job posting */
+        .job-posting-success {
+            animation: fadeInScale 0.5s ease-out;
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .job-posting-modal .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .hr-job-posting-section {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .hr-posting-header h3 {
+                font-size: 1.5em;
+            }
+        }
+        
+        /* Jobs Section Styles */
+        .jobs-search-container {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
@@ -1897,20 +1937,13 @@
             margin-bottom: 30px;
         }
         
-        .jobs-search__title {
-            font-size: 1.2em;
-            font-weight: 600;
-            color: #374151;
-            margin: 0 0 20px 0;
-        }
-        
-        .jobs-search__form {
+        .search-filters {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
         
-        .jobs-search__row {
+        .filter-row {
             display: grid;
             grid-template-columns: 2fr 1fr 1fr auto;
             gap: 15px;
@@ -1918,25 +1951,25 @@
         }
         
         @media (max-width: 768px) {
-            .jobs-search__row {
+            .filter-row {
                 grid-template-columns: 1fr;
             }
         }
         
-        .jobs-search__field {
+        .filter-group {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
         
-        .jobs-search__label {
+        .filter-group label {
             font-size: 0.9em;
             font-weight: 600;
             color: #374151;
         }
         
-        .jobs-search__input,
-        .jobs-search__select {
+        .filter-group input,
+        .filter-group select {
             padding: 12px 16px;
             border: 1px solid #d1d5db;
             border-radius: 8px;
@@ -1946,13 +1979,13 @@
             background: white;
         }
         
-        .jobs-search__input:focus,
-        .jobs-search__select:focus {
+        .filter-group input:focus,
+        .filter-group select:focus {
             border-color: #3b82f6;
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
         
-        .jobs-search__btn {
+        .search-btn {
             background: #3b82f6;
             color: white;
             border: none;
@@ -1966,26 +1999,49 @@
             gap: 8px;
         }
         
-        .jobs-search__btn:hover {
+        .search-btn:hover {
             background: #2563eb;
             transform: translateY(-1px);
         }
         
-        .jobs-listing__header {
+        .clear-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .clear-btn:hover {
+            background: #4b5563;
+            transform: translateY(-1px);
+        }
+        
+        .jobs-grid-container {
+            margin-top: 20px;
+        }
+        
+        .jobs-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px;
         }
         
-        .jobs-listing__title {
+        .jobs-header h3 {
             font-size: 1.4em;
             font-weight: 600;
             color: #1f2937;
             margin: 0;
         }
         
-        .jobs-listing__count {
+        .jobs-count {
             color: #6b7280;
             font-size: 0.9em;
             background: #f3f4f6;
@@ -2050,15 +2106,6 @@
             margin: 0 0 5px 0;
         }
         
-        .job-card__company-link {
-            color: inherit;
-            text-decoration: none;
-        }
-        
-        .job-card__company-link:hover {
-            text-decoration: underline;
-        }
-        
         .job-card__title {
             font-size: 1.1em;
             font-weight: 700;
@@ -2079,48 +2126,6 @@
             display: flex;
             align-items: center;
             gap: 5px;
-        }
-        
-        .job-card__actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            align-items: flex-end;
-        }
-        
-        .bookmark-btn {
-            background: none;
-            border: none;
-            color: #9ca3af;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-        
-        .bookmark-btn:hover {
-            color: #f59e0b;
-            background: #fef3c7;
-        }
-        
-        .bookmark-btn i.fas {
-            color: #f59e0b;
-        }
-        
-        .apply-btn {
-            background: #10b981;
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 0.9em;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-        
-        .apply-btn:hover {
-            background: #059669;
-            transform: translateY(-1px);
         }
         
         .job-card__description {
@@ -2152,28 +2157,182 @@
             color: #166534;
         }
         
-        .no-jobs {
+        .loading-jobs {
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 20px;
             color: #6b7280;
         }
         
-        .no-jobs__icon {
-            font-size: 3em;
-            margin-bottom: 20px;
+        .loading-jobs .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
         }
         
-        .no-jobs__title {
-            font-size: 1.5em;
+                @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* HR Job Badge and Edit Button Styles */
+        .hr-job-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
             font-weight: 600;
-            color: #374151;
-            margin: 0 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            flex-shrink: 0;
         }
         
-        .no-jobs__text {
-            font-size: 1.1em;
-            margin: 0 0 25px 0;
+        .job-card__actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
         }
+        
+        .apply-job-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .apply-job-btn:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+        
+        .edit-job-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .edit-job-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+        
+        .applied-job-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: not-allowed;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+            opacity: 0.8;
+        }
+        
+        .applied-job-btn:hover {
+            background: #10b981;
+            transform: none;
+        }
+        
+        
+
+
+        
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
         
         .left-sidebar .profile-card{position:relative}
         .left-sidebar .profile-header{text-align:center;padding:16px}
@@ -2181,11 +2340,122 @@
         .left-sidebar .profile-stats{display:flex;gap:10px;justify-content:space-between;padding:0 12px 12px}
 
         .center-content .posts-section{display:block;margin-top:16px}
-        .center-content .posts-grid{display:grid;grid-template-columns:1fr;gap:16px}
-        @media (min-width: 992px){.center-content .posts-grid{grid-template-columns:1fr 1fr}}
+        .center-content .posts-grid{display:flex;flex-direction:column;gap:16px}
+        .center-content .posts-grid .post-card{margin-bottom:16px;width:100%}
+        
+        /* Post Card Styles */
+        .post-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.2s ease;
+        }
+        
+        .post-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .post-header {
+            margin-bottom: 16px;
+        }
+        
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            margin: 0 0 4px 0;
+            font-weight: 600;
+            color: #111827;
+            font-size: 16px;
+        }
+        
+        .author-title {
+            margin: 0 0 4px 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .post-time {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+        
+        .post-content {
+            margin-bottom: 16px;
+        }
+        
+        .post-content p {
+            margin: 0;
+            color: #374151;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 16px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .action-btn:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .like-btn:hover {
+            color: #ef4444;
+        }
+        
+        .comment-btn:hover {
+            color: #3b82f6;
+        }
+        
+        .share-btn:hover {
+            color: #10b981;
+        }
+        
+        .no-posts {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
     </style>
 </head>
 <body>
+
+    
     {% if user and user.is_hr_user() %}
     <div class="hr-badge" style="
         position: fixed;
@@ -2257,10 +2527,7 @@
                     <span class="nav-label">Chat</span>
                 </a>
                 
-                <a href="#Network" class="nav-item" onclick="showSection('network')">
-                    <i class="fas fa-users"></i>
-                    <span class="nav-label">Network</span>
-                </a>
+
 
                 <!-- More / Overflow -->
                 <a href="#More" class="nav-item" onclick="showSection('more')" title="More" aria-label="More">
@@ -2299,10 +2566,7 @@
                         <p>{{ user.company or 'Company' }}</p>
                     </div>
                     <div class="profile-stats">
-                        <div class="stat">
-                            <span class="number">{{ connection_count }}</span>
-                            <span class="label">Connections</span>
-                        </div>
+
                         <div class="stat">
                             <span class="number">{{ post_count }}</span>
                             <span class="label">Posts</span>
@@ -2344,13 +2608,222 @@
                     
                     <!-- Recent Posts -->
                     <div class="posts-section">
-                        <h3>Recent Posts from Your Network</h3>
-                        <div class="posts-grid" id="postsFeed">
-                            <!-- Posts will be loaded dynamically via JavaScript -->
-                            <div class="loading-posts">
-                                <div class="spinner"></div>
-                                <p>Loading posts...</p>
+                        <div class="posts-header">
+                            <h3>Recent Posts from Your Network</h3>
+                            <button class="create-post-btn" onclick="showCreatePostModal()">
+                                <i class="fas fa-edit"></i> Create Post
+                            </button>
+                        </div>
+                        
+                        <!-- LinkedIn-style Post Creation Box -->
+                        <div class="post-creation-box">
+                            <div class="post-creation-header">
+                                <img src="{{ user.get_profile_pic_url() if user.profile_pic else (user.get_profile_image_url() if user.profile_image else '/static/uploads/default-avatar.svg') }}" 
+                                     alt="{{ user.full_name }}" class="user-avatar" 
+                                     onerror="this.src='/static/uploads/default-avatar.svg'">
+                                <button class="post-input-trigger" onclick="showCreatePostModal()">
+                                    Start a post...
+                                </button>
                             </div>
+                            <div class="post-creation-actions">
+                                <button class="post-action-btn" onclick="showCreatePostModal()">
+                                    <i class="fas fa-image"></i> Photo
+                                </button>
+                                <button class="post-action-btn" onclick="showCreatePostModal()">
+                                    <i class="fas fa-video"></i> Video
+                                </button>
+                                <button class="post-action-btn" onclick="showCreatePostModal()">
+                                    <i class="fas fa-calendar"></i> Event
+                                </button>
+                                <button class="post-action-btn" onclick="showCreatePostModal()">
+                                    <i class="fas fa-newspaper"></i> Article
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="posts-grid" id="postsFeed">
+                            {% if all_posts %}
+                                {% for post in all_posts %}
+                                <div class="post-card">
+                                    <div class="post-header">
+                                        <div class="post-author">
+                                            <img src="{{ post.author.get_profile_pic_url() if post.author.profile_pic else (post.author.get_profile_image_url() if post.author.profile_image else '/static/uploads/default-avatar.svg') }}" alt="{{ post.author.full_name }}" class="author-avatar" onerror="this.src='/static/uploads/default-avatar.svg'">
+                                            <div class="author-info">
+                                                <h4 class="author-name">{{ post.author.full_name }}</h4>
+                                                <p class="author-title">{{ post.author.title or 'Professional' }}</p>
+                                                <span class="post-time">{{ post.created_at.strftime('%b %d, %Y at %I:%M %p') if post.created_at else 'Recently' }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="post-content">
+                                        <p>{{ post.content }}</p>
+                                    </div>
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost({{ post.id }})">
+                                            <i class="fas fa-heart"></i> Like
+                                        </button>
+                                        <button class="action-btn comment-btn" onclick="commentOnPost({{ post.id }})">
+                                            <i class="fas fa-comment"></i> Comment
+                                        </button>
+                                        <button class="action-btn share-btn" onclick="sharePost({{ post.id }})">
+                                            <i class="fas fa-share"></i> Share
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="no-posts">
+                                    <p>No posts available yet. Be the first to share something!</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Section -->
+                <div id="jobs-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-briefcase"></i> Job Opportunities</h2>
+                        <p>Find your next career move</p>
+                    </div>
+                    
+                    <!-- Search and Filters -->
+                    <div class="jobs-search-container">
+                        <div class="search-filters">
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label for="jobSearchQuery">Search Jobs</label>
+                                    <input type="text" id="jobSearchQuery" placeholder="Job title, company, or keywords">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="jobLocation">Location</label>
+                                    <input type="text" id="jobLocation" placeholder="City, state, or remote">
+                                </div>
+                                <div class="filter-group">
+                                    <label for="jobType">Job Type</label>
+                                    <select id="jobType">
+                                        <option value="">All types</option>
+                                        <option value="full-time">Full-time</option>
+                                        <option value="part-time">Part-time</option>
+                                        <option value="contract">Contract</option>
+                                        <option value="internship">Internship</option>
+                                        <option value="freelance">Freelance</option>
+                                    </select>
+                                </div>
+                                <button class="search-btn" onclick="searchJobs()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                                <button class="clear-btn" onclick="clearJobFilters()">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    
+                    <!-- HR Job Posting Section (Only visible to HR users) -->
+                    {% if user.user_type in ['hr', 'domain'] or user.hr_id or user.domain_id %}
+                    <div class="hr-job-posting-section">
+                        <div class="hr-posting-header">
+                            <h3><i class="fas fa-briefcase"></i> Post New Job</h3>
+                            <p>Create a new job posting for your company</p>
+                            <button class="post-job-btn" onclick="showJobPostingModal()">
+                                <i class="fas fa-plus"></i> Post New Job
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Jobs Grid -->
+                    <div class="jobs-grid-container">
+                        <div class="jobs-header">
+                            <h3>Available Positions</h3>
+                            <span class="jobs-count" id="jobsCount">{{ jobs|length }} jobs found</span>
+                        </div>
+                        
+                        <div id="jobsContainer" class="jobs-grid">
+                            {% if jobs %}
+                                {% for job in jobs %}
+                                <div class="job-card" data-job-id="{{ job.id }}">
+                                    <div class="job-card__header">
+                                        <div class="job-card__logo">
+                                            <img src="/static/images/default-company-logo.png" alt="Company logo" class="job-card__logo-img">
+                                        </div>
+                                        <div class="job-card__info">
+                                            <h4 class="job-card__company">{{ job.company }}</h4>
+                                            <h3 class="job-card__title">{{ job.title }}</h3>
+                                            <div class="job-card__meta">
+                                                {% if job.location %}<span><i class="fas fa-map-marker-alt"></i> {{ job.location }}</span>{% endif %}
+                                                {% if job.job_type %}<span><i class="fas fa-clock"></i> {{ job.job_type|title }}</span>{% endif %}
+                                                <span><i class="fas fa-calendar"></i> Posted {{ job.posted_at.strftime('%b %d') if job.posted_at else 'Recently' }}</span>
+                                            </div>
+                                        </div>
+                                        {% if job.posted_by and job.posted_by != user.id %}
+                                        <div class="hr-job-badge">
+                                            <i class="fas fa-crown"></i> HR Posted
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="job-card__description">
+                                        <p>{{ job.description[:200] + '...' if job.description and job.description|length > 200 else (job.description or 'No description available') }}</p>
+                                    </div>
+                                    <div class="job-card__tags">
+                                        {% if job.job_type %}<span class="job-tag job-tag--type">{{ job.job_type|title }}</span>{% endif %}
+                                        {% if job.salary_range %}<span class="job-tag job-tag--salary">{{ job.salary_range }}</span>{% endif %}
+                                    </div>
+                                    <div class="job-card__actions">
+                                        {% if job.id in user_applied_jobs %}
+                                            <button class="applied-job-btn" disabled>
+                                                <i class="fas fa-check-circle"></i> Applied
+                                            </button>
+                                        {% else %}
+                                            <button class="apply-job-btn" data-company="{{ job.company }}" data-title="{{ job.title }}" data-job-id="{{ job.id }}">
+                                                <i class="fas fa-paper-plane"></i> Apply Now
+                                            </button>
+                                        {% endif %}
+                                        {% if job.posted_by == user.id %}
+                                        <button class="edit-job-btn" onclick="editHRJob({{ job.id }})">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <!-- Fallback sample jobs when no jobs in database -->
+                                <div class="job-card">
+                                    <div class="job-card__header">
+                                        <div class="job-card__logo">
+                                            <img src="/static/images/default-company-logo.png" alt="Company logo" class="job-card__logo-img">
+                                        </div>
+                                        <div class="job-card__info">
+                                            <h4 class="job-card__company">TechCorp Solutions</h4>
+                                            <h3 class="job-card__title">Senior Software Engineer</h3>
+                                            <div class="job-card__meta">
+                                                <span><i class="fas fa-map-marker-alt"></i> San Francisco, CA</span>
+                                                <span><i class="fas fa-clock"></i> Full-time</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-card__description">
+                                        <p>We're looking for a Senior Software Engineer to join our growing team. You'll work on cutting-edge projects using modern technologies like React, Node.js, and Python.</p>
+                                    </div>
+                                    <div class="job-card__tags">
+                                        <span class="job-tag job-tag--type">Full-time</span>
+                                        <span class="job-tag job-tag--salary">$120k - $150k</span>
+                                    </div>
+                                    <div class="job-card__actions">
+                                        <button class="apply-job-btn" data-company="TechCorp Solutions" data-title="Senior Software Engineer" data-job-id="">
+                                            <i class="fas fa-paper-plane"></i> Apply Now
+                                        </button>
+                                        <!-- Test button to verify JavaScript is working -->
+                                        <button onclick="alert('JavaScript is working!')" style="background: #6c757d; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-left: 10px;">
+                                            Test JS
+                                        </button>
+                                    </div>
+                                </div>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -2560,10 +3033,7 @@
                                 </div>
                                 
                                 <div class="profile-stats">
-                                    <div class="stat-item">
-                                        <span class="stat-number">{{ connection_count or 0 }}</span>
-                                        <span class="stat-label">connections</span>
-                                    </div>
+
                                     <div class="stat-item">
                                         <span class="stat-number">{{ post_count or 0 }}</span>
                                         <span class="stat-label">posts</span>
@@ -2578,68 +3048,7 @@
                                     </div>
                                 </div>
                                 
-                                <!-- Network Section -->
-                                <div class="network-section">
-                                    <h4 class="network-title">
-                                        <i class="fas fa-network-wired"></i> Network & Connections
-                                    </h4>
-                                    
-                                    <!-- Send Connection Request -->
-                                    <div class="network-subsection">
-                                        <h5 class="network-subtitle">
-                                            <i class="fas fa-user-plus"></i> Send Connection Request
-                                        </h5>
-                                        <div class="send-request-form">
-                                            <div class="form-row">
-                                                <div class="form-group">
-                                                    <label for="searchUser">Search Users</label>
-                                                    <input type="text" id="searchUser" placeholder="Enter username, email, or name..." 
-                                                           onkeyup="searchUsers(this.value)">
-                                                    <div id="searchResults" class="search-results"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Connection Requests -->
-                                    <div class="network-subsection">
-                                        <h5 class="network-subtitle">
-                                            <i class="fas fa-inbox"></i> Incoming Requests
-                                        </h5>
-                                        <div class="connection-requests" id="connectionRequests">
-                                            <div class="loading-connections">
-                                                <div class="spinner"></div>
-                                                <p>Loading connection requests...</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Sent Requests -->
-                                    <div class="network-subsection">
-                                        <h5 class="network-subtitle">
-                                            <i class="fas fa-paper-plane"></i> Sent Requests
-                                        </h5>
-                                        <div class="sent-requests" id="sentRequests">
-                                            <div class="loading-connections">
-                                                <div class="spinner"></div>
-                                                <p>Loading sent requests...</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- Current Connections -->
-                                    <div class="network-subsection">
-                                        <h5 class="network-subtitle">
-                                            <i class="fas fa-users"></i> Current Connections
-                                        </h5>
-                                        <div class="current-connections" id="currentConnections">
-                                            <div class="loading-connections">
-                                                <div class="spinner"></div>
-                                                <p>Loading connections...</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
 
                             </div>
                         </div>
@@ -3203,246 +3612,22 @@
 
 
                 {% endif %}
-                <!-- Network Section -->
-                <div id="network-section" class="content-section">
-                    <div class="section-header">
-                        <h2>My Network</h2>
-                        <p>Connect with professionals and grow your network</p>
-                    </div>
+                
+
+
                     
-                    <div class="network-tabs">
-                        <button class="tab-btn active" onclick="showNetworkTab('connections')">My Connections</button>
-                        <button class="tab-btn" onclick="showNetworkTab('requests')">Connection Requests</button>
-                        <button class="tab-btn" onclick="showNetworkTab('suggestions')">People You May Know</button>
-                        <button class="tab-btn" onclick="showNetworkTab('search')">Search People</button>
-                    </div>
+
                     
-                    <!-- My Connections Tab -->
-                    <div id="connections-tab" class="network-tab active">
-                        <div class="connections-header">
-                            <h3>My Connections</h3>
-                            <span class="connection-count" id="connectionCount">0 connections</span>
-                        </div>
-                        <div class="connections-grid" id="connectionsGrid">
-                            <div class="loading-connections">
-                                <div class="spinner"></div>
-                                <p>Loading connections...</p>
-                            </div>
-                        </div>
-                    </div>
+
                     
-                    <!-- Connection Requests Tab -->
-                    <div id="requests-tab" class="network-tab">
-                        <div class="requests-header">
-                            <h3>Connection Requests</h3>
-                            <span class="request-count" id="requestCount">0 pending requests</span>
-                        </div>
-                        <div class="requests-list" id="requestsList">
-                            <div class="loading-requests">
-                                <div class="spinner"></div>
-                                <p>Loading requests...</p>
-                            </div>
-                        </div>
-                    </div>
+
                     
-                    <!-- People You May Know Tab -->
-                    <div id="suggestions-tab" class="network-tab">
-                        <div class="suggestions-header">
-                            <h3>People You May Know</h3>
-                            <p>Based on your profile and connections</p>
-                        </div>
-                        <div class="suggestions-grid" id="suggestionsGrid">
-                            <div class="loading-suggestions">
-                                <div class="spinner"></div>
-                                <p>Loading suggestions...</p>
-                            </div>
-                        </div>
-                    </div>
+
                     
-                    <!-- Search People Tab -->
-                    <div id="search-tab" class="network-tab">
-                        <div class="search-header">
-                            <h3>Search People</h3>
-                            <p>Find professionals to connect with</p>
-                        </div>
-                        <div class="search-container">
-                            <div class="search-input-group">
-                                <input type="text" id="peopleSearchInput" placeholder="Search by name, title, company, or skills..." class="search-input">
-                                <button onclick="searchPeople()" class="search-btn">
-                                    <i class="fas fa-search"></i>
-                                </button>
-                            </div>
-                            <div class="search-filters">
-                                <select id="locationFilter" class="filter-select">
-                                    <option value="">All Locations</option>
-                                    <option value="remote">Remote</option>
-                                    <option value="onsite">On-site</option>
-                                </select>
-                                <select id="industryFilter" class="filter-select">
-                                    <option value="">All Industries</option>
-                                    <option value="technology">Technology</option>
-                                    <option value="healthcare">Healthcare</option>
-                                    <option value="finance">Finance</option>
-                                    <option value="education">Education</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="search-results" id="searchResults">
-                            <p class="search-placeholder">Enter search terms to find people</p>
-                        </div>
-                    </div>
+
                 </div>
 
-                <!-- Jobs Section -->
-                <section id="jobs-section" class="content-section">
-                    <header class="jobs-section__header">
-                        <div class="jobs-section__title-wrapper">
-                            <h2 class="jobs-section__title">Job Opportunities</h2>
-                            <p class="jobs-section__subtitle">Find your next career move</p>
-                            <div class="jobs-section__divider"></div>
-                        </div>
-                        {% if user and user.is_hr_user() %}
-                        <div class="jobs-section__actions">
-                            <a href="/jobs/post" class="post-job-btn" aria-label="Post a new job">
-                                <i class="fas fa-plus" aria-hidden="true"></i>
-                                Post a Job
-                            </a>
-                        </div>
-                        {% endif %}
-                    </header>
-                    
-                    <!-- Search and Filters -->
-                    <div class="jobs-search">
-                        <h3 class="jobs-search__title">Search & Filter Jobs</h3>
-                        <form id="searchForm" class="jobs-search__form">
-                            <div class="jobs-search__row">
-                                <div class="jobs-search__field">
-                                    <label for="searchQuery" class="jobs-search__label">Search Jobs</label>
-                                    <input type="text" id="searchQuery" name="query" placeholder="Job title, company, or keywords" class="jobs-search__input">
-                                </div>
-                                
-                                <div class="jobs-search__field">
-                                    <label for="searchLocation" class="jobs-search__label">Location</label>
-                                    <input type="text" id="searchLocation" name="location" placeholder="City, state, or remote" class="jobs-search__input">
-                                </div>
-                                
-                                <div class="jobs-search__field">
-                                    <label for="searchJobType" class="jobs-search__label">Job Type</label>
-                                    <select id="searchJobType" name="job_type" class="jobs-search__select">
-                                        <option value="">All types</option>
-                                        <option value="full-time">Full-time</option>
-                                        <option value="part-time">Part-time</option>
-                                        <option value="contract">Contract</option>
-                                        <option value="internship">Internship</option>
-                                        <option value="freelance">Freelance</option>
-                                    </select>
-                                </div>
-                                
-                                <button type="submit" class="jobs-search__btn" aria-label="Search for jobs">
-                                    <i class="fas fa-search" aria-hidden="true"></i>
-                                    Search
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                    
-                    <!-- Jobs Grid -->
-                    <div class="jobs-listing">
-                        <div class="jobs-listing__header">
-                            <h3 class="jobs-listing__title">Available Positions</h3>
-                            <span class="jobs-listing__count">{{ jobs|length if jobs else 0 }} job{{ 's' if jobs and jobs|length != 1 else '' }} found</span>
-                        </div>
-                        
-                        <div id="jobsContainer" class="jobs-grid">
-                            <!-- Debug: Jobs count: {{ jobs|length if jobs else 'None' }} -->
-                            {% if jobs and jobs is iterable and jobs|length > 0 %}
-                                {% for job in jobs %}
-                                <article class="job-card" data-job-id="{{ job.id if job.id else '0' }}">
-                                    <header class="job-card__header">
-                                        <div class="job-card__logo">
-                                            <img src="/static/images/default-company-logo.png" 
-                                                 alt="{{ job.company if job.company else 'Company' }} logo" 
-                                                 loading="lazy"
-                                                 class="job-card__logo-img">
-                                        </div>
-                                        
-                                        <div class="job-card__info">
-                                            <h4 class="job-card__company">
-                                                <a href="#" class="job-card__company-link">
-                                                    {{ job.company if job.company else 'Company Name' }}
-                                                </a>
-                                            </h4>
-                                            <h3 class="job-card__title">{{ job.title if job.title else 'Job Title' }}</h3>
-                                            <div class="job-card__meta">
-                                                <span class="job-card__location">
-                                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                                    {{ job.location if job.location else 'Location' }}
-                                                </span>
-                                                <span class="job-card__posted">
-                                                    <i class="fas fa-clock" aria-hidden="true"></i>
-                                                    {% if job.posted_at and job.posted_at is defined %}
-                                                        Posted {{ job.posted_at.strftime('%b %d, %Y') }}
-                                                    {% else %}
-                                                        Recently
-                                                    {% endif %}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="job-card__actions">
-                                            <button class="bookmark-btn" 
-                                                    onclick="jobsManager.toggleBookmark({{ job.id if job.id else '0' }})" 
-                                                    data-job-id="{{ job.id if job.id else '0' }}"
-                                                    aria-label="Save job to bookmarks"
-                                                    title="Save job">
-                                                <i class="far fa-bookmark" aria-hidden="true"></i>
-                                            </button>
-                                            <a href="/jobs/{{ job.id if job.id else '0' }}/apply" 
-                                               class="apply-btn"
-                                               aria-label="Apply for {{ job.title if job.title else 'this position' }} position">
-                                                Apply
-                                            </a>
-                                        </div>
-                                    </header>
-                                    
-                                    {% if job.description %}
-                                    <div class="job-card__description">
-                                        <p>{{ job.description[:200] if job.description else 'No description available' }}{% if job.description and job.description|length > 200 %}...{% endif %}</p>
-                                    </div>
-                                    {% endif %}
-                                    
-                                    <div class="job-card__tags">
-                                        <span class="job-tag job-tag--type">{{ job.job_type|title if job.job_type else 'Full-time' }}</span>
-                                        {% if job.salary_range %}
-                                        <span class="job-tag job-tag--salary">{{ job.salary_range }}</span>
-                                        {% endif %}
-                                    </div>
-                                </article>
-                                {% endfor %}
-                            {% else %}
-                                <div class="no-jobs">
-                                    <div class="no-jobs__icon">💼</div>
-                                    <h3 class="no-jobs__title">No jobs available yet</h3>
-                                    <p class="no-jobs__text">Be the first to post a job opportunity and start building your team!</p>
-                                    {% if user and user.is_hr_user() %}
-                                    <a href="/jobs/post" class="post-job-btn">
-                                        <i class="fas fa-plus" aria-hidden="true"></i>
-                                        Post a Job
-                                    </a>
-                                    {% endif %}
-                                </div>
-                            {% endif %}
-                        </div>
-                        
-                        <!-- View All Jobs Button -->
-                        <div class="jobs-listing__footer">
-                            <a href="/jobs" class="view-all-btn" aria-label="View all available jobs">
-                                <i class="fas fa-list" aria-hidden="true"></i>
-                                View All Jobs
-                            </a>
-                        </div>
-                    </div>
-                </section>
+
 
                 <!-- Messages Section removed -->
                 <div id="messages-section" class="content-section" style="display:none;">
@@ -3880,6 +4065,148 @@
         </div>
     </div>
 
+    <!-- Create Post Modal -->
+    <div id="createPostModal" class="modal-overlay" style="display: none;">
+    
+    <!-- Job Posting Modal -->
+    <div id="jobPostingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content job-posting-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-briefcase"></i> Post New Job</h3>
+                <button class="modal-close" onclick="closeJobPostingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="jobPostingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle" class="required">Job Title</label>
+                            <input type="text" id="jobTitle" name="title" required placeholder="e.g., Senior Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobCompany">Company</label>
+                            <input type="text" id="jobCompany" name="company" value="{{ user.company or 'Company' }}" placeholder="Company name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobLocation">Location</label>
+                            <input type="text" id="jobLocation" name="location" value="{{ user.location or 'Location' }}" placeholder="e.g., San Francisco, CA or Remote">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobType">Job Type</label>
+                            <select id="jobType" name="job_type">
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="contract">Contract</option>
+                                <option value="internship">Internship</option>
+                                <option value="freelance">Freelance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobSalary">Salary Range</label>
+                        <input type="text" id="jobSalary" name="salary_range" placeholder="e.g., $80k - $120k or $25/hour">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description</label>
+                        <textarea id="jobDescription" name="description" rows="4" placeholder="Describe the role, responsibilities, and what you're looking for..." maxlength="1000" oninput="updateJobCharCount('jobDescription', 'jobDescriptionCount')"></textarea>
+                        <div class="char-counter">
+                            <span id="jobDescriptionCount">0</span>/1000 characters
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobRequirements">Requirements</label>
+                        <textarea id="jobRequirements" name="requirements" rows="3" placeholder="List the skills, experience, and qualifications required..." maxlength="800" oninput="updateJobCharCount('jobRequirements', 'jobRequirementsCount')"></textarea>
+                        <div class="char-counter">
+                            <span id="jobRequirementsCount">0</span>/800 characters
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jobBenefits">Benefits & Perks</label>
+                        <textarea id="jobBenefits" name="benefits" rows="3" placeholder="Describe the benefits, perks, and why someone should work here..." maxlength="600" oninput="updateJobCharCount('jobBenefits', 'jobBenefitsCount')"></textarea>
+                        <div class="char-counter">
+                            <span id="jobBenefitsCount">0</span>/600 characters
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeJobPostingModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitJobPost()">
+                    <i class="fas fa-paper-plane"></i> Post Job
+                </button>
+            </div>
+        </div>
+    </div>
+        <div class="modal-content create-post-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Create a New Post</h3>
+                <button class="modal-close" onclick="closeCreatePostModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createPostForm">
+                    <div class="form-group">
+                        <label for="postContent">What's on your mind?</label>
+                        <textarea id="postContent" name="content" rows="4" placeholder="Share your thoughts, achievements, or insights with your network..." maxlength="500" required oninput="updatePostCharCount()"></textarea>
+                        <div class="char-counter">
+                            <span id="postCharCount">0</span>/500 characters
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postImage">Add Image (Optional)</label>
+                        <input type="file" id="postImage" name="image" accept="image/*" onchange="handlePostImageUpload(event)">
+                        <small class="form-hint">Max size: 5MB. Supported formats: JPG, PNG, GIF</small>
+                    </div>
+                    
+                    <div id="postImagePreviewContainer" class="image-preview-container" style="display: none;">
+                        <img id="postImagePreview" src="" alt="Image preview">
+                        <div class="image-preview-info">
+                            <span id="postImageInfo"></span>
+                        </div>
+                        <button type="button" class="remove-image-btn" onclick="removePostImagePreview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postType">Post Type</label>
+                        <select id="postType" name="post_type">
+                            <option value="general">General Post</option>
+                            <option value="job">Job Update</option>
+                            <option value="event">Event</option>
+                            <option value="announcement">Announcement</option>
+                            <option value="achievement">Achievement</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postVisibility">Post Visibility</label>
+                        <select id="postVisibility" name="is_public">
+                            <option value="true">Public - Everyone can see</option>
+                            <option value="false">Connections Only</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCreatePostModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitPost()">
+                    <i class="fas fa-paper-plane"></i> Post
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Pass analytics data to frontend -->
     <script>
         window.analyticsData = {{ analytics | tojson | safe }};
@@ -3887,7 +4214,7 @@
     
     <!-- Custom JavaScript -->
     <script src="/static/js/home.js"></script>
-    <script src="/static/js/jobs.js"></script>
+    
     <script src="/static/js/modern-profile.js"></script>
     
     <!-- Ensure navigation is visible on page load -->
@@ -3902,6 +4229,9 @@
                 leftNav.style.zIndex = '9999';
                 console.log('Navigation visibility enforced on page load');
             }
+            
+            // Restore applied state from localStorage
+            setTimeout(restoreAppliedState, 100);
         });
         
         // Also check after window loads
@@ -4065,8 +4395,13 @@
         });
     </script>
     
-    <!-- Profile Picture Upload Scripts -->
-    <script src="/static/js/profile-picture-upload.js"></script>
+            <!-- Profile Picture Upload Scripts -->
+        <script src="/static/js/profile-picture-upload.js"></script>
+        
+        <!-- STANDALONE APPLY BUTTON FUNCTIONALITY -->
+        <script src="/static/js/apply-button.js"></script>
+        
+
 
     <!-- Charts: Mock Interview, Resume Tester, Average -->
     <section id="performance-charts" class="content-section" style="margin-top: 24px;">
@@ -4176,7 +4511,6 @@
         })();
     </script>
     
-    <!-- Network Management Scripts -->
     <script>
         // Load network data when page loads
         document.addEventListener('DOMContentLoaded', function() {
@@ -4489,78 +4823,13 @@
         });
     </script>
     
-    <!-- Jobs Management Scripts -->
+
     <script>
-        // Jobs Manager Object
-        const jobsManager = {
-            // Toggle bookmark for a job
-            toggleBookmark: function(jobId) {
-                const bookmarkBtn = document.querySelector(`[data-job-id="${jobId}"]`);
-                if (!bookmarkBtn) return;
-                
-                const icon = bookmarkBtn.querySelector('i');
-                if (icon.classList.contains('far')) {
-                    // Add to bookmarks
-                    icon.classList.remove('far');
-                    icon.classList.add('fas');
-                    bookmarkBtn.title = 'Remove from bookmarks';
-                    this.addToBookmarks(jobId);
-                } else {
-                    // Remove from bookmarks
-                    icon.classList.remove('fas');
-                    icon.classList.add('far');
-                    bookmarkBtn.title = 'Save job';
-                    this.removeFromBookmarks(jobId);
-                }
-            },
-            
-            // Add job to bookmarks
-            addToBookmarks: async function(jobId) {
-                try {
-                    const response = await fetch('/api/jobs/bookmark', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ job_id: jobId })
-                    });
-                    
-                    if (response.ok) {
-                        showNotification('Job saved to bookmarks!', 'success');
-                    } else {
-                        showNotification('Failed to save job', 'error');
-                    }
-                } catch (error) {
-                    console.error('Error saving job:', error);
-                    showNotification('Error saving job', 'error');
-                }
-            },
-            
-            // Remove job from bookmarks
-            removeFromBookmarks: async function(jobId) {
-                try {
-                    const response = await fetch(`/api/jobs/bookmark/${jobId}`, {
-                        method: 'DELETE'
-                    });
-                    
-                    if (response.ok) {
-                        showNotification('Job removed from bookmarks!', 'success');
-                    } else {
-                        showNotification('Failed to remove job', 'error');
-                    }
-                } catch (error) {
-                    console.error('Error removing job:', error);
-                    showNotification('Error removing job', 'error');
-                }
-            }
-        };
+
         
-        // Jobs Search and Filter Functionality
+
         document.addEventListener('DOMContentLoaded', function() {
-            const searchForm = document.getElementById('searchForm');
-            const searchQuery = document.getElementById('searchQuery');
-            const searchLocation = document.getElementById('searchLocation');
-            const searchJobType = document.getElementById('searchJobType');
+
             
             if (searchForm) {
                 searchForm.addEventListener('submit', function(e) {
@@ -4589,159 +4858,13 @@
             }
         });
         
-        // Perform job search
-        async function performJobSearch() {
-            const query = document.getElementById('searchQuery')?.value || '';
-            const location = document.getElementById('searchLocation')?.value || '';
-            const jobType = document.getElementById('searchJobType')?.value || '';
-            
-            try {
-                const params = new URLSearchParams();
-                if (query) params.append('q', query);
-                if (location) params.append('location', location);
-                if (jobType) params.append('job_type', jobType);
-                
-                const response = await fetch(`/api/jobs/search?${params.toString()}`);
-                if (response.ok) {
-                    const data = await response.json();
-                    updateJobsDisplay(data.jobs || []);
-                } else {
-                    console.error('Search failed:', response.status);
-                }
-            } catch (error) {
-                console.error('Search error:', error);
-            }
-        }
+
         
-        // Update jobs display
-        function updateJobsDisplay(jobs) {
-            const container = document.getElementById('jobsContainer');
-            const countElement = document.querySelector('.jobs-listing__count');
-            
-            if (!container) return;
-            
-            if (jobs.length === 0) {
-                container.innerHTML = `
-                    <div class="no-jobs">
-                        <div class="no-jobs__icon">💼</div>
-                        <h3 class="no-jobs__title">No jobs found</h3>
-                        <p class="no-jobs__text">Try adjusting your search criteria</p>
-                    </div>
-                `;
-                if (countElement) countElement.textContent = '0 jobs found';
-                return;
-            }
-            
-            container.innerHTML = jobs.map(job => `
-                <article class="job-card" data-job-id="${job.id || '0'}">
-                    <header class="job-card__header">
-                        <div class="job-card__logo">
-                            <img src="/static/images/default-company-logo.png" 
-                                 alt="${job.company || 'Company'} logo" 
-                                 loading="lazy"
-                                 class="job-card__logo-img">
-                        </div>
-                        
-                        <div class="job-card__info">
-                            <h4 class="job-card__company">
-                                <a href="#" class="job-card__company-link">
-                                    ${job.company || 'Company Name'}
-                                </a>
-                            </h4>
-                            <h3 class="job-card__title">${job.title || 'Job Title'}</h3>
-                            <div class="job-card__meta">
-                                <span class="job-card__location">
-                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                    ${job.location || 'Location'}
-                                </span>
-                                <span class="job-card__posted">
-                                    <i class="fas fa-clock" aria-hidden="true"></i>
-                                    ${job.posted_at ? new Date(job.posted_at).toLocaleDateString('en-US', { 
-                                        month: 'short', 
-                                        day: 'numeric', 
-                                        year: 'numeric' 
-                                    }) : 'Recently'}
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <div class="job-card__actions">
-                            <button class="bookmark-btn" 
-                                    onclick="jobsManager.toggleBookmark(${job.id || '0'})" 
-                                    data-job-id="${job.id || '0'}"
-                                    aria-label="Save job to bookmarks"
-                                    title="Save job">
-                                <i class="far fa-bookmark" aria-hidden="true"></i>
-                            </button>
-                            <a href="/jobs/${job.id || '0'}/apply" 
-                               class="apply-btn"
-                               aria-label="Apply for ${job.title || 'this position'} position">
-                                Apply
-                            </a>
-                        </div>
-                    </header>
-                    
-                    ${job.description ? `
-                    <div class="job-card__description">
-                        <p>${job.description.length > 200 ? job.description.substring(0, 200) + '...' : job.description}</p>
-                    </div>
-                    ` : ''}
-                    
-                    <div class="job-card__tags">
-                        <span class="job-tag job-tag--type">${(job.job_type || 'Full-time').replace(/\b\w/g, l => l.toUpperCase())}</span>
-                        ${job.salary_range ? `<span class="job-tag job-tag--salary">${job.salary_range}</span>` : ''}
-                    </div>
-                </article>
-            `).join('');
-            
-            if (countElement) {
-                countElement.textContent = `${jobs.length} job${jobs.length !== 1 ? 's' : ''} found`;
-            }
-        }
+
         
-        // Debounce function for search
-        function debounce(func, wait) {
-            let timeout;
-            return function executedFunction(...args) {
-                const later = () => {
-                    clearTimeout(timeout);
-                    func(...args);
-                };
-                clearTimeout(timeout);
-                timeout = setTimeout(later, wait);
-            };
-        }
+
         
-        // Show notification function (if not already defined)
-        function showNotification(message, type = 'info') {
-            // Check if notification function exists
-            if (typeof window.showNotification === 'function') {
-                window.showNotification(message, type);
-            } else {
-                // Fallback notification
-                const notification = document.createElement('div');
-                notification.className = `notification notification--${type}`;
-                notification.textContent = message;
-                notification.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
-                    padding: 12px 20px;
-                    border-radius: 6px;
-                    color: white;
-                    font-weight: 500;
-                    z-index: 1000;
-                    background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
-                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                `;
-                
-                document.body.appendChild(notification);
-                
-                setTimeout(() => {
-                    notification.remove();
-                }, 3000);
-            }
-        }
+
     </script>
     
     <script>
@@ -4931,58 +5054,7 @@
             }
         }
         
-        // Network tab functions
-        function showNetworkTab(tabName) {
-            // Hide all tabs
-            const tabs = document.querySelectorAll('.network-tab');
-            tabs.forEach(tab => tab.classList.remove('active'));
-            
-            // Remove active class from all tab buttons
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-            
-            // Show selected tab
-            const selectedTab = document.getElementById(tabName + '-tab');
-            if (selectedTab) {
-                selectedTab.classList.add('active');
-            }
-            
-            // Add active class to clicked button
-            const clickedButton = event.target;
-            clickedButton.classList.add('active');
-        }
-        
-        // Search people function
-        function searchPeople() {
-            const searchInput = document.getElementById('peopleSearchInput');
-            const searchTerm = searchInput.value.trim();
-            
-            if (!searchTerm) {
-                showNotification('Please enter a search term', 'info');
-                return;
-            }
-            
-            // Implement people search functionality
-            showNotification('Searching for people...', 'info');
-            
-            // This would typically make an API call to search for people
-            // For now, just show a placeholder message
-            const searchResults = document.getElementById('searchResults');
-            if (searchResults) {
-                searchResults.innerHTML = `
-                    <div class="search-result-item">
-                        <p>Search results for: "${searchTerm}"</p>
-                        <p class="search-placeholder">People search functionality coming soon!</p>
-                    </div>
-                `;
-            }
-        }
-        
-        // Connection request function
-        function sendConnectionRequest(userId) {
-            // Implement connection request functionality
-            showNotification('Connection request sent!', 'success');
-        }
+
         
         // Test functions for debugging
         function testJavaScript() {
@@ -5154,6 +5226,844 @@
                 input.value = '';
             }
         }
+        
+        // Jobs functionality
+        function searchJobs() {
+            const query = document.getElementById('jobSearchQuery').value.toLowerCase();
+            const location = document.getElementById('jobLocation').value.toLowerCase();
+            const jobType = document.getElementById('jobType').value.toLowerCase();
+            
+            const jobCards = document.querySelectorAll('.job-card');
+            let visibleJobs = 0;
+            
+            jobCards.forEach(card => {
+                const company = card.querySelector('.job-card__company').textContent.toLowerCase();
+                const title = card.querySelector('.job-card__title').textContent.toLowerCase();
+                const jobLocation = card.querySelector('.job-card__meta span:first-child').textContent.toLowerCase();
+                const type = card.querySelector('.job-card__meta span:last-child').textContent.toLowerCase();
+                
+                let shouldShow = true;
+                
+                // Filter by search query
+                if (query && !company.includes(query) && !title.includes(query)) {
+                    shouldShow = false;
+                }
+                
+                // Filter by location
+                if (location && !jobLocation.includes(location)) {
+                    shouldShow = false;
+                }
+                
+                // Filter by job type
+                if (jobType && !type.includes(jobType)) {
+                    shouldShow = false;
+                }
+                
+                if (shouldShow) {
+                    card.style.display = 'block';
+                    visibleJobs++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update jobs count
+            const jobsCount = document.getElementById('jobsCount');
+            if (jobsCount) {
+                jobsCount.textContent = `${visibleJobs} job${visibleJobs !== 1 ? 's' : ''} found`;
+            }
+            
+            // Show notification
+            if (visibleJobs === 0) {
+                showNotification('No jobs match your search criteria', 'info');
+            } else {
+                showNotification(`Found ${visibleJobs} matching job${visibleJobs !== 1 ? 's' : ''}`, 'success');
+            }
+        }
+        
+        // Clear job search filters
+        function clearJobFilters() {
+            document.getElementById('jobSearchQuery').value = '';
+            document.getElementById('jobLocation').value = '';
+            document.getElementById('jobType').value = '';
+            
+            // Show all jobs
+            const jobCards = document.querySelectorAll('.job-card');
+            jobCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // Update jobs count
+            const jobsCount = document.getElementById('jobsCount');
+            if (jobsCount) {
+                jobsCount.textContent = `${jobCards.length} jobs found`;
+            }
+            
+            showNotification('Search filters cleared', 'info');
+        }
+        
+        // Initialize jobs section when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners for real-time search
+            const searchInput = document.getElementById('jobSearchQuery');
+            const locationInput = document.getElementById('jobLocation');
+            const typeSelect = document.getElementById('jobType');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', debounce(searchJobs, 300));
+            }
+            
+            if (locationInput) {
+                locationInput.addEventListener('input', debounce(searchJobs, 300));
+            }
+            
+            if (typeSelect) {
+                typeSelect.addEventListener('change', searchJobs);
+            }
+        });
+        
+        // Debounce function for search
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+
+        
+        // APPLY BUTTON FUNCTIONALITY - NOW HANDLED BY STANDALONE JAVASCRIPT FILE
+        // The applyForJob function is now provided by static/js/apply-button.js
+        // This ensures complete separation and no conflicts with template code
+        
+
+        
+
+        
+        // Function to update job application button after successful application
+        function updateJobButtonToApplied(jobId) {
+            const jobCard = document.querySelector(`[data-job-id="${jobId}"]`);
+            if (jobCard) {
+                const actionsDiv = jobCard.querySelector('.job-card__actions');
+                const applyBtn = actionsDiv.querySelector('.apply-job-btn');
+                
+                if (applyBtn) {
+                    const appliedBtn = document.createElement('button');
+                    appliedBtn.className = 'applied-job-btn';
+                    appliedBtn.disabled = true;
+                    appliedBtn.innerHTML = '<i class="fas fa-check-circle"></i> Applied';
+                    
+                    applyBtn.replaceWith(appliedBtn);
+                }
+            }
+        }
+        
+        // Function to restore applied state from localStorage
+        function restoreAppliedState() {
+            const appliedJobs = JSON.parse(localStorage.getItem('appliedJobs') || '[]');
+            appliedJobs.forEach(jobId => {
+                const jobCard = document.querySelector(`[data-job-id="${jobId}"]`);
+                if (jobCard) {
+                    const actionsDiv = jobCard.querySelector('.job-card__actions');
+                    const applyBtn = actionsDiv.querySelector('.apply-job-btn');
+
+                    if (applyBtn) {
+                        const appliedBtn = document.createElement('button');
+                        appliedBtn.className = 'applied-job-btn';
+                        appliedBtn.disabled = true;
+                        appliedBtn.innerHTML = '<i class="fas fa-check-circle"></i> Applied';
+
+                        applyBtn.replaceWith(appliedBtn);
+                    }
+                }
+            });
+        }
+
+        // Debug: Check if function is defined on page load
+        // APPLY BUTTON DEBUGGING - NOW HANDLED BY STANDALONE JAVASCRIPT
+        // The ApplyButtonManager will handle all debugging and initialization
+        
+        // Edit HR Job Function
+        function editHRJob(jobId) {
+            // TODO: Implement job editing functionality
+            // This would typically involve:
+            // 1. Opening an edit form with current job data
+            // 2. Allowing HR users to modify job details
+            // 3. Submitting updates to the backend
+            showNotification(`Edit functionality for job ${jobId} will be implemented soon!`, 'info');
+            console.log(`Editing job: ${jobId}`);
+        }
+        
+        // Post Action Functions
+        function likePost(postId) {
+            showNotification(`Like functionality for post ${postId} will be implemented soon!`, 'info');
+            console.log(`Liking post: ${postId}`);
+        }
+        
+        function commentOnPost(postId) {
+            showNotification(`Comment functionality for post ${postId} will be implemented soon!`, 'info');
+            console.log(`Commenting on post: ${postId}`);
+        }
+        
+        function sharePost(postId) {
+            showNotification(`Share functionality for post ${postId} will be implemented soon!`, 'info');
+            console.log(`Sharing post: ${postId}`);
+        }
+    </script>
+    
+    <!-- Network Management Scripts -->
+    <script>
+        // Load network data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNetworkData();
+        });
+        
+        // Load all network-related data
+        async function loadNetworkData() {
+            await Promise.all([
+                loadConnectionRequests(),
+                loadSentRequests(),
+                loadCurrentConnections()
+            ]);
+        }
+        
+        // Load incoming connection requests
+        async function loadConnectionRequests() {
+            try {
+                const response = await fetch('/api/connections/requests');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayConnectionRequests(data.requests || []);
+                } else {
+                    displayConnectionRequests([]);
+                }
+            } catch (error) {
+                console.error('Error loading connection requests:', error);
+                displayConnectionRequests([]);
+            }
+        }
+        
+        // Load sent connection requests
+        async function loadSentRequests() {
+            try {
+                const response = await fetch('/api/connections/sent');
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySentRequests(data.requests || []);
+                } else {
+                    displaySentRequests([]);
+                }
+            } catch (error) {
+                console.error('Error loading sent requests:', error);
+                displaySentRequests([]);
+            }
+        }
+        
+        // Load current connections
+        async function loadCurrentConnections() {
+            try {
+                const response = await fetch('/api/connections/current');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayCurrentConnections(data.connections || []);
+                } else {
+                    displayCurrentConnections([]);
+                }
+            } catch (error) {
+                console.error('Error loading current connections:', error);
+                displayCurrentConnections([]);
+            }
+        }
+        
+        // Display connection requests
+        function displayConnectionRequests(requests) {
+            const container = document.getElementById('connectionRequests');
+            if (requests.length === 0) {
+                container.innerHTML = '<p class="no-connections">No pending connection requests</p>';
+                return;
+            }
+            
+            container.innerHTML = requests.map(request => `
+                <div class="connection-item">
+                    <div class="connection-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="connection-info">
+                        <div class="connection-name">${request.sender_name || 'Unknown User'}</div>
+                        <div class="connection-title">${request.sender_title || 'Professional'}</div>
+                    </div>
+                    <div class="connection-actions">
+                        <button class="btn-accept" onclick="acceptConnection(${request.id})">
+                            <i class="fas fa-check"></i> Accept
+                        </button>
+                        <button class="btn-decline" onclick="declineConnection(${request.id})">
+                            <i class="fas fa-times"></i> Decline
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Display sent requests
+        function displaySentRequests(requests) {
+            const container = document.getElementById('sentRequests');
+            if (requests.length === 0) {
+                container.innerHTML = '<p class="no-connections">No sent connection requests</p>';
+                return;
+            }
+            
+            container.innerHTML = requests.map(request => `
+                <div class="connection-item">
+                    <div class="connection-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="connection-info">
+                        <div class="connection-name">${request.receiver_name || 'Unknown User'}</div>
+                        <div class="connection-title">${request.receiver_title || 'Professional'}</div>
+                    </div>
+                    <div class="connection-actions">
+                        <button class="btn-cancel" onclick="cancelConnection(${request.id})">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Display current connections
+        function displayCurrentConnections(connections) {
+            const container = document.getElementById('currentConnections');
+            if (connections.length === 0) {
+                container.innerHTML = '<p class="no-connections">No current connections</p>';
+                return;
+            }
+            
+            container.innerHTML = connections.map(connection => `
+                <div class="connection-item">
+                    <div class="connection-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="connection-info">
+                        <div class="connection-name">${connection.name || 'Unknown User'}</div>
+                        <div class="connection-title">${connection.title || 'Professional'}</div>
+                    </div>
+                    <div class="connection-actions">
+                        <button class="btn-remove" onclick="removeConnection(${connection.id})">
+                            <i class="fas fa-user-minus"></i> Remove
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Accept connection request
+        async function acceptConnection(requestId) {
+            try {
+                const response = await fetch(`/api/connections/accept/${requestId}`, {
+                    method: 'POST'
+                });
+                if (response.ok) {
+                    showNotification('Connection accepted successfully!', 'success');
+                    loadNetworkData(); // Reload all data
+                } else {
+                    showNotification('Failed to accept connection', 'error');
+                }
+            } catch (error) {
+                console.error('Error accepting connection:', error);
+                showNotification('Error accepting connection', 'error');
+            }
+        }
+        
+        // Decline connection request
+        async function declineConnection(requestId) {
+            try {
+                const response = await fetch(`/api/connections/decline/${requestId}`, {
+                    method: 'POST'
+                });
+                if (response.ok) {
+                    showNotification('Connection declined', 'info');
+                    loadNetworkData(); // Reload all data
+                } else {
+                    showNotification('Failed to decline connection', 'error');
+                }
+            } catch (error) {
+                console.error('Error declining connection:', error);
+                showNotification('Error declining connection', 'error');
+            }
+        }
+        
+        // Cancel sent connection request
+        async function cancelConnection(requestId) {
+            try {
+                const response = await fetch(`/api/connections/cancel/${requestId}`, {
+                    method: 'POST'
+                });
+                if (response.ok) {
+                    showNotification('Connection request cancelled', 'info');
+                    loadNetworkData(); // Reload all data
+                } else {
+                    showNotification('Failed to cancel request', 'error');
+                }
+            } catch (error) {
+                console.error('Error cancelling connection:', error);
+                showNotification('Error cancelling request', 'error');
+            }
+        }
+        
+        // Remove current connection
+        async function removeConnection(connectionId) {
+            if (!confirm('Are you sure you want to remove this connection?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/connections/remove/${connectionId}`, {
+                    method: 'DELETE'
+                });
+                if (response.ok) {
+                    showNotification('Connection removed successfully', 'success');
+                    loadNetworkData(); // Reload all data
+                } else {
+                    showNotification('Failed to remove connection', 'error');
+                }
+            } catch (error) {
+                console.error('Error removing connection:', error);
+                showNotification('Error removing connection', 'error');
+            }
+        }
+        
+        // Search users for connection requests
+        async function searchUsers(query) {
+            if (query.length < 2) {
+                document.getElementById('searchResults').innerHTML = '';
+                document.getElementById('searchResults').classList.remove('show');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/connections/search?q=${encodeURIComponent(query)}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    displaySearchResults(data.users || []);
+                } else {
+                    displaySearchResults([]);
+                }
+            } catch (error) {
+                console.error('Error searching users:', error);
+                displaySearchResults([]);
+            }
+        }
+        
+        // Display search results
+        function displaySearchResults(users) {
+            const container = document.getElementById('searchResults');
+            
+            if (users.length === 0) {
+                container.innerHTML = '<div class="search-result-item"><p>No users found</p></div>';
+                container.classList.add('show');
+                return;
+            }
+            
+            container.innerHTML = users.map(user => `
+                <div class="search-result-item">
+                    <div class="search-result-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="search-result-info">
+                        <div class="search-result-name">${user.full_name || user.username || 'Unknown User'}</div>
+                        <div class="search-result-title">${user.title || 'Professional'}</div>
+                    </div>
+                    <div class="search-result-actions">
+                        <button class="btn-connect" onclick="sendConnectionRequest(${user.id})">
+                            <i class="fas fa-plus"></i> Connect
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.classList.add('show');
+        }
+        
+        // Send connection request
+        async function sendConnectionRequest(userId) {
+            try {
+                const response = await fetch('/api/connections/send', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ receiver_id: userId })
+                });
+                
+                if (response.ok) {
+                    showNotification('Connection request sent successfully!', 'success');
+                    // Clear search results
+                    document.getElementById('searchResults').innerHTML = '';
+                    document.getElementById('searchResults').classList.remove('show');
+                    document.getElementById('searchUser').value = '';
+                    // Reload network data to show the sent request
+                    loadNetworkData();
+                } else {
+                    const errorData = await response.json();
+                    showNotification(errorData.detail || 'Failed to send connection request', 'error');
+                }
+            } catch (error) {
+                console.error('Error sending connection request:', error);
+                showNotification('Error sending connection request', 'error');
+            }
+        }
+        
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchResults = document.getElementById('searchResults');
+            const searchInput = document.getElementById('searchUser');
+            
+            if (!searchResults.contains(event.target) && !searchInput.contains(event.target)) {
+                searchResults.classList.remove('show');
+            }
+        });
+        
+        // Job Recommendation Functions
+
+        
+
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        // Create Post Functions
+        function showCreatePostModal() {
+            const modal = document.getElementById('createPostModal');
+            const contentField = document.getElementById('postContent');
+            
+            if (modal) {
+                modal.style.display = 'flex';
+                if (contentField) {
+                    // Clear any previous content and ensure field is ready
+                    contentField.value = '';
+                    contentField.focus();
+                    updatePostCharCount();
+                    
+                    // Add a placeholder text to guide the user
+                    contentField.placeholder = 'Share your thoughts, achievements, or insights with your network...';
+                }
+            }
+        }
+        
+        function closeCreatePostModal() {
+            const modal = document.getElementById('createPostModal');
+            const form = document.getElementById('createPostForm');
+            
+            if (modal) modal.style.display = 'none';
+            if (form) form.reset();
+            if (document.getElementById('postImagePreviewContainer')) {
+                document.getElementById('postImagePreviewContainer').style.display = 'none';
+            }
+            if (document.getElementById('postCharCount')) {
+                document.getElementById('postCharCount').textContent = '0';
+            }
+        }
+        
+        function updatePostCharCount() {
+            const textarea = document.getElementById('postContent');
+            const charCount = textarea.value.length;
+            const charCounter = document.getElementById('postCharCount');
+            
+            if (charCounter) {
+                charCounter.textContent = charCount;
+                
+                // Change color based on usage
+                if (charCount > 450) {
+                    charCounter.style.color = '#dc3545';
+                } else if (charCount > 350) {
+                    charCounter.style.color = '#ffc107';
+                } else {
+                    charCounter.style.color = '#666';
+                }
+            }
+        }
+        
+        function handlePostImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    showNotification('Image size must be less than 5MB', 'error');
+                    event.target.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('postImagePreview');
+                    const container = document.getElementById('postImagePreviewContainer');
+                    const info = document.getElementById('postImageInfo');
+                    
+                    if (preview && container && info) {
+                        preview.src = e.target.result;
+                        info.textContent = `File: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                        container.style.display = 'block';
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removePostImagePreview() {
+            const container = document.getElementById('postImagePreviewContainer');
+            const input = document.getElementById('postImage');
+            if (container && input) {
+                container.style.display = 'none';
+                input.value = '';
+            }
+        }
+        
+        async function submitPost() {
+            const form = document.getElementById('createPostForm');
+            const contentField = document.getElementById('postContent');
+            
+            // Check if content field exists and has value
+            if (!contentField) {
+                showNotification('Post content field not found. Please refresh the page.', 'error');
+                return;
+            }
+            
+            const content = contentField.value;
+            
+            if (!content || content.trim().length === 0) {
+                showNotification('Please type some content in the post field before submitting.', 'error');
+                contentField.focus();
+                return;
+            }
+            
+            // Create FormData manually to ensure proper data
+            const formData = new FormData();
+            formData.append('content', content.trim());
+            formData.append('post_type', document.getElementById('postType').value);
+            formData.append('is_public', document.getElementById('postVisibility').value);
+            
+            // Add image if selected
+            const imageFile = document.getElementById('postImage').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+            
+            // Show loading state
+            const postBtn = document.querySelector('.create-post-modal .btn-primary');
+            const originalText = postBtn.innerHTML;
+            postBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+            postBtn.disabled = true;
+            
+            try {
+                // Submit post
+                const response = await fetch('/social/posts/create', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                // Check if response is JSON
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        showNotification('Post created successfully!', 'success');
+                        closeCreatePostModal();
+                        // Refresh posts feed
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showNotification(data.message || 'Failed to create post', 'error');
+                    }
+                } else {
+                    // Response is not JSON, might be an error
+                    const textResponse = await response.text();
+                    
+                    // Handle rate limit errors gracefully
+                    if (!handleRateLimitResponse(response, textResponse)) {
+                        showNotification(`Server response: ${textResponse}`, 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Error creating post:', error);
+                
+                // Check if it's a rate limit error
+                if (error.message && error.message.includes('Rate limit exceeded')) {
+                    showNotification('Too many requests. Please wait a moment and try again.', 'warning');
+                } else if (error.message && error.message.includes('429')) {
+                    showNotification('Rate limit exceeded. Please wait and try again.', 'warning');
+                } else {
+                    showNotification('Error creating post. Please try again.', 'error');
+                }
+            } finally {
+                // Reset button state
+                postBtn.innerHTML = originalText;
+                postBtn.disabled = false;
+            }
+        }
+        
+
+        
+
+        
+
+        
+        // Job Posting Modal Functions
+        function showJobPostingModal() {
+            const modal = document.getElementById('jobPostingModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                // Focus on first input
+                const firstInput = document.getElementById('jobTitle');
+                if (firstInput) firstInput.focus();
+            }
+        }
+        
+        function closeJobPostingModal() {
+            const modal = document.getElementById('jobPostingModal');
+            const form = document.getElementById('jobPostingForm');
+            if (modal) modal.style.display = 'none';
+            if (form) form.reset();
+        }
+        
+        // Character counter for job posting form
+        function updateJobCharCount(textareaId, counterId) {
+            const textarea = document.getElementById(textareaId);
+            const counter = document.getElementById(counterId);
+            
+            if (textarea && counter) {
+                const charCount = textarea.value.length;
+                const maxLength = parseInt(textarea.getAttribute('maxlength'));
+                counter.textContent = charCount;
+                
+                // Change color based on usage
+                if (charCount > maxLength * 0.9) {
+                    counter.style.color = '#dc3545';
+                } else if (charCount > maxLength * 0.7) {
+                    counter.style.color = '#ffc107';
+                } else {
+                    counter.style.color = '#666';
+                }
+            }
+        }
+        
+        async function submitJobPost() {
+            const form = document.getElementById('jobPostingForm');
+            const formData = new FormData(form);
+            
+            // Validate required fields
+            const title = formData.get('title');
+            if (!title || title.trim().length === 0) {
+                showNotification('Job title is required', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.job-posting-modal .btn-primary');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/hr/jobs/post', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showNotification('Job posted successfully!', 'success');
+                    closeJobPostingModal();
+                    // Refresh the page to show the new job
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                } else {
+                    showNotification(data.detail || 'Failed to post job', 'error');
+                }
+            } catch (error) {
+                console.error('Error posting job:', error);
+                showNotification('Error posting job. Please try again.', 'error');
+            } finally {
+                // Reset button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        // Rate limit handling utility
+        function handleRateLimitResponse(response, responseText) {
+            if (responseText.includes('Rate limit exceeded')) {
+                try {
+                    const data = JSON.parse(responseText);
+                    const retryAfter = data.retry_after || 60;
+                    const currentRequests = data.current_requests || 0;
+                    const limit = data.limit || 1000;
+                    
+                    showNotification(
+                        `Rate limit exceeded (${currentRequests}/${limit} requests). Please wait ${retryAfter} seconds and try again.`, 
+                        'warning'
+                    );
+                    
+                    // Disable the post button temporarily
+                    const postBtn = document.querySelector('.create-post-modal .btn-primary');
+                    if (postBtn) {
+                        postBtn.disabled = true;
+                        postBtn.innerHTML = `<i class="fas fa-clock"></i> Wait ${retryAfter}s`;
+                        
+                        // Re-enable after retry time
+                        setTimeout(() => {
+                            postBtn.disabled = false;
+                            postBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Post';
+                        }, retryAfter * 1000);
+                    }
+                } catch (e) {
+                    showNotification('Too many requests. Please wait a moment and try again.', 'warning');
+                }
+                return true; // Indicates rate limit was handled
+            }
+            return false; // Not a rate limit error
+        }
+        
+        // Add event listener for character count
+        document.addEventListener('DOMContentLoaded', function() {
+            const postContent = document.getElementById('postContent');
+            if (postContent) {
+                postContent.addEventListener('input', updatePostCharCount);
+            }
+            
+            // Add keyboard shortcuts for modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    // Close any open modal
+                    const postModal = document.getElementById('createPostModal');
+                    const jobModal = document.getElementById('jobPostingModal');
+                    
+                    if (postModal && postModal.style.display === 'flex') {
+                        closeCreatePostModal();
+                    }
+                    if (jobModal && jobModal.style.display === 'flex') {
+                        closeJobPostingModal();
+                    }
+                }
+            });
+        });
     </script>
 </body>
 </html>

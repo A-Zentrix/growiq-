@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for {{ job.title }} - CareerConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-info {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-info h2 {
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #64748b;
+        }
+        
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: #2563eb;
+        }
+        
+        .submit-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #fca5a5;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem auto;
+            }
+            
+            .form-container,
+            .job-info {
+                padding: 1.5rem;
+            }
+            
+            .job-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/home#jobs" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Jobs
+        </a>
+        
+        <div class="header">
+            <h1><i class="fas fa-paper-plane"></i> Apply for Job</h1>
+        </div>
+        
+        <div class="job-info">
+            <h2>{{ job.title }}</h2>
+            <div class="job-meta">
+                <span><i class="fas fa-building"></i> {{ job.company }}</span>
+                {% if job.location %}<span><i class="fas fa-map-marker-alt"></i> {{ job.location }}</span>{% endif %}
+                {% if job.job_type %}<span><i class="fas fa-clock"></i> {{ job.job_type|title }}</span>{% endif %}
+                {% if job.salary_range %}<span><i class="fas fa-dollar-sign"></i> {{ job.salary_range }}</span>{% endif %}
+            </div>
+            {% if job.description %}
+            <p>{{ job.description }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="form-container">
+            <div id="message"></div>
+            
+            <form id="jobApplicationForm">
+                <input type="hidden" name="job_id" value="{{ job.id }}">
+                
+                <div class="form-group">
+                    <label for="cover_letter">Cover Letter *</label>
+                    <textarea id="cover_letter" name="cover_letter" required 
+                              placeholder="Tell us why you're interested in this position and why you'd be a great fit...">Dear Hiring Manager,
+
+I am writing to express my strong interest in the {{ job.title }} position at {{ job.company }}. 
+
+[Please customize this cover letter with your specific qualifications and interest in the role]
+
+Thank you for considering my application. I look forward to hearing from you.
+
+Best regards,
+{{ user.full_name }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="resume_path">Resume/CV (Optional)</label>
+                    <input type="text" id="resume_path" name="resume_path" 
+                           placeholder="Link to your resume (e.g., Google Drive, LinkedIn, etc.)">
+                    <small style="color: #6b7280; font-size: 0.875rem;">
+                        You can provide a link to your online resume or mention that you'll send it separately.
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required style="width: auto; margin-right: 0.5rem;">
+                        I confirm that the information provided is accurate and I am genuinely interested in this position.
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('jobApplicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('message');
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            
+            try {
+                // Get form data
+                const formData = new FormData(this);
+                
+                // Send POST request
+                const response = await fetch('/jobs/apply', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Success
+                    messageDiv.innerHTML = `
+                        <div class="success-message">
+                            <i class="fas fa-check-circle"></i> ${result.message}
+                        </div>
+                    `;
+                    
+                    // Hide form after successful submission
+                    this.style.display = 'none';
+                    
+                    // Redirect back to home page after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '/home#jobs';
+                    }, 2000);
+                } else {
+                    // Error
+                    messageDiv.innerHTML = `
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-circle"></i> ${result.detail || 'Error submitting application'}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i> Network error: ${error.message}
+                    </div>
+                `;
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Application';
+            }
+        });
+    </script>
+</body>
+</html>

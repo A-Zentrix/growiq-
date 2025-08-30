@@ -30,8 +30,8 @@ Create a `.env` file in your project root:
 
 ```bash
 # Google OAuth
-***REMOVED***=your_client_id_here
-***REMOVED***=your_client_secret_here
+GOOGLE_CLIENT_ID=your_client_id_here
+GOOGLE_CLIENT_SECRET=your_client_secret_here
 GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
 
 # App Settings

@@ -61,8 +61,8 @@ Create a `.env` file in your project root:
 ```bash
 # .env
 ENVIRONMENT=development
-***REMOVED***=your-actual-client-id.apps.googleusercontent.com
-***REMOVED***=your-actual-client-secret
+GOOGLE_CLIENT_ID=your-actual-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-actual-client-secret
 GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
 SESSION_SECRET_KEY=your-super-secret-key-change-in-production
 SECURE_COOKIES=false
@@ -104,8 +104,8 @@ Test these endpoints:
 ```bash
 # Production .env
 ENVIRONMENT=production
-***REMOVED***=your-production-client-id
-***REMOVED***=your-production-client-secret
+GOOGLE_CLIENT_ID=your-production-client-id
+GOOGLE_CLIENT_SECRET=your-production-client-secret
 GOOGLE_REDIRECT_URI=https://yourdomain.com/auth/google/callback
 SESSION_SECRET_KEY=your-production-secret-key
 SECURE_COOKIES=true

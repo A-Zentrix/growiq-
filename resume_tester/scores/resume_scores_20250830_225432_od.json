@@ -1,0 +1,53 @@
+{
+  "analysis_timestamp": "2025-08-30T22:54:32.592147",
+  "resume_filename": "od.pdf",
+  "total_score": 46,
+  "category_scores": {
+    "content_quality": {
+      "score": 18,
+      "max_score": 25,
+      "explanation": "The content is relevant as it is a formal request. However, it's quite short and lacks detailed explanation of the 'documentary video' purpose or the specific roles of the students. Professional writing style is present, but minimal information is provided. The message is complete in its objective, but lacks depth."
+    },
+    "skills_match": {
+      "score": 5,
+      "max_score": 25,
+      "explanation": "This document doesn't showcase skills directly. It implies skills related to documentary production or research, but it lacks explicit mention of technical or soft skills. There are no keywords related to industries or specific software."
+    },
+    "experience_achievements": {
+      "score": 3,
+      "max_score": 25,
+      "explanation": "The document mentions involvement in 'shooting a documentary video.' There is no indication of specific achievements, quantifiable results, or career growth. It lacks specifics of responsibilities and tasks."
+    },
+    "format_structure": {
+      "score": 12,
+      "max_score": 15,
+      "explanation": "The format is clean and easily scannable. Information flows logically from the sender and receiver to the request. The general appearance is professional, though very basic."
+    },
+    "education_certifications": {
+      "score": 8,
+      "max_score": 10,
+      "explanation": "The document indicates that the authors are students at Nandha Engineering College, fulfilling the educational qualification criterion. There is no evidence of certifications or continuous learning."
+    }
+  },
+  "performance_summary": {
+    "overall_grade": "D",
+    "strengths": [
+      "Format & Structure (80%)",
+      "Education & Certifications (80%)"
+    ],
+    "improvements": [
+      "Skills Match (20%)",
+      "Experience & Achievements (12%)"
+    ],
+    "recommendations": [
+      "Enhance professional writing style and add more detailed descriptions",
+      "Include more industry-specific keywords and technical skills",
+      "Quantify achievements with specific metrics and numbers"
+    ]
+  },
+  "metadata": {
+    "api_version": "1.0",
+    "model_used": "gemini-2.0-flash-exp",
+    "analysis_duration_ms": 4614.283
+  }
+}

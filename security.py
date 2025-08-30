@@ -16,19 +16,44 @@ logger = logging.getLogger(__name__)
 class SecurityMiddleware(BaseHTTPMiddleware):
     """Enhanced security middleware for CareerConnect"""
     
-    def __init__(self, app, rate_limit: int = 100, window: int = 60):
+    def __init__(self, app, rate_limit: int = None, window: int = 60):
         super().__init__(app)
-        self.rate_limit = rate_limit
+        # Use config rate limit if not specified, with fallback to 1000 for development
+        if rate_limit is None:
+            try:
+                from config import settings
+                self.rate_limit = settings.API_RATE_LIMIT
+            except ImportError:
+                self.rate_limit = 1000  # Default for development
+        else:
+            self.rate_limit = rate_limit
         self.window = window
         self.requests: Dict[str, List[float]] = {}
     
     async def dispatch(self, request: Request, call_next):
         # Rate limiting
         client_ip = self._get_client_ip(request)
-        if not self._check_rate_limit(client_ip):
+        rate_limit_info = self._check_rate_limit(client_ip)
+        
+        if not rate_limit_info['allowed']:
+            # Calculate retry after time
+            retry_after = int(rate_limit_info.get('retry_after', 60))
+            
             return JSONResponse(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                content={"detail": "Rate limit exceeded. Please try again later."}
+                content={
+                    "detail": "Rate limit exceeded. Please try again later.",
+                    "retry_after": retry_after,
+                    "limit": self.rate_limit,
+                    "window": self.window,
+                    "current_requests": rate_limit_info.get('current_requests', 0)
+                },
+                headers={
+                    "Retry-After": str(retry_after),
+                    "X-RateLimit-Limit": str(self.rate_limit),
+                    "X-RateLimit-Remaining": str(max(0, self.rate_limit - rate_limit_info.get('current_requests', 0))),
+                    "X-RateLimit-Reset": str(int(time.time() + retry_after))
+                }
             )
         
         # Security headers
@@ -44,7 +69,7 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             return forwarded.split(",")[0].strip()
         return request.client.host if request.client else "unknown"
     
-    def _check_rate_limit(self, client_ip: str) -> bool:
+    def _check_rate_limit(self, client_ip: str) -> dict:
         """Check if client has exceeded rate limit"""
         now = time.time()
         
@@ -57,13 +82,29 @@ class SecurityMiddleware(BaseHTTPMiddleware):
         else:
             self.requests[client_ip] = []
         
+        current_requests = len(self.requests[client_ip])
+        
         # Check if limit exceeded
-        if len(self.requests[client_ip]) >= self.rate_limit:
-            return False
+        if current_requests >= self.rate_limit:
+            # Calculate when the oldest request will expire
+            if self.requests[client_ip]:
+                oldest_request = min(self.requests[client_ip])
+                retry_after = int(self.window - (now - oldest_request))
+            else:
+                retry_after = self.window
+                
+            return {
+                'allowed': False,
+                'current_requests': current_requests,
+                'retry_after': retry_after
+            }
         
         # Add current request
         self.requests[client_ip].append(now)
-        return True
+        return {
+            'allowed': True,
+            'current_requests': current_requests + 1
+        }
     
     def _add_security_headers(self, response):
         """Add security headers to response"""

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Standalone Apply Button Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .job-card { border: 2px solid #e0e0e0; padding: 20px; margin: 20px 0; border-radius: 8px; background: white; }
+        .apply-job-btn { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px;
+            margin: 10px;
+        }
+        .applied-job-btn { 
+            background: #28a745 !important; 
+            color: white !important; 
+            cursor: not-allowed !important; 
+        }
+        .test-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 10px;
+        }
+        .debug-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+        .console-output {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Standalone Apply Button Test</h1>
+        
+        <div class="debug-panel">
+            <h3>📋 Test Instructions</h3>
+            <ol>
+                <li><strong>Check Console:</strong> Press F12 → Console tab to see initialization logs</li>
+                <li><strong>Test Apply Button:</strong> Click "Apply Now" button below</li>
+                <li><strong>Test Manual Function:</strong> Use console commands below</li>
+                <li><strong>Check Notifications:</strong> Look for success notifications</li>
+            </ol>
+        </div>
+
+        <div class="job-card">
+            <h3>🚀 Sample Job Position</h3>
+            <p><strong>Company:</strong> TechCorp Solutions</p>
+            <p><strong>Position:</strong> Senior Software Engineer</p>
+            <p><strong>Location:</strong> San Francisco, CA</p>
+            <p><strong>Salary:</strong> $120,000 - $150,000</p>
+            
+            <div style="margin: 20px 0;">
+                <button class="apply-job-btn" data-company="TechCorp Solutions" data-title="Senior Software Engineer" data-job-id="123">
+                    📝 Apply Now
+                </button>
+            </div>
+        </div>
+
+        <div class="debug-panel">
+            <h3>🔍 Manual Console Tests</h3>
+            <p>Type these commands in the browser console (F12 → Console):</p>
+            <code style="background: #f1f3f4; padding: 5px; border-radius: 3px; display: block; margin: 10px 0;">
+                // Test the standalone function<br>
+                ApplyButtonManager.applyForJob('Test Company', 'Test Position', 999)<br><br>
+                
+                // Test backward compatibility<br>
+                applyForJob('Legacy Test', 'Legacy Job', 888)<br><br>
+                
+                // Check if manager is loaded<br>
+                typeof ApplyButtonManager<br><br>
+                
+                // Check initialization status<br>
+                ApplyButtonManager.init
+            </code>
+        </div>
+
+        <div class="debug-panel">
+            <h3>📊 Expected Results</h3>
+            <ul>
+                <li>✅ Console shows "ApplyButtonManager: Initializing..." on page load</li>
+                <li>✅ Clicking "Apply Now" changes button to "Applied"</li>
+                <li>✅ Success notification appears</li>
+                <li>✅ Console logs show detailed process</li>
+                <li>✅ Backend submission attempt (check network tab)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Include the standalone JavaScript file -->
+    <script src="static/js/apply-button.js"></script>
+</body>
+</html>

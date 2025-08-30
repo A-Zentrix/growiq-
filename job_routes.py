@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from typing import Optional
-from database import get_db
+from database_enhanced import get_db
 from models import User, Job, JobApplication
 from auth_utils import get_user_from_session
 
@@ -20,6 +20,23 @@ router = APIRouter(tags=["Jobs"])
 # Get templates
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
+
+# ==================== TEST ROUTE ====================
+
+@router.get("/debug/test", response_class=HTMLResponse)
+async def test_route(request: Request):
+    """Simple test route to check if routing is working"""
+    return HTMLResponse("""
+    <!DOCTYPE html>
+    <html>
+    <head><title>Test Route</title></head>
+    <body>
+        <h1>Test Route Working!</h1>
+        <p>If you can see this, the job routes are working correctly.</p>
+        <a href="/home">Back to Home</a>
+    </body>
+    </html>
+    """)
 
 # ==================== JOB POSTING (Domain Users Only) ====================
 
@@ -238,6 +255,87 @@ async def search_jobs(
         logging.error(f"Error searching jobs: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error searching jobs: {str(e)}")
 
+# ==================== JOB APPLICATIONS ====================
+
+@router.post("/jobs/apply", response_class=JSONResponse)
+async def apply_for_job(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Users can apply for jobs"""
+    try:
+        # Get form data
+        form_data = await request.form()
+        
+        # Extract application details
+        job_id = form_data.get("job_id")
+        cover_letter = form_data.get("cover_letter", "")
+        resume_path = form_data.get("resume_path", "")
+        
+        # Validate required fields
+        if not job_id:
+            raise HTTPException(status_code=400, detail="Job ID is required")
+        
+        # Get current user from session
+        session_token = request.cookies.get("session_token")
+        if not session_token:
+            raise HTTPException(status_code=401, detail="Please log in.")
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            raise HTTPException(status_code=401, detail="Not authenticated.")
+        
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        if not current_user:
+            raise HTTPException(status_code=404, detail="User not found")
+        
+        # Check if job exists and is active
+        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found or not active")
+        
+        # Check if user has already applied for this job
+        existing_application = db.query(JobApplication).filter(
+            JobApplication.job_id == job_id,
+            JobApplication.applicant_id == current_user.id
+        ).first()
+        
+        if existing_application:
+            raise HTTPException(status_code=400, detail="You have already applied for this job")
+        
+        # Create new job application
+        new_application = JobApplication(
+            job_id=job_id,
+            applicant_id=current_user.id,
+            cover_letter=cover_letter,
+            resume_path=resume_path,
+            status='pending',
+            applied_at=datetime.now()
+        )
+        
+        db.add(new_application)
+        
+        # Update job applications count
+        job.applications_count = (job.applications_count or 0) + 1
+        
+        db.commit()
+        db.refresh(new_application)
+        
+        logger.info(f"New job application submitted by {current_user.email} for job {job_id}")
+        
+        return {
+            "success": True,
+            "message": "Application submitted successfully",
+            "application_id": new_application.id
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error submitting job application: {e}")
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Error submitting application: {str(e)}")
+
 @router.get("/jobs/{job_id}", response_class=HTMLResponse)
 async def job_detail_page(
     request: Request,
@@ -266,75 +364,7 @@ async def job_detail_page(
             detail="An error occurred while loading job details"
         )
 
-@router.post("/jobs/{job_id}/apply")
-async def apply_for_job(
-    request: Request,
-    job_id: int,
-    cover_letter: str = Form(...),
-    db: Session = Depends(get_db)
-):
-    """Apply for a job (all users can apply)"""
-    try:
-        # Get current user from session
-        session_token = request.cookies.get("session_token")
-        if not session_token:
-            raise HTTPException(status_code=401, detail="Please log in.")
-        
-        session_data = get_user_from_session(session_token)
-        if not session_data:
-            raise HTTPException(status_code=401, detail="Not authenticated. Please log in again.")
-        
-        # Get user from database
-        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
-        if not current_user:
-            raise HTTPException(status_code=401, detail="User not found.")
-        
-        # Check if job exists and is active
-        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
-        if not job:
-            raise HTTPException(status_code=404, detail="Job not found or inactive")
-        
-        # Check if user is applying to their own job
-        if job.posted_by == current_user.id:
-            raise HTTPException(status_code=400, detail="Cannot apply to your own job posting")
-        
-        # Check if user has already applied
-        existing_application = db.query(JobApplication).filter(
-            JobApplication.job_id == job_id,
-            JobApplication.applicant_id == current_user.id
-        ).first()
-        
-        if existing_application:
-            raise HTTPException(status_code=400, detail="You have already applied for this job")
-        
-        # Create job application record
-        job_application = JobApplication(
-            job_id=job_id,
-            applicant_id=current_user.id,
-            cover_letter=cover_letter,
-            status='pending'
-        )
-        
-        db.add(job_application)
-        
-        # Update job applications count
-        job.applications_count += 1
-        
-        db.commit()
-        
-        logger.info(f"User {current_user.username} applied for job '{job.title}'")
-        
-        return {
-            "message": "Application submitted successfully!", 
-            "status": "success"
-        }
-        
-    except HTTPException:
-        raise
-    except Exception as e:
-        db.rollback()
-        logging.error(f"Error applying for job: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Error applying for job: {str(e)}")
+
 
 @router.delete("/jobs/{job_id}")
 async def delete_job(
@@ -612,3 +642,63 @@ async def remove_bookmark(
     except Exception as e:
         logger.error(f"Error removing bookmark: {e}")
         raise HTTPException(status_code=500, detail=f"Error removing bookmark: {str(e)}")
+
+        raise
+    except Exception as e:
+        logger.error(f"Error submitting job application: {e}")
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Error submitting application: {str(e)}")
+
+@router.get("/apply-form/{job_id}", response_class=HTMLResponse)
+async def get_job_application_form(
+    job_id: int,
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Get the job application form for a specific job"""
+    try:
+        # Check if user is authenticated
+        session_token = request.cookies.get("session_token")
+        if not session_token:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        session_data = get_user_from_session(session_token)
+        if not session_data:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        current_user = db.query(User).filter(User.id == session_data['user_id']).first()
+        if not current_user:
+            return RedirectResponse(url="/auth/login", status_code=302)
+        
+        # Get job details
+        job = db.query(Job).filter(Job.id == job_id, Job.is_active == True).first()
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found or not active")
+        
+        # Check if user has already applied
+        existing_application = db.query(JobApplication).filter(
+            JobApplication.job_id == job_id,
+            JobApplication.applicant_id == current_user.id
+        ).first()
+        
+        if existing_application:
+            return templates.TemplateResponse("job_already_applied.html", {
+                "request": request,
+                "user": current_user,
+                "job": job,
+                "application": existing_application
+            })
+        
+        return templates.TemplateResponse("job_application_form.html", {
+            "request": request,
+            "user": current_user,
+            "job": job
+        })
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error getting job application form: {e}")
+        raise HTTPException(status_code=500, detail=f"Error loading application form: {str(e)}")
+
+

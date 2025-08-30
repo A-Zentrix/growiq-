@@ -2,7 +2,7 @@ import os
 import logging
 from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends, HTTPException, status, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from database_enhanced import get_db
@@ -270,9 +270,23 @@ async def home_page(
         # Get active jobs for the jobs section
         try:
             jobs = db.query(Job).filter(Job.is_active == True).order_by(Job.posted_at.desc()).all()
+            
+            # Check which jobs the user has already applied for
+            user_applied_jobs = set()
+            if jobs:
+                try:
+                    applied_jobs = db.query(JobApplication).filter(
+                        JobApplication.applicant_id == current_user.id,
+                        JobApplication.job_id.in_([job.id for job in jobs])
+                    ).all()
+                    user_applied_jobs = {app.job_id for app in applied_jobs}
+                except Exception as e:
+                    logger.error(f"Error fetching user applications: {e}")
+                    user_applied_jobs = set()
         except Exception as e:
             logger.error(f"Error fetching jobs: {e}")
             jobs = []  # Set to empty list if there's an error
+            user_applied_jobs = set()
         
         # Get suggested connections (users not connected to)
         connected_user_ids = set()
@@ -344,6 +358,7 @@ async def home_page(
             "post_count": post_count,
             "user_liked_posts": user_liked_posts,
             "jobs": jobs,
+            "user_applied_jobs": user_applied_jobs,
             "analytics": analytics_data,
             "resume_test_score": resume_test_score,
             "resume_test_grade": resume_test_grade,
@@ -365,6 +380,7 @@ async def home_page(
             "post_count": 0,
             "user_liked_posts": set(),
             "jobs": [],
+            "user_applied_jobs": set(),
             "analytics": {},
             "resume_test_score": 0,
             "resume_test_grade": "N/A",
@@ -490,5 +506,69 @@ async def debug_hr_page(request: Request, current_user: User = Depends(get_curre
         "request": request,
         "user": current_user
     })
+
+@router.get("/debug/jobs", response_class=JSONResponse)
+async def debug_jobs(
+    request: Request,
+    db: Session = Depends(get_db)
+):
+    """Debug route to check jobs in database"""
+    try:
+        # Get all jobs
+        jobs = db.query(Job).all()
+        
+        # Get job applications
+        applications = db.query(JobApplication).all()
+        
+        return {
+            "total_jobs": len(jobs),
+            "active_jobs": len([j for j in jobs if j.is_active]),
+            "total_applications": len(applications),
+            "jobs": [
+                {
+                    "id": job.id,
+                    "title": job.title,
+                    "company": job.company,
+                    "is_active": job.is_active,
+                    "posted_at": job.posted_at.isoformat() if job.posted_at else None,
+                    "posted_by": job.posted_by
+                }
+                for job in jobs
+            ],
+            "applications": [
+                {
+                    "id": app.id,
+                    "job_id": app.job_id,
+                    "applicant_id": app.applicant_id,
+                    "status": app.status
+                }
+                for app in applications
+            ]
+        }
+    except Exception as e:
+        logger.error(f"Error in debug route: {e}")
+        return {"error": str(e)}
+
+# ==================== JOB APPLICATIONS ====================
+
+
+
+
+
+@router.get("/favicon.ico")
+async def favicon():
+    """Serve favicon to prevent 404 errors"""
+    import os
+    
+    favicon_path = os.path.join(os.path.dirname(__file__), "static", "favicon.svg")
+    if os.path.exists(favicon_path):
+        return FileResponse(favicon_path, media_type="image/svg+xml")
+    else:
+        # Return a simple response if favicon doesn't exist
+        from fastapi.responses import Response
+        return Response(content="", media_type="image/svg+xml")
+
+
+
 
 

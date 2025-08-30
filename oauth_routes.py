@@ -18,8 +18,8 @@ router = APIRouter(prefix="/auth", tags=["oauth"])
 from config import settings
 
 # OAuth Configuration
-***REMOVED*** = settings.***REMOVED***
-***REMOVED*** = settings.***REMOVED***
+GOOGLE_CLIENT_ID = settings.GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET = settings.GOOGLE_CLIENT_SECRET
 GOOGLE_REDIRECT_URI = settings.GOOGLE_REDIRECT_URI
 
 # OAuth endpoints
@@ -45,7 +45,7 @@ async def google_oauth_login(request: Request):
         
         # Build OAuth URL
         oauth_params = {
-            "client_id": ***REMOVED***,
+            "client_id": GOOGLE_CLIENT_ID,
             "redirect_uri": GOOGLE_REDIRECT_URI,
             "scope": "openid email profile",
             "response_type": "code",
@@ -93,8 +93,8 @@ async def google_oauth_callback(
         
         # Exchange authorization code for access token
         token_response = requests.post(GOOGLE_TOKEN_URL, data={
-            "client_id": ***REMOVED***,
-            "client_secret": ***REMOVED***,
+            "client_id": GOOGLE_CLIENT_ID,
+            "client_secret": GOOGLE_CLIENT_SECRET,
             "code": code,
             "grant_type": "authorization_code",
             "redirect_uri": GOOGLE_REDIRECT_URI
